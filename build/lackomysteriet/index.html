@@ -1297,9 +1297,6 @@ const ART = (() => {
     g.fillStyle = c.tash; g.fillRect(-3, -4.6, 6, 0.9); g.strokeStyle = '#8a8494'; g.lineWidth = 0.6; g.strokeRect(-4.2, -8.8, 3.4, 2.6); g.strokeRect(0.8, -8.8, 3.4, 2.6);
   };
 
-  /* Festens två överraskningar: Anita och den förra detektiven */
-  CAST.anita = { h: 48, head: 1.04, skin: ['#f0b494', '#c07a60'], hair: ['#e8d8b0', '#b09a70'], top: ['#f4f2ee', '#b8b4c0'], leg: ['#34436a', '#222c4a'], shoe: ['#4c3a34', '#2c2220'], skirt: ['#34436a', '#222c4a'], collar: '#d8433c', gold: '#f0c44c', belly: 2.5, style: 'page' };
-  CAST.forra = { h: 53, head: 1, skin: ['#eebc9c', '#b9826a'], hair: ['#5c4636', '#3a2a22'], top: ['#b89464', '#7e6040'], leg: ['#6a5c50', '#463c36'], shoe: ['#3c2e2a', '#221a18'], skirt: ['#a88456', '#745838'], hat: ['#8a7a5c', '#5c4e3a'], collar: '#f0e8d8', style: 'jagare' };
   HUVUD.page = (g, c, v) => {
     const h = c.hair; if (v === 'back') { part(g, P2('M-6.4 -1.6Q-7.4 -14 0 -14.2Q7.4 -14 6.4 -1.6Q0 0 -6.4 -1.6Z'), h); return; }
     if (v === 'side') { part(g, P2('M4.8 -9.4Q1 -11 -0.6 -8L-1 -1.4L-5.8 -1.8Q-7.4 -14 0 -14.2Q4.6 -13.8 4.8 -9.4Z'), h); g.fillStyle = '#d8433c'; g.fillRect(-3.4, -12.6, 6, 1.4); return; }
@@ -3521,7 +3518,6 @@ const STORY = (() => {
 "use strict";
 (() => {
   const G = GAME, say = G.say, F = () => G.S.f, wait = G.wait, { px, twinkle, glitter, draw, both, me, hej } = STORY.verktyg, R = STORY.rooms, on = STORY.on;
-  Object.assign(STORY.color, { anita: '#ffc0b0', forra: '#d8c89a' }); Object.assign(STORY.height, { anita: 54, forra: 62 }); Object.assign(STORY.voice, { anita: [1.05, 1], forra: [0.75, 0.95] });
   Object.assign(STORY.color, { glenn: '#ffa8c0', ingegard: '#ffd9a0', valfrid: '#c4d8f4' });
   Object.assign(STORY.height, { glenn: 60, ingegard: 52, valfrid: 62 });
   Object.assign(STORY.voice, { glenn: [0.8, 1.15], ingegard: [0.9, 0.85], valfrid: [1.05, 0.88] });
@@ -3659,7 +3655,7 @@ const STORY = (() => {
   const bubbla = (() => { const minne = {}; return id => { if (minne[id]) return minne[id]; const c = ART.mk(28, 30), q = c.getContext('2d'); const rund = (x, y, w, h, f) => { q.fillStyle = f; q.fillRect(x + 3, y, w - 6, h); q.fillRect(x + 1, y + 1, w - 2, h - 2); q.fillRect(x, y + 3, w, h - 6); }; rund(0, 0, 28, 22, '#1c1428'); rund(1, 1, 26, 20, '#fdfaf2'); q.fillStyle = '#d8d4e4'; q.fillRect(4, 20, 20, 1); [[12, 22, 5], [13, 27, 3]].forEach(([x, y, d]) => { q.fillStyle = '#1c1428'; q.fillRect(x, y, d, d); q.fillStyle = '#fdfaf2'; q.fillRect(x + 1, y + 1, d - 2, d - 2); }); const i = ART.icon(id), k = Math.min(24 / i.width, 18 / i.height); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(i, 14 - i.width * k / 2, 11 - i.height * k / 2, i.width * k, i.height * k); return minne[id] = c; }; })();
   R.fest = {
     w: 480, band: [170, 176, 14, 466], song: 'fest', bright: 1.9, key: () => '', paint: () => ART.fest(),
-    actors: S => [['kent', 140], ['pia', 170], ['ingegard', 200], ['frida', 230], ['tilda', 284], ['rut', 316]].map(([id, x]) => ({ id, x, y: 160, view: 'front' })).concat([{ id: 'folke', x: 362, y: 160, view: 'front' }, { id: 'anita', x: 392, y: 159, view: 'front' }, { id: 'glenn', x: 420, y: 158, view: 'front', idle: T => ({ gest: T % 5 < 2 ? 3 : 0 }) }, { id: 'valfrid', x: 454, y: 160, view: 'side', flip: true }]).concat(S.f.forra ? [{ id: 'forra', x: 34, y: 162, view: 'side' }] : []),
+    actors: S => [['kent', 140], ['pia', 170], ['ingegard', 200], ['frida', 230], ['tilda', 284], ['rut', 316]].map(([id, x]) => ({ id, x, y: 160, view: 'front' })).concat([{ id: 'folke', x: 374, y: 160, view: 'front' }, { id: 'glenn', x: 420, y: 158, view: 'front', idle: T => ({ gest: T % 5 < 2 ? 3 : 0 }) }, { id: 'valfrid', x: 454, y: 160, view: 'side', flip: true }]),
     under(g, T) {
       twinkle(g, T, [[30, 48], [62, 12], [128, 22], [146, 44], [252, 8], [390, 14], [412, 24], [470, 9]]); glitter(g, T, 88, 10, 97, 106, 6, 22); sitter(g, T, 296, 60); draw(g, ART.masS(T % 5 < 0.5 ? 's2' : 's1'), 98, 99);
       [[40, 57], [92, 62], [136, 55], [196, 60], [244, 63], [288, 56], [356, 58], [404, 60], [452, 55]].forEach(([x, y], i) => { const s = Math.sin(T * 1.4 + i) * 1.4; ART.glow(g, x + s, y + 8, 19, '#ffb850', 0.42 + Math.sin(T * 5 + i * 2) * 0.05); draw(g, ART.lyktorS(i % 4), Math.round(x - 6 + s), y); });
@@ -3679,11 +3675,9 @@ const STORY = (() => {
       { id: 'frida', n: 'Frida', r: [217, 100, 26, 42], w: [230, 173, 'back'], def: 'prata', person: true, look: 'Frida! Hon strålar som en nyputsad mässingskran.' },
       { id: 'tilda', n: 'Tilda', r: [271, 102, 28, 40], w: [284, 173, 'back'], def: 'prata', person: true, look: 'Tilda har ställt den blå blomman mitt på bordet, i en kruka, så att alla ska se den. Doris fick en egen stol.' },
       { id: 'pia', n: 'Pia', r: [157, 98, 28, 44], w: [170, 173, 'back'], def: 'prata', person: true, look: 'Pia. Hon har redan vänt på alla tallrikar för att läsa stämpeln.' },
-      { id: 'folke', n: 'Folke', r: [344, 104, 34, 56], w: [336, 172, 'h'], def: 'prata', person: true, look: 'Folke, med dragspelet på magen och en riktig högerstövel på högerfoten.' },
+      { id: 'folke', n: 'Folke', r: [356, 104, 34, 56], w: [348, 172, 'h'], def: 'prata', person: true, look: 'Folke, med dragspelet på magen och en riktig högerstövel på högerfoten.' },
       { id: 'glenn', n: 'Glenn', r: [406, 98, 28, 60], w: [396, 173, 'h'], def: 'prata', person: true, look: 'Glenn. Han försöker viska. Fåglarna på andra sidan Vänern lyfter.' },
       { id: 'valfrid', n: 'Valfrid', r: [440, 98, 28, 62], w: [430, 173, 'h'], def: 'prata', person: true, look: 'Valfrid räknar gästerna. Han har en klämma för det.' },
-      { id: 'anita', n: 'Anita', r: [379, 104, 26, 55], w: [376, 173, 'h'], def: 'prata', person: true, look: 'Anita, Folkes fru. Hon står bredvid en man som har döpt sin båt till Gullbritt. Hon ser väldigt lugn ut. Det är det som oroar Folke.' },
-      { id: 'forra', n: 'den förra detektiven', r: [20, 100, 28, 62], w: [62, 172, 'v'], def: 'prata', person: true, when: f => f.forra, look: 'Den förra detektiven. Han har löv i hatten och tre parkeringsbiljetter i fickan.' },
       { id: 'f_mas', n: 'måsen', r: [98, 98, 26, 25], w: [112, 173, 'back'], def: 'prata', person: true, look: 'Måsen från Spiken. Ingen har bjudit honom. Ingen vågar säga det.' },
       { id: 'f_skata', n: 'skatan', r: [294, 58, 38, 26], far: true, person: true, look: 'Där sitter hon, på taket till brunnen. Hon var här först. Och hon visste hela tiden.' },
       { id: 'blomma4', glimt: false, n: 'den blå blomman', r: [249, 118, 20, 26], w: [258, 173, 'back'], look: 'Maria Eufrosyne, med rötter och allt. Sex blå kronblad och en gul prick. Trehundra år, och hon ser ut som i går.' },
@@ -3743,8 +3737,6 @@ const STORY = (() => {
   /* ---------- Handlingar ---------- */
   const forr = {}; ['pia', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => { ['prata:', 'ge:*+'].forEach(k => { forr[k + p] = on[k + p]; }); });
   const festPrat = {
-    anita: () => both(...(hej('anita', [0, 1, 2]) === 1 ? [['anita', 'Ja har köpt en egen båt.'], ['hero', 'Vad roligt! Vad heter den?'], ['paus', 600], ['anita', 'Rune.'], ['paus', 900], ['hopp', 'folke'], ['folke', 'VEM Ä RUNE?']] : (G.S.hej.anita - 1) % 3 === 2 ? [['anita', 'Rune går som en klocka.'], ['folke', 'Dä gör Gullbritt mä!'], ['anita', 'Nä, Folke. Ho stannar om en ente drar opp na.']] : [['anita', 'Hej. Ja ä Anita. Folkes fru.'], ['hero', 'Så det är inte du som heter Gullbritt?'], ['anita', 'Nä.'], ['paus', 900], ['hero', 'Vem är Gullbritt?'], ['anita', 'Dä undrar ja mä.'], ['hopp', 'folke'], ['folke', 'DÄ Ä BÅTEN!'], ['anita', 'Sa han.']])),
-    forra: () => both(...(hej('forra', [0, 1]) ? [['forra', 'Jag har ett bra lokalsinne. Det är bara vägarna som är fel.']] : [['hero', 'Hur hittade du hit till slut?'], ['forra', 'Jag följde en skylt.'], ['hero', 'Vad stod det på den?'], ['paus', 700], ['forra', '"Götene."'], ['blick', 1400]])),
     kent: async () => F().slut4 ? both(['kent', 'Ho tog skeden IGEN! Ja vände ryggen te i två sekunder!'], ['hero', 'Vips?'], ['kent', 'Vips.']) : F().f_sked ? both(['kent', 'Ja har rört om i såsen mä na. Den grät. Såsen alltså. Eller va dä ja.']) : both(['kent', 'Välkommen te bords! Allt ä klart. Utom såsen.'], ['hero', 'Du har ju sleven!'], ['kent', 'Vi ä osams igen. Dä ä timjan den här gången mä. Ja behöver min sked.']),
     rut: () => both(['rut', 'Fest.'], ['hero', 'Har du roligt?'], ['rut', 'Jo.'], ['paus', 800], ['narr', 'Hon var alldeles vild.']),
     ingegard: () => both(['ingegard', 'Han ä la lite söt ändå, Glenn. När han viskar.'], ['hero', 'Viskar han?'], ['paus', 900], ['ingegard', 'Nä.']),
@@ -3753,7 +3745,7 @@ const STORY = (() => {
     pia: () => F().f_brev ? both(['pia', '"En nypa Läckösand." Jag har stått med det här receptet i händerna i tio minuter och gråtit på ett yrkesmässigt sätt.']) : both(['pia', 'Jag har vänt på alla tallrikar på bordet. Sedan kom jag på att det låg mat på dem.'], ['pia', 'Men det är grevens brev jag vill vända på!']),
     folke: () => hej('folke4', [0, 1]) ? both(['folke', 'Å vet du va? Skatan har lämnat tebaks guldtanden!'], ['hero', 'Vad snällt! Var låg den?'], ['folke', 'I högerstöveln.'], ['paus', 800], ['folke', 'Ja hitta\'n mä foten.']) : both(['folke', 'Titta! En högerstövel! Tilda hitta den vid brottet.'], ['hero', 'Hur känns det?'], ['folke', 'Ja går rakt fram! Ja va i Mariestad innan ja märkte\'t.']),
     glenn: () => both(['glenn', 'GÖTT ME FEST! JA HAR TAGIT ME BEGONIER TE ALLA!'], ['hero', 'Så snällt! Du kan viska om du vill.'], ['glenn', 'JA VISKAR JU!']),
-    valfrid: () => fatt('valfrid', F()) ? F().forra ? both(['valfrid', 'Tolv personer och tolv stolar.'], ['hero', 'Men Doris då?'], ['valfrid', 'Hon har lämnat ifrån sig sin stol. Hon tog det med fattning.']) : both(['valfrid', 'Elva personer och tolv stolar.'], ['hero', 'Den tolfte är till Doris.'], ['valfrid', 'En pelargon. Naturligtvis. Då stämmer det. Då är jag lugn.']) : both(['valfrid', 'Fyra timmar och elva minuter. Så länge har föremål 14 973 varit borta.'], ['hero', 'Du sa ett dygn.'], ['valfrid', 'Jag vet vad jag sa. Jag visste inte hur det skulle kännas.'])
+    valfrid: () => fatt('valfrid', F()) ? both(['valfrid', 'Tio personer och elva stolar.'], ['hero', 'Den elfte är till Doris.'], ['valfrid', 'En pelargon. Naturligtvis. Då stämmer det. Då är jag lugn.']) : both(['valfrid', 'Fyra timmar och elva minuter. Så länge har föremål 14 973 varit borta.'], ['hero', 'Du sa ett dygn.'], ['valfrid', 'Jag vet vad jag sa. Jag visste inte hur det skulle kännas.'])
   };
   ['pia', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => {
     on['prata:' + p] = () => G.S.room === 'fest' ? festMote(p) : p === 'pia' && G.S.room === 'garden' ? piaPrat() : forr['prata:' + p]();
@@ -3841,8 +3833,7 @@ const STORY = (() => {
     'ge:brev+pia': async () => { if (G.S.room !== 'fest') return say('pia', 'Ett brev!'); await G.reach(300); G.drop('brev'); F().f_brev = 1; SND.fx('ta'); await both(['pia', 'Receptet på äkta porslin. Från 1680.'], ['pia', '"Två delar vit lera, en del fältspat och ... en nypa sand från Läckö."'], ['pia', 'En nypa SAND! Det är DET som är hemligheten! Det är därför alla mina tallrikar känts lite ensamma!'], ['hero', 'Vad ska du göra nu?'], ['pia', 'En ny servis. Med blå blommor. Och Tilda ska få första tallriken.']); await klarGe(); },
     'prata:f_skata': () => both(['hero', 'Du ledde mig hela vägen.'], ['skata', 'Skrak.'], ['hero', 'Du kunde bara ha SAGT det.'], ['skata', 'Skrakskrak.'], ['hero', 'Hon säger att hon gjorde det. Hela tiden. Jag lyssnade inte.']), 'ge:*+f_skata': () => me('Hon har redan allt hon behöver. Utom skeden.'), 'ge:silversked+f_skata': () => me('Nej, nu är det Kents tur.'),
     'anvand:blomma4': () => both(['tilda', 'Bara titta! Ho ä ente plockad. Ho ä på besök.']), 'anvand:mat4': () => both(['hero', 'Jag tar en bulle.'], ['fx', 'mas'], ['mas', 'MÅS!'], ['hero', 'Han har blivit dörrvakt igen. Fast för bullar.'], ['kent', 'Ta två! Den ena ä te måsen.']),
-    'prata:f_mas': () => both(['hero', 'Vaktar du maten?'], ['mas', 'Mås.'], ['hero', 'Från vem?'], ['paus', 700], ['fx', 'mas'], ['mas', 'MÅS.'], ['hero', 'Från mig. Jag förstår.']), 'ge:*+f_mas': () => me('Han vill inte ha den. Han vill ha bordet.'),
-    'prata:anita': () => festPrat.anita(), 'ge:*+anita': () => felSak(), 'prata:forra': () => festPrat.forra(), 'ge:*+forra': () => me('Nej. Han skulle tappa bort den.')
+    'prata:f_mas': () => both(['hero', 'Vaktar du maten?'], ['mas', 'Mås.'], ['hero', 'Från vem?'], ['paus', 700], ['fx', 'mas'], ['mas', 'MÅS.'], ['hero', 'Från mig. Jag förstår.']), 'ge:*+f_mas': () => me('Han vill inte ha den. Han vill ha bordet.')
   });
 
   /* ---------- Klockan tre ---------- */
@@ -3894,18 +3885,14 @@ const STORY = (() => {
     await both(['frida', 'Inte nu! Festen börjar klockan sju, såsen är klumpig, och den gyllene nyckeln är FORTFARANDE BORTA!'], ['fx', 'pling'], ['paus', 1100], ['frida', 'Vad är det du viftar med? Sluta vifta! KOM!'], ['blick', 1500]); visa = false;
     await both(['glenn', 'FEST? VA E DET FÖR FEST?'], ['frida', 'Ja, nu är ni nog också bjudna.'], ['ingegard', 'Ja tar mä päror.']);
     await G.go('fest', 70, 173, 'side', false); G.S.inv = ['silversked', 'guldnyckel', 'brev', 'froer', 'heltallrik', 'tavelbit']; G.drop('x'); F().fest = 1; G.punkt(); await say('narr', 'Samma kväll, på Läckö slott. Alla var där. Till och med de som inte brukar säga något.');
-    G.focus = 230; await wait(500); await both(['frida', 'Välkomna till slottsfesten! Vi bjöd hundra gäster, och hela tio kom!'], ['hero', 'Var är de andra?'], ['frida', 'De gick vilse.'], ['paus', 900], ['hero', 'På parkeringen?'], ['frida', 'På parkeringen.'], ['blick', 1200]);
+    G.focus = 230; await wait(500); await both(['frida', 'Välkomna till slottsfesten! Vi bjöd hundra gäster, och hela nio kom!'], ['hero', 'Var är de andra?'], ['frida', 'De gick vilse.'], ['paus', 900], ['hero', 'På parkeringen?'], ['frida', 'På parkeringen.'], ['blick', 1200]);
     G.focus = 200; SND.fx('pling'); await me('Alla går och tänker på något. Och allt de tänker på ligger i MIN ryggsäck.');
   }
 
   /* ---------- Slutet ---------- */
   async function finalen() {
     G.focus = 230; await wait(400); await both(['frida', 'Får jag be om tystnad!'], ['skaka', 0.8], ['glenn', 'TYSTNAAAD!'], ['paus', 900], ['frida', 'Tack, Glenn.'], ['frida', 'En skål för {n}, som löste ett mysterium som är trehundra år gammalt!']);
-    /* Den förra detektiven hittar fram */
-    SND.fx('dorr'); await G.paus(800); const fd = G.addActor({ id: 'forra', x: 6, y: 164, view: 'side' }); F().forra = 1; G.focus = 80; await wait(400); await G.walk('forra', 74, 168); fd.view = 'side'; fd.flip = false;
-    await both(['forra', 'Ursäkta! Är det här Läckö slott?'], ['paus', 900]); G.focus = 200; await both(['hopp', 'frida'], ['frida', 'DU? Var har du varit?']); G.focus = 80; await both(['paus', 700], ['forra', 'På parkeringen.'], ['blick', 1500]); G.focus = 80;
-    await both(['forra', 'Men jag har löst det! Det var trädgårdsmästaren!'], ['hopp', 'tilda'], ['tilda', 'NÄ!'], ['hero', 'Det var skatan.'], ['skata', 'Skrak.'], ['paus', 800], ['forra', 'Då var jag nära.']);
-    G.walk('forra', 34, 162).then(() => { fd.view = 'side'; fd.flip = false; }); G.focus = 340; SND.fx('fanfar'); spelar4 = 1; await both(['folke', 'SKÅL! Å ett, å två, å ...'], ['rut', 'Skål.'], ['paus', 1200], ['narr', 'Det var det längsta tal Rut någonsin hållit.']); await wait(900); spelar4 = 0;
+    G.focus = 350; SND.fx('fanfar'); spelar4 = 1; await both(['folke', 'SKÅL! Å ett, å två, å ...'], ['rut', 'Skål.'], ['paus', 1200], ['narr', 'Det var det längsta tal Rut någonsin hållit.']); await wait(900); spelar4 = 0;
     /* Glenn viskar */
     G.focus = 410; SND.play(''); await G.paus(1300); await both(['glenn', 'tack för att ja feck komma.'], ['fx', 'syrsor'], ['paus', 1900], ['hopp', 'ingegard'], ['ingegard', 'Han KAN ju!'], ['paus', 500], ['skaka', 0.7], ['glenn', 'VA SA DU?']); SND.play('fest');
     await both(['hero', 'Nu har alla fått sitt. Alla utom en.']); await say('narr', 'Lite senare, när ingen såg det, smög {n} upp i tornrummet.');
@@ -3920,7 +3907,7 @@ const STORY = (() => {
     await G.go('fest', 100, 173, 'side', false); if (v.id === 'x') setTimeout(G.titel, 50); else await me('En bulle till skadar inte. Säger alla som någonsin har ätit en bulle för mycket.');
   }
   /* Vad hände sedan? En rad om var och en, med porträtt på scenen */
-  const SEDAN = [['frida', 'Frida satte upp en skylt på parkeringen. Den pekar på slottet.'], ['kent', 'Kent och sleven är vänner igen. De pratar inte om timjan.'], ['tilda', 'Tilda sådde trehundra blå frön. Kålhuvudena fick flytta. De tog det bra.'], ['pia', 'Pia gör porslin med en nypa Läckösand. Det håller för allt. Utom Glenn.'], ['folke', 'Folke köpte ett par nya stövlar. Båda var högerstövlar.'], ['anita', 'Anita är ute med Rune.'], ['rut', null], ['ingegard', 'Ingegärd köpte öronproppar. Sedan köpte hon en ros.'], ['glenn', 'Glenn har viskat en gång till. Det var en onsdag.'], ['valfrid', 'Valfrid sover gott. På rygg. Exakt mitt i sängen.'], ['forra', 'Den förra detektiven åkte hem. Han är framme på torsdag.'], ['skata', 'Skatan fick en egen spegel. Hon har lämnat tillbaka allt annat. Nästan.'], ['hero', '{n} har börjat på en ny Detektivbok. Den gamla var full.']];
+  const SEDAN = [['frida', 'Frida satte upp en skylt på parkeringen. Den pekar på slottet.'], ['kent', 'Kent och sleven är vänner igen. De pratar inte om timjan.'], ['tilda', 'Tilda sådde trehundra blå frön. Kålhuvudena fick flytta. De tog det bra.'], ['pia', 'Pia gör porslin med en nypa Läckösand. Det håller för allt. Utom Glenn.'], ['folke', 'Folke köpte ett par nya stövlar. Båda var högerstövlar.'], ['rut', null], ['ingegard', 'Ingegärd köpte öronproppar. Sedan köpte hon en ros.'], ['glenn', 'Glenn har viskat en gång till. Det var en onsdag.'], ['valfrid', 'Valfrid sover gott. På rygg. Exakt mitt i sängen.'], ['skata', 'Skatan fick en egen spegel. Hon har lämnat tillbaka allt annat. Nästan.'], ['hero', '{n} har börjat på en ny Detektivbok. Den gamla var full.']];
   let sedanVem = 'frida';
   R.epilog = { w: 190, vw: 190, wide: true, cam: 0, key: () => sedanVem, paint: () => {
     const c = ART.mk(190, 180), g = c.getContext('2d'); g.fillStyle = '#1c1230'; g.fillRect(0, 0, 190, 180); for (let x = 0; x < 190; x += 10) { g.fillStyle = x % 20 ? '#5a1c34' : '#742844'; g.fillRect(x, 0, 10, 150); g.fillStyle = '#8f3a56'; g.fillRect(x + 2, 0, 1, 150); } g.fillStyle = '#6a4a34'; g.fillRect(0, 150, 190, 30); for (let y = 150; y < 180; y += 8) { g.fillStyle = '#8a644a'; g.fillRect(0, y, 190, 1); } ART.glow(g, 95, 104, 92, '#ffe2a0', 0.55); g.fillStyle = 'rgba(12,6,20,.45)'; g.beginPath(); g.ellipse(95, 168, 34, 5, 0, 0, 7); g.fill();

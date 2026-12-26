@@ -86,6 +86,7 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 .vila #inv{opacity:.4;pointer-events:none}
 @media(hover:hover){#val button:hover,#pop button:hover{color:#fff;background:#3d2c55}}
 @media(min-width:760px) and (min-height:481px){#inv{grid-template-columns:repeat(12,minmax(0,1fr))}#inv button,#inv i{height:66px}#val{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px) and (min-height:481px){#tools{position:fixed;top:auto;right:6px;bottom:34px;gap:4px;z-index:6}#tools button{width:40px;height:40px}}
 @media(max-height:480px) and (orientation:landscape){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 196px}#panel{border-top:0;border-left:3px solid var(--kant);padding:4px 6px;align-content:start}#inv{grid-template-columns:repeat(3,minmax(0,1fr))}#line{font-size:19px;line-height:21px;height:44px;white-space:normal}#val{padding:5px 6px;border-top:0;max-height:100%;overflow-y:auto}#val button{font-size:19px;padding:7px 9px}#tools{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));right:calc(28px + env(safe-area-inset-right,0px))}#panel:has(#val:not([hidden])){z-index:4}}
 /* Introt som tecknad serie */
 #serie{position:fixed;inset:0;z-index:20;background:#f4ead2;touch-action:none}
@@ -99,6 +100,7 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 #titel>*{width:min(100%,360px)}
 #titel label{text-align:center;font-size:22px;text-shadow:-2px 0 #0a0612,2px 0 #0a0612,0 -2px #0a0612,0 2px #0a0612}
 #titel .lank{min-height:40px;font-size:20px;color:var(--ljus);text-decoration:underline;text-underline-offset:4px;text-shadow:-2px 0 #0a0612,2px 0 #0a0612,0 -2px #0a0612,0 2px #0a0612}
+#titel .ljudtips{margin:0;text-align:center;font-size:19px;line-height:1.1;text-shadow:-2px 0 #0a0612,2px 0 #0a0612,0 -2px #0a0612,0 2px #0a0612}
 #titel .hopp{display:flex;align-items:center;justify-content:center;gap:8px}
 #titel .hopp span{font-size:21px;text-shadow:-2px 0 #0a0612,2px 0 #0a0612,0 -2px #0a0612,0 2px #0a0612}
 #titel .hopp .knapp{width:58px;padding:0;text-align:center}
@@ -115,6 +117,7 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 .ruta .rad button{min-width:96px;min-height:44px;background:#33264a;color:var(--ljus);padding:4px 12px}
 .uppdrag{list-style:none;margin:0;padding:0;display:grid;gap:4px}.uppdrag li{padding-left:1.35em;text-indent:-1.35em}.uppdrag li::before{content:'\2610\00a0\00a0'}.uppdrag li.klar{opacity:.62}.uppdrag li.klar::before{content:'\2611\00a0\00a0'}.skiss{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #8a6a40}
 .tips{background:#ecdcb4;color:#3a2418;padding:10px 12px}
+.led{display:grid;gap:3px;line-height:1.1;font-size:19px;padding:8px 12px}.led b{font-weight:400;color:#8a3a1c}.led span{padding-left:.8em;text-indent:-.8em}.led span::before{content:'\2022\00a0'}
 @media(max-height:480px) and (orientation:landscape){#pop.rad{top:auto;bottom:6px;left:6px;right:6px}#pop.rad button{width:100%}#panel:has(#pop.rad:not([hidden])) #line{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -413,7 +416,7 @@ const ART = (() => {
     line(b, 63, 65, 63, 80, '#1c1418', 2); b.strokeStyle = '#1c1418'; b.lineWidth = 1.4; b.beginPath(); b.arc(63, 92, 13, 3.3, 6.1); b.stroke();
     /* Hylla med tallrikar från Rörstrand */
     rect(b, 124, 46, 80, 4, '#8a5c34'); rect(b, 124, 46, 80, 1, '#bd8a55'); rect(b, 128, 50, 3, 6, '#6b4526'); rect(b, 197, 50, 3, 6, '#6b4526');
-    [133, 151, 169, 188].forEach((x, i) => { ell(b, x, 36, 8.6, 9.6, '#f7f6f2'); ell(b, x, 36, 7, 8, '#4a6fc4'); ell(b, x, 36, 6, 7, '#f7f6f2'); for (let k = 0; k < 6; k++) ell(b, x + Math.cos(k + i) * 3, 36 + Math.sin(k + i) * 3.6, 1.3, 1.3, '#3558b0'); ell(b, x, 36, 1.3, 1.3, i === 2 ? '#e0a838' : '#3558b0'); });
+    [133, 151, 169, 188].forEach((x, i) => { ell(b, x, 36, 8.6, 9.6, '#f7f6f2'); ell(b, x, 36, 7, 8, '#4a6fc4'); ell(b, x, 36, 6, 7, '#f7f6f2'); if (i === 2) { for (let k = 0; k < 6; k++) ell(b, x + Math.cos(k * 1.047 + 0.52) * 3.3, 36 + Math.sin(k * 1.047 + 0.52) * 3.9, 1.9, 2.1, '#4a86f0'); ell(b, x, 36, 1.7, 1.7, '#ffd23c'); return; } for (let k = 0; k < 6; k++) ell(b, x + Math.cos(k + i) * 3, 36 + Math.sin(k + i) * 3.6, 1.3, 1.3, '#3558b0'); ell(b, x, 36, 1.3, 1.3, '#3558b0'); });
     /* Kopparkärl på krokar */
     rect(b, 126, 57, 74, 1.6, '#3a2c2c');
     const pan = (x, r) => { line(b, x, 58, x, 66, '#7c4626', 1.6); ell(b, x, 66 + r, r, r, '#a4562c'); ell(b, x - r * 0.15, 66 + r * 0.9, r * 0.8, r * 0.8, '#d9814a'); ell(b, x - r * 0.35, 66 + r * 0.6, r * 0.3, r * 0.3, '#ffc08a'); };
@@ -503,19 +506,19 @@ const ART = (() => {
     b.globalAlpha = 0.35; ell(b, 142, 137, 46, 6, '#cbbba4'); b.globalAlpha = 1; [[104, 139, 1.7], [113, 135, 1.5], [122, 139, 1.6], [131, 135, 1.5], [140, 138, 1.4], [149, 134, 1.3], [158, 136, 1.1], [166, 132, 0.8]].forEach(a => spar(...a));
     const dark = !f.lit;
     const lamps = dark ? [{ x: 190, y: 60, r: 70, c: '#8fa2ff', a: 0.55 }, { x: 170, y: 150, r: 80, c: '#7f92ff', a: 0.42, sy: 0.4 }] : [{ x: 150, y: 96, r: 190, c: '#ffb060', a: 0.82 }, { x: 150, y: 150, r: 130, c: '#ffc070', a: 0.55, sy: 0.5 }, { x: 74, y: 92, r: 60, c: '#ffc070', a: 0.4 }, { x: 190, y: 60, r: 60, c: '#8fa2ff', a: 0.35 }];
-    const lt = light(L, dark ? '#171a3c' : '#3a3450', lamps);
+    const lt = light(L, dark ? '#2a3064' : '#3a3450', lamps);
     g.drawImage(lt.img, 0, 0);
     /* Utsikt */
     g.save(); arch(g, 168, 28, 46, 68); g.clip(); g.fillStyle = grad(g, 0, 28, 0, 78, [[0, '#121640'], [0.5, '#2f3172'], [1, '#6f4c88']]); g.fillRect(168, 20, 46, 60); stars(g, 0, 0, R, 0); for (let i = 0; i < 26; i++) rect(g, 168 + R() * 46 | 0, 26 + R() * 36 | 0, 1, 1, R() < 0.3 ? '#ffffff' : '#a9b2e8'); moon(g, 200, 44, 6); kinnekulle(g, 166, 78, 44, 7, '#3a3268', '#5a4478'); g.fillStyle = grad(g, 0, 78, 0, 98, [[0, '#7a5a90'], [1, '#1d2660']]); g.fillRect(168, 78, 46, 20); for (let i = 0; i < 26; i++) rect(g, 200 + (R() - 0.5) * 16, 79 + R() * 17 | 0, 3, 1, '#ffe9bf'); g.restore();
     poly(g, [[168, 30], [156, 24], [156, 100], [168, 96]], dark ? '#39457c' : '#8a98bc'); poly(g, [[214, 30], [226, 24], [226, 100], [214, 96]], dark ? '#313c70' : '#7d8cb4'); const fr = dark ? '#6a6f9c' : '#f0dcb4'; [[156, 24, 156, 100], [168, 30, 168, 96], [214, 30, 214, 96], [226, 24, 226, 100], [156, 49, 168, 52], [156, 75, 168, 75], [214, 52, 226, 49], [214, 75, 226, 75]].forEach(p => line(g, ...p, fr, 1.3)); rect(g, 158, 96, 66, 3, dark ? '#5a5f90' : '#ead8b4');
-    if (dark) { const v = g.createRadialGradient(180, 90, 40, 170, 100, 190); v.addColorStop(0, 'rgba(8,8,30,0)'); v.addColorStop(1, 'rgba(6,5,22,.82)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+    if (dark) { const v = g.createRadialGradient(180, 90, 40, 170, 100, 190); v.addColorStop(0, 'rgba(8,8,30,0)'); v.addColorStop(1, 'rgba(8,8,34,.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
     if (!f.featherTaken) { g.save(); g.translate(182, 95); g.rotate(-0.25); ell(g, 0, 0, 9, 2.2, dark ? '#56609c' : '#22283c'); ell(g, 3, -0.4, 5, 1.3, dark ? '#9aa4d8' : '#f4f4f8'); line(g, -11, 0.6, 9, -0.6, dark ? '#c0c8f0' : '#58c4b8', 0.8); g.restore(); }
     /* Myntkikaren */
     const T = mk(W, H), t = ctxOf(T);
      poly(t, [[243, 104], [247, 104], [235, 150], [231, 150]], '#a8713f'); poly(t, [[246, 104], [250, 104], [262, 150], [258, 150]], '#7a4e2c'); rect(t, 245, 104, 3, 43, '#8f5f34');
     t.save(); t.translate(246, 94); t.rotate(0.28); t.fillStyle = grad(t, 0, -6, 0, 6, [[0, '#ffe08a'], [0.35, '#d99a34'], [1, '#6e4418']]); t.fillRect(-20, -5, 24, 10); t.fillRect(4, -3.6, 15, 7.2); t.fillRect(19, -2.6, 8, 5.2); [-20, 2, 17].forEach(x => rect(t, x, -5.6, 2.4, 11.2, '#8f5f20')); t.restore();
     rect(t, 240, 100, 12, 14, '#4a4a5c'); rect(t, 240, 100, 12, 1.4, '#8c8ca4'); rect(t, 243, 103, 6, 1.4, '#0c0a14'); rect(t, 242, 107, 8, 5, '#e8dcb8'); rect(t, 245, 108, 2, 3, '#8a2c40');
-    const tl = light(T, dark ? '#343c74' : '#d8b8a0', dark ? [{ x: 226, y: 90, r: 50, c: '#8fa2ff', a: 0.4 }] : [{ x: 160, y: 100, r: 140, c: '#ffb060', a: 0.4 }]).img;
+    const tl = light(T, dark ? '#434c8a' : '#d8b8a0', dark ? [{ x: 226, y: 90, r: 50, c: '#8fa2ff', a: 0.4 }] : [{ x: 160, y: 100, r: 140, c: '#ffb060', a: 0.4 }]).img;
     const pal = quantize(out, null, 120, 12); quantize(tl, null, 36, 6);
     return { img: out, front: { img: tl, y: 150 }, map: lt.map, pal, w: W };
   }
@@ -1390,7 +1393,7 @@ const ART = (() => {
     b.globalAlpha = 0.3; ell(b, 300, 146, 84, 3.4, '#201828'); b.globalAlpha = 1; b.save(); b.translate(0, 145 * 0.055); b.scale(1, 0.945); storRadhus(b, R, 300, 145); b.restore();
     /* Greven i brons */
     b.globalAlpha = 0.3; ell(b, 196, 151, 18, 3, '#201828'); b.globalAlpha = 1; rect(b, 182, 144, 28, 6, '#b8aca4'); rect(b, 182, 144, 28, 1, '#f0e8e0'); rect(b, 185, 118, 22, 26, '#cfc4ba'); rect(b, 185, 118, 3, 26, '#efe6dc'); rect(b, 203, 118, 4, 26, '#968a86'); rect(b, 183, 116, 26, 3, '#dcd2c8'); text(b, 'M G', 196, 126, '#5c4c4c', 9); text(b, 'D L G', 196, 134, '#5c4c4c', 9);
-    const br = ['#5a7a6c', '#34504a'], q = ctxOf(L); q.save(); q.translate(196, 116); part(q, cap(-3, -14, -4, 0, 4.4), br); part(q, cap(3, -14, 4, 0, 4.4), br); part(q, P2('M-7 -30Q0 -34 7 -30L10 -10Q0 -7 -10 -10Z'), br); part(q, cap(6, -28, 13, -21, 3.6), br); part(q, cap(-6, -28, -9, -18, 3.6), br); part(q, P2('M-6 -30Q-8 -44 0 -45Q8 -44 6 -30Q0 -34 -6 -30Z'), ['#4c6a5e', '#2c443e']); part(q, el(0, -38, 4, 4.8), ['#86a898', '#547468']); part(q, P2('M-10 -42Q0 -46 10 -42Q6 -48 0 -48.6Q-6 -48 -10 -42Z'), br); q.fillStyle = '#26403a'; q.fillRect(-2, -38.6, 1, 1); q.fillRect(1.2, -38.6, 1, 1); q.restore();
+    const br = ['#5a7a6c', '#34504a'], q = ctxOf(L); q.save(); q.translate(196, 116); part(q, cap(-3, -14, -4, 0, 4.4), br); part(q, cap(3, -14, 4, 0, 4.4), br); part(q, P2('M-7 -30Q0 -34 7 -30L10 -10Q0 -7 -10 -10Z'), br); part(q, cap(6, -28, 13, -21, 3.6), br); part(q, cap(-6, -28, -9, -18, 3.6), br); part(q, P2('M-6 -30Q-8 -44 0 -45Q8 -44 6 -30Q0 -34 -6 -30Z'), ['#4c6a5e', '#2c443e']); part(q, el(0, -38, 4.6, 5), ['#8fb2a2', '#6a8c7e']); part(q, P2('M-10 -42Q0 -46 10 -42Q6 -48 0 -48.6Q-6 -48 -10 -42Z'), br); q.fillStyle = '#1c302c'; q.fillRect(-3, -39, 1, 2); q.fillRect(2, -39, 1, 2); q.fillStyle = '#5c7e70'; q.fillRect(-1, -37, 1, 2); q.fillStyle = '#34504a'; q.fillRect(-2, -35, 4, 1); q.restore();
     /* Ingegärds stånd */
     b.globalAlpha = 0.3; rect(b, 62, 151, 96, 4, '#201828'); b.globalAlpha = 1; [64, 152].forEach(x => rect(b, x, 84, 3, 68, '#8a6a50')); markis(b, 56, 78, 106, 16, '#4f9a5c', '#f8f4ea', 9); rect(b, 66, 94, 86, 28, '#4a5a4c'); 
     /* Glenns vagn, eller den lediga platsen */
@@ -1426,7 +1429,7 @@ const ART = (() => {
     rect(b, 66, 78, 50, 34, '#7a5a44'); for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) { rect(b, 69 + i * 9, 81 + r * 16, 7.4, 12, ['#5b9ade', '#e2b23c', '#c8443c', '#7a9a5c', '#d8b8e0'][(i + r * 2) % 5]); rect(b, 70 + i * 9, 83 + r * 16, 5.4, 2, '#ffffff'); }
     fonst(b, 134, 36, 26, 32, '#f4efe6', '#7ca8d0', 3);
     /* Svart tavla */
-    rect(b, 172, 26, 48, 38, '#8a6448'); rect(b, 174, 28, 44, 34, '#26302e'); text(b, 'I DAG', 196, 34, '#f4f2ea', 11); text(b, 'Läckökringla', 196, 43, '#f6dc90', 10); text(b, '20 kr', 196, 52, '#f4f2ea', 11);
+    rect(b, 164, 26, 64, 38, '#8a6448'); rect(b, 166, 28, 60, 34, '#26302e'); text(b, 'I DAG', 196, 34, '#f4f2ea', 11); text(b, 'Läckökringla', 196, 43, '#f6dc90', 10); text(b, '20 kr', 196, 52, '#f4f2ea', 11);
     /* Trappan */
     b.save(); b.beginPath(); b.rect(236, 15, 84, 113); b.clip(); rect(b, 236, 15, 84, 113, '#5c4438'); for (let i = 0; i < 13; i++) { const x = 244 + i * 6.4, y = 122 - i * 9; rect(b, x, y, 90, 3, '#c89a70'); rect(b, x, y, 90, 0.9, '#f0c89c'); rect(b, x, y + 3, 90, 6, mix('#7a5440', '#46302a', i / 14)); } line(b, 242, 96, 324, -18, '#e4c498', 3); b.restore(); rect(b, 238, 84, 6, 44, '#a47c54'); rect(b, 238, 84, 1.6, 44, '#e4c498'); ell(b, 241, 82, 4, 4, '#c49a6c');
     const lt = light(L, [[0, '#a89c98'], [0.6, '#b4a8a0'], [1, '#aa9c94']], [{ x: 30, y: 90, r: 150, c: '#fff0d0', a: 0.6 }, { x: 147, y: 52, r: 120, c: '#eaf2ff', a: 0.35 }, { x: 196, y: 90, r: 120, c: '#ffd8a0', a: 0.45 }, { x: 130, y: 156, r: 170, c: '#ffe8c0', a: 0.35, sy: 0.4 }]); g.drawImage(lt.img, 0, 0);
@@ -1572,8 +1575,18 @@ const ART = (() => {
     const T = mk(W, H), t = ctxOf(T), R = rnd(77); t.globalAlpha = 0.4; rect(t, 120, 166, 220, 4, '#0c0818'); t.globalAlpha = 1; rect(t, 122, 150, 216, 17, '#f4eee6'); for (let x = 122; x < 338; x += 9) poly(t, [[x, 150], [x + 9, 150], [x + 9, 164 + (x % 2)], [x + 4.5, 168], [x, 164]], x % 2 ? '#fdf8f0' : '#dcd2cc'); poly(t, [[126, 143], [334, 143], [338, 150], [122, 150]], '#fffaf2');
     const fat = (x, c) => { ell(t, x, 146, 7, 1.8, '#dce0ec'); c(x); }; [[140, x => { for (let i = 0; i < 7; i++) ell(t, x - 5 + i * 1.7, 144 - (i % 2) * 2, 2, 1.7, '#d89a50'); }], [166, x => { ell(t, x, 142, 6, 4, '#f4d8e0'); rect(t, x - 6, 142, 12, 4, '#f8ecd8'); ell(t, x, 138, 1.4, 1.4, '#d83c48'); }], [196, x => { for (let i = 0; i < 4; i++) { ell(t, x - 5 + i * 3.4, 144.6, 3.4, 1.2, '#d9983c'); } }], [229, x => { ell(t, x, 143, 5, 3.4, '#8ac05c'); ell(t, x + 2, 141.6, 2, 1.6, '#c8443c'); }], [290, x => { t.strokeStyle = '#c8803c'; t.lineWidth = 1.8; [-3, 3].forEach(k => { t.beginPath(); t.arc(x + k, 143.6, 2.4, 0, 7); t.stroke(); }); }], [318, x => { for (let i = 0; i < 6; i++) ell(t, x - 4 + i * 1.7, 144 - (i % 2) * 1.6, 1.8, 1.8, '#c8343c'); }]].forEach(a => fat(...a)); [152, 181, 214, 246, 276, 304, 328].forEach((x, i) => { rect(t, x, 139, 3, 7, ['#f6c83c', '#e8605c', '#8fc0e8'][i % 3]); rect(t, x, 138, 3, 1.4, '#ffffff'); });
     poly(t, [[251.6, 138], [264.4, 138], [262.6, 147], [253.4, 147]], '#fdfcfa'); poly(t, [[260, 138], [264.4, 138], [262.6, 147], [259.6, 147]], '#b8c0d8'); rect(t, 250.6, 136.6, 14.8, 2.4, '#ffffff'); rect(t, 250.6, 138.4, 14.8, 0.8, '#8d97b8'); rect(t, 253, 141.4, 10.2, 1.4, '#3c62bc'); ell(t, 258, 136.8, 6, 1.4, '#5a3c2c'); const q = ctxOf(T); q.save(); q.translate(250, 115); q.drawImage(ART.blommaS(1), -4, -1, 24, 24); q.restore();
-    quantize(T, null, 64, 6); const pal = quantize(out, null, 160, 10); return { img: out, front: { img: T, y: 166 }, map: bas.map, pal, w: W };
+    quantize(T, null, 64, 6); const pal = quantize(out, null, 160, 10); 
+    /* Jämnt lyktljus över gästerna, så att ingen blir grå i ansiktet */
+    const ljus = mk(W, H), lj = ctxOf(ljus); lj.drawImage(bas.map, 0, 0); lj.globalAlpha = 0.8; rect(lj, 0, 0, W, H, '#7c6e60'); lj.globalAlpha = 1;
+    return { img: out, front: { img: T, y: 166 }, map: ljus, pal, w: W };
   };
+  /* Barnet på studsmattan: k = 0 armarna upp, 1 armarna ut */
+  ART.barnS = (() => { const c = {}; return k => c[k] || (c[k] = sprite(24, 32, g => {
+    g.translate(12, 0); const hud = ['#f6c6a4', '#cf9076'], har = ['#7a4a30', '#4c2c1e'], tr = ['#5cb06a', '#3a7c4c'], by = ['#4468a8', '#2c4678'];
+    [-1, 1].forEach(s => { part(g, cap(s * 2.2, 21, s * (k ? 3.4 : 2.2), 27, 1.7), by); part(g, el(s * (k ? 4.2 : 2.6), 28.6, 2.2, 1.4), ['#f0b83c', '#b07c20']); part(g, k ? cap(s * 4, 15.4, s * 8.6, 17.4, 1.4) : cap(s * 4, 15, s * 7.6, 9.4, 1.4), hud); part(g, el(s * 6.4, k ? 8 : 10.6, 2, 2.8), har); });
+    part(g, P2('M-4 13.6Q0 12.2 4 13.6L4.4 21.6L-4.4 21.6Z'), tr); part(g, el(0, 8.4, 5, 5), hud); part(g, P2('M-5.2 8Q-5.6 2.4 0 2.4Q5.6 2.4 5.2 8Q2.6 5 0 5.6Q-2.6 5 -5.2 8Z'), har);
+    g.fillStyle = '#2a1a24'; g.fillRect(-3, 8, 1, 2); g.fillRect(2, 8, 1, 2); g.fillStyle = '#b8433c'; g.fillRect(-1, 11, 3, 1);
+  })); })();
   ART.lyktorS = (() => { const c = {}; return k => c[k] || (c[k] = sprite(12, 16, g => { const f = ['#ffb84a', '#ff8a6a', '#ffe07a', '#8fd0f0'][k]; g.fillStyle = '#2a2038'; g.fillRect(5.4, 0, 1.2, 3); part(g, el(6, 8.4, 4.8, 5.4), [f, mix(f, '#8a2c20', 0.35)], -0.8, -1); g.fillStyle = '#2a2038'; g.fillRect(4, 2.6, 4, 1.2); g.fillRect(4, 13, 4, 1.2); })); })();
 
   /* ---------- Föremål ---------- */
@@ -1684,10 +1697,21 @@ const SND = (() => {
       step++; next += s.t;
     }
   }
+  /* iPhone tystar spelet vid samtal och larm. Väck det igen vid nästa tryck, och bygg om det om det inte vaknar. */
+  let sovit = 0, klockT = -1, klockN = 0;
+  function vack() {
+    if (!ac) return; const nu = performance.now();
+    const fast = ac.state === 'running' && ac.currentTime === klockT && nu - klockN > 1200;
+    if (ac.state === 'running' && !fast) { sovit = 0; if (ac.currentTime !== klockT) { klockT = ac.currentTime; klockN = nu; } return; }
+    if (ac.state === 'closed' || (sovit && nu - sovit > 900)) { const g = ac; clearInterval(timer); ac = null; chan.song = null; chan.g = null; next = 0; sovit = 0; klockT = -1; try { const p = g.close && g.state !== 'closed' && g.close(); if (p && p.catch) p.catch(() => { }); } catch (e) { } boot(); return; }
+    if (!sovit) sovit = nu; tyst(() => fast ? ac.suspend().then(() => ac && ac.resume()) : ac.resume());
+  }
+  const tyst = f => { try { const p = f(); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  ['pointerup', 'touchend', 'keydown'].forEach(n => document.addEventListener(n, vack, true));
   function boot() {
     try {
       if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = on ? 1 : 0; master.connect(ac.destination); mus = ac.createGain(); mus.gain.value = 0.78; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; mus.connect(lp); lp.connect(master); fx = ac.createGain(); fx.gain.value = 0.8; fx.connect(master); timer = setInterval(tick, 60); }
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') tyst(() => ac.resume());
     } catch (e) { ac = null; }
   }
   function noise(t, d, f0, f1, v, q) { const n = ac.createBufferSource(), len = Math.ceil(ac.sampleRate * d), bf = ac.createBuffer(1, len, ac.sampleRate), a = bf.getChannelData(0); for (let i = 0; i < len; i++) a[i] = Math.random() * 2 - 1; n.buffer = bf; const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.Q.value = q || 1; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + d); const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); n.connect(b); b.connect(g); g.connect(fx); n.start(t); }
@@ -1727,7 +1751,7 @@ const SND = (() => {
   return {
     boot, play(s) { if (s === cur) return; cur = s; step = 0; next = 0; }, fx(n) { if (ac && on && ac.state === 'running') try { FX[n](ac.currentTime + 0.01); } catch (e) { } },
     set on(v) { on = v; if (master) master.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, 0.03); }, get on() { return on; },
-    pause(p) { if (ac) p ? ac.suspend() : ac.resume(); }
+    pause(p) { if (ac) { sovit = 0; tyst(() => p ? ac.suspend() : ac.resume()); } }
   };
 })();
 
@@ -2197,7 +2221,7 @@ const GAME = (() => {
     let vx = Math.max(10, Math.min(W - w - 10, x - w / 2)), vy = Math.max(6, Math.min(H - h - 6, y - h));
     /* Aldrig under knapparna uppe till höger: kort text flyttas åt sidan, lång text under dem */
     const kr = $('tools').getBoundingClientRect(), sr = stage.getBoundingClientRect(), kx = kr.left - sr.left, ky = kr.bottom - sr.top;
-    if (kr.width && kr.left < sr.right && vx + w > kx - 4 && vy < ky + 2) { if (w + 16 <= kx) vx = kx - w - 6; else vy = ky + 4; }
+    if (kr.width && kr.left < sr.right && kr.top < sr.bottom && vx + w > kx - 4 && vy < ky + 2) { if (w + 16 <= kx) vx = kx - w - 6; else vy = ky + 4; }
     talkEl.style.left = Math.round(vx) + 'px'; talkEl.style.top = Math.round(vy) + 'px';
   }
 
@@ -2219,7 +2243,7 @@ const GAME = (() => {
   let pek = null; const pekXY = [95, 90];
   function choose(opts, p) {
     const e = era; return new Promise(r0 => {
-      const res = o => { if (e === era) r0(o); }, el = $('val'); el.replaceChildren(); el.scrollTop = 0; el.hidden = false; pek = p ? { traff: p.traff, res: o => { pek = null; el.hidden = true; res(o); } } : null; if (p) { const h = document.createElement('p'); h.textContent = p.rubrik; el.append(h); }
+      const res = o => { if (e === era) r0(o); }, el = $('val'); el.replaceChildren(); el.scrollTop = 0; el.hidden = false; pek = p && p.traff ? { traff: p.traff, res: o => { pek = null; el.hidden = true; res(o); } } : null; if (p) { const h = document.createElement('p'); h.textContent = p.rubrik; el.append(h); }
       pickOpts(opts.filter(o => !o.when || o.when())).forEach(o => { const b = document.createElement('button'); b.textContent = txt(o.t); if (o.id && !o.alltid && S.sagt[o.id]) b.className = 'sagt'; if (o.okand) { b.className = 'okand'; b.setAttribute('aria-label', 'Ett svar du inte har hittat än'); } b.dataset.id = o.id || ''; b.onclick = e => { e.stopPropagation(); SND.fx('klick'); if (o.id && !o.alltid) S.sagt[o.id] = 1; el.hidden = true; pek = null; res(o); }; el.append(b); });
     });
   }
@@ -2426,6 +2450,7 @@ const GAME = (() => {
     /* Genvägarna syns när man har klarat delen före och börjat om, eller när hela spelet är klart */
     const hopp = ['två', 'tre', 'fyra'].map((n, k) => [k + 2, n]).filter(([d]) => klarat(sv) >= d - 1 && (sv.f.slut4 || !sv.f['slut' + (d > 2 ? d - 1 : '')]));
     if (hopp.length) { const r = E('div', 'hopp'); r.append(E('span', '', 'Hoppa till del')); hopp.forEach(([d, n]) => { const b = B(String(d), 'knapp lugn', () => start(null, 'del' + d)); b.setAttribute('aria-label', 'Hoppa till del ' + n); r.append(b); }); el.append(r); }
+    if (/iPhone|iPod/.test(navigator.userAgent)) el.append(E('p', 'ljudtips', 'Hör du inget? Slå av ljudlöst läge på telefonen.'));
     if (sv) el.append(B('Se introt', 'lank', async () => { SND.boot(); await SERIE.spela(i.value.trim().slice(0, 14) || 'Dalf', sv.opt); if (mode === 'titel') SND.play('titel'); }));
     SND.play('titel');
   }
@@ -2470,7 +2495,7 @@ const GAME = (() => {
     /* för test: var glimtarna hamnar i det synliga rummet */
     glimtar: () => { cam = Math.round(cam); return hots().filter(h => !h.person && h.glimt !== false).map(h => [h.id, glimtPunkt(h)]); },
     get kam() { return cam; },
-    get pekar() { return pek ? pekXY : null; }, pekXY, paus, blick, hopp, stel, skaka, $, wait, has, say, talk, choose, go, setRoom, walk: (id, x, y, free) => walk(id === 'hero' ? hero : actor(id), x, y, free), actor, run,
+    get pekar() { return pek ? pekXY : null; }, pekXY, get upptagen() { return busy > 0 || !!speech; }, paus, blick, hopp, stel, skaka, $, wait, has, say, talk, choose, go, setRoom, walk: (id, x, y, free) => walk(id === 'hero' ? hero : actor(id), x, y, free), actor, run,
     get rum() { return room && room.id; }, get hero() { return hero; }, get S() { return S; }, get T() { return T; }, set focus(x) { focus = x; pan = null; }, addFx: f => fx.push(f), addActor: a => { const o = Object.assign({ view: 'front', flip: false, path: [] }, a); actors.push(o); return o; },
     look(d) { hero.view = d === 'v' || d === 'h' ? 'side' : d; hero.flip = d === 'v'; },
     async reach(ms) { hero.reach = 1; await wait(ms || 380); hero.reach = 0; },
@@ -2587,7 +2612,7 @@ const STORY = (() => {
         { id: 'gryta', n: 'grytan', r: [46, 78, 34, 29], w: [82, 155, 'back'], look: () => F().smor ? 'Fisksoppa. Snart med fisk.' : 'Den bubblar misstänkt. Kent säger att det är soppa. Grytan har inte uttalat sig.' },
         { id: 'eld', n: 'elden', r: [34, 107, 60, 15], w: [68, 155, 'back'], look: 'En rejäl brasa. I en spis där man kan parkera en liten bil.' },
         { id: 'durkslag', n: 'durkslaget', r: [163, 58, 23, 25], w: [178, 156, 'back'], def: 'plocka', when: f => !f.durk, look: 'Ett durkslag av plåt. Det släpper ut vattnet och behåller resten. Klokare än de flesta.' },
-        { id: 'tallrikar', n: 'tallrikarna', r: [122, 25, 78, 23], w: [160, 156, 'back'], look: 'Blåvita tallrikar från Rörstrand i Lidköping. Alma har målat dem. Mönstret på den tredje är lite annorlunda. En gul prick i mitten. Undrar varför?' },
+        { id: 'tallrikar', n: 'tallrikarna', r: [122, 25, 78, 23], w: [160, 156, 'back'], look: 'Blåvita tallrikar från Rörstrand i Lidköping. Alma har målat dem. Den tredje har ett eget mönster. En enda blå blomma, med en gul prick i mitten.' },
         { id: 'kastruller', n: 'kastrullerna', r: [126, 58, 34, 24], w: [146, 156, 'back'], look: 'Kopparkastruller. Så blanka att jag kan se mig själv. Jag ser ut som en rund, orange person.' },
         { id: 'fonster', glimt: [213, 58], n: 'fönstret', r: [209, 41, 48, 50], w: [234, 156, 'back'], look: () => F().vetSked ? 'Öppet fönster, försvunnen sked. Precis som i tornrummet. Någon här i trakten gillar öppna fönster.' : 'Fönstret står öppet mot natten. Man ser ända till Kinnekulle.' },
         { id: 'krok', glimt: [263, 61], n: 'kroken', r: [257, 52, 14, 28], w: [252, 156, 'back'], look: () => 'En tom krok. Under den syns ett blekt märke på väggen, format som en sked.' },
@@ -2659,7 +2684,7 @@ const STORY = (() => {
   /* ---------- Samtal ---------- */
   const fridaTree = [
     { id: 'f1', t: 'Vilka var på slottet i går kväll?', go: async () => { await both(['frida', 'Fyra stycken. Kocken Kent. Trädgårdsmästaren Tilda. Fiskaren Folke från Spiken. Och Alma, som målar porslin på Rörstrand.'], ['hero', 'Och du?'], ['paus', 300], ['frida', 'Och jag! Men jag har redan förhört mig själv. Jag var oskyldig.']); F().misstankta = 1; } },
-    { id: 'f2', t: 'Vad går den gyllene nyckeln till?', go: () => both(['frida', 'Det är det som är så spännande. Ingen vet!'], ['frida', 'Greve Magnus Gabriel De la Gardie lät göra den på 1600-talet. Sedan glömde han berätta varför.'], ['hero', 'Så ni ska visa upp en nyckel som inte går till något?'], ['frida', 'Den går till NÅGOT, {n}. Vi har bara inte hittat hålet.']) },
+    { id: 'f2', t: 'Vem lät göra den gyllene nyckeln?', go: () => both(['frida', 'Greve Magnus Gabriel De la Gardie, på 1600-talet. Sedan glömde han berätta varför.'], ['hero', 'Så ni ska visa upp en nyckel som inte går till något?'], ['frida', 'Den går till NÅGOT, {n}. Vi har bara inte hittat hålet.']) },
     { id: 'f3', t: 'Hur får jag upp torndörren?', when: () => !F().dorr, go: () => F().karvar ? both(['frida', 'Smörj låset! Jag hade olja, men den tog slut när jag smorde min cykel.'], ['hero', 'Finns det något annat som är halt här?'], ['frida', 'Inget jag kommer på. Fråga i köket. Där är allting kladdigt.']) : say('frida', 'Med järnnyckeln du fick av mig. Använd den på dörren. Hur svårt kan det vara?') },
     { id: 'f4', t: 'Får jag låna lyktan där borta?', when: () => !F().lykta, go: () => both(['frida', 'Ta den! Fast den är släckt, och tändstickorna har Kent beslagtagit.'], ['frida', 'Han säger att han behöver dem för "matlagningens skull".']) },
     { id: 'f7', t: 'Var är hinken till brunnen?', when: () => !F().slev, go: () => both(['frida', 'Kent lånade den. Han skulle koka soppa till hundra personer.'], ['hero', 'Och fick ni tillbaka den?'], ['paus', 600], ['frida', 'Vi fick tillbaka soppan.']) },
@@ -2741,7 +2766,7 @@ const STORY = (() => {
       await both(['kent', 'SLEVEN! Du hitta\'n!'], ['kent', 'Förlåt för dä i tisdags. Dä va du som hade rätt om timjan.']);
       k.view = 'side'; k.flip = true; k.reach = 1; await wait(500); k.reach = 2; await wait(500); k.reach = 0; k.view = 'front';
       await both(['kent', 'Mmm. Hm. Äh. Dä saknas la nôtt.'], ['hero', 'Salt?'], ['paus', 1000], ['kent', 'Fisk. Ja har glömt fisken.'], ['fx', 'trumpet'], ['paus', 1500]); await wait(500);
-      F().smor = 1; k.view = 'side'; G.take('smor'); await both(['kent', 'Dä här lär ta hela natta. Ta smöret du, degen får klara sej utan.'], ['hero', 'Tack, Kent!']);
+      F().smor = 1; k.view = 'side'; G.take('smor'); await both(['kent', 'Dä här lär ta hela natta. Ta smöret du, degen får klara sej utan.'], ['hero', 'Tack, Kent! Vilken fin tallrik du har där. Den med den blå blomman.'], ['kent', 'Den ä frå Rörstrand. Dä ä Alma som har målat\'n. Rör\'n ente, dä ä den enda som ä ren.']);
     },
     'ge:lykta+kent': () => say('kent', 'Vill du ha eld får du tända på brasan. Som vanlit fôlk.'),
     'plocka:durkslag': async () => { await both(['hopp', 'kent'], ['kent', 'Hallå där! Va sa du mä dä te?'], ['hero', 'Får jag låna det?'], ['kent', 'Ta\'t du. Dä ä trasit. Dä ä ju fullt mä hål!']); await G.reach(); F().durk = 1; G.take('durkslag'); },
@@ -2820,7 +2845,7 @@ const STORY = (() => {
     }
     await G.go('borggard', 40, 166, 'side', false); await wait(700);
     await say('frida', '{n}! Äntligen!'); await G.walk('hero', 214, 163); G.look('h');
-    await both(...(sedd ? [['frida', 'Tack för att du kom så fort!'], ['hero', 'När såg du nyckeln senast?'], ['frida', 'I går kväll. Då låg den i sitt skrin uppe i tornrummet. Nu är skrinet tomt!']] : [['frida', 'Den är borta! Borta, borta, borta!'], ['hero', 'Vad är borta?'], ['frida', 'Den gyllene nyckeln! Den låg i sitt skrin uppe i tornrummet. Nu är skrinet tomt!']]), ['frida', 'Jag blev så rädd att jag sprang ner och smällde igen dörren. Och nu har låset kärvat.'],
+    await both(...(sedd ? [['frida', 'Tack för att du kom så fort!'], ['hero', 'När såg du nyckeln senast?'], ['frida', 'I går kväll. Då låg den i sitt skrin uppe i tornrummet. Nu är skrinet tomt!']] : [['frida', 'Den är borta! Borta, borta, borta!'], ['hero', 'Vad är borta?'], ['frida', 'Den gyllene nyckeln! Den låg i sitt skrin uppe i tornrummet. Nu är skrinet tomt!']]), ['hero', 'Vad går nyckeln till?'], ['frida', 'Det är ingen som vet! Vi har letat efter hålet i trehundra år.'], ['frida', 'Jag blev så rädd att jag sprang ner och smällde igen dörren. Och nu har låset kärvat.'],
       ['hero', 'Lugn. Jag är detektiv. Jag har förstoringsglas och allt.'], ['frida', 'Tack och lov. Här är tornnyckeln. Den är av järn och inte ett dugg gyllene.']);
     G.actor('frida').reach = 1; await wait(350); G.actor('frida').reach = 0; G.take('jarnnyckel');
     await both(['frida', 'Ta dig in i tornet och ta reda på vem som gjorde det. Jag står här och oroar mig så länge.']);
@@ -2842,13 +2867,25 @@ const STORY = (() => {
     await say('hero', 'Skatan! Och hon har nyckeln i näbben!', { at: [160, 172] }); await say('hero', 'Det var DEN som glittrade i takrännan på borggården! Hon hade den gömd där hela tiden!', { at: [160, 172] }); await say('hero', 'Hon satte sig i masten på fiskaren Folkes båt.', { at: [160, 172] });
     await G.go('torn', 262, 160, 'side', true); const fr = G.addActor({ id: 'frida', x: 30, y: 148, view: 'side' });
     await G.walk('frida', 190, 162); G.look('v');
-    await both(['frida', 'Nittiotvå trappsteg! Hittade du ... pust ... tjuven?'], ['hero', 'Det var skatan. Hon sitter i Spiken just nu, med nyckeln i näbben.'], ['frida', 'En SKATA? Jag har förhört fyra oskyldiga människor! Och mig själv!'], ['hero', 'Nyckeln låg gömd i takrännan.'], ['frida', 'Den skulle ju ha rensats i våras!'], ['hero', 'Jag måste till Spiken innan hon flyger vidare.'], ['frida', 'Ta min cykel! Den står vid muren. Nyoljad och allt.'], ['hero', 'Bra. Min fick punka på vägen hit.'], ['hero', 'Och jo, jag hörde det. Eller, jag hörde det inte.'], ['frida', 'Och så får du övertala Folke. Och Folke lånar inte ut något gratis. Särskilt inte sin mast.'], ['hero', 'Vad brukar han vilja ha?'], ['frida', 'Förra gången var det en dragspelslektion.']);
+    await both(['frida', 'Nittiotvå trappsteg! Hittade du ... pust ... tjuven?'], ['hero', 'Det var skatan. Hon sitter i Spiken just nu, med nyckeln i näbben.'], ['frida', 'En SKATA? Jag har förhört fyra oskyldiga människor! Och mig själv!'], ['hero', 'Nyckeln låg gömd i takrännan.'], ['frida', 'Den skulle ju ha rensats i våras!'], ['hero', 'Jag måste till Spiken innan hon flyger vidare.'], ['frida', 'Ta min cykel! Den står vid muren. Nyoljad och allt.'], ['hero', 'Bra. Min fick punka på vägen hit.'], ['frida', 'Åh nej! Hur långt hade du kvar?'], ['paus', 500], ['hero', 'Tolv meter.'], ['frida', 'Och så får du övertala Folke. Och Folke lånar inte ut något gratis. Särskilt inte sin mast.'], ['hero', 'Vad brukar han vilja ha?'], ['frida', 'Förra gången var det en dragspelslektion.']);
     await wait(300); await say('narr', 'Ingen av dem märkte att greven på tavlan följde dem med blicken.');
     await visaKarta([[226, 80], [217, 87], [203, 84], [198, 72], [201, 60], [207, 53]], 209, 46, 'on');
     S.f.slut = 1; G.punkt(); await say('narr', 'Slut på del ett. I del två: Spiken, en dragspelande fiskare och en mycket hög mast.');
     const v = await G.choose([{ t: 'Vidare till Spiken', id: 'z' }, { t: 'Till startbilden', id: 'x' }, { t: 'Stanna i tornrummet och titta runt', id: 'y' }]);
     if (v.id === 'z') return STORY.del2(); await G.go('torn', 200, 160, 'front'); if (v.id === 'x') setTimeout(G.titel, 50);
   }
+
+  /* ---------- Detektivboken: uppdrag och ledtrådar. Bara sådant man redan har fått veta. ---------- */
+  const lista = (d, E, mal, led, rubrik) => {
+    const l = E('ul', 'uppdrag'); const m = mal.filter(Boolean), gjort = m.filter(x => x[1]).slice(-2); /* bara de två senast klara, så att boken får plats på en telefon */
+    m.filter(x => !x[1] || gjort.includes(x)).forEach(([t, k]) => l.append(E('li', k ? 'klar' : '', t))); d.append(l);
+    const x = led.filter(Boolean); if (x.length) { const p = E('div', 'tips led'); p.append(E('b', '', rubrik || 'Ledtrådar')); x.forEach(t => p.append(E('span', '', t))); d.append(p); }
+  };
+  const boksida = (d, f, S, E) => {
+    if (!f.intro || f.del2) return;
+    lista(d, E, [['Ta reda på vem som tog den gyllene nyckeln', f.slut], ['Öppna torndörren', f.dorr], f.dorr && ['Undersök tornrummet', f.sagtKlart], f.sagtKlart && ['Spana efter tjuven', f.slut]],
+      ['Ingen vet vilket hål nyckeln passar i.', f.misstankta && 'I går var Kent, Tilda, Folke, Alma och Frida här.', f.vetSked && 'Kents sked försvann genom ett öppet fönster.', f.skrinSett && 'Skrinet har små repor på kanten.', f.sparSett && 'Spår: tre tår framåt, en bakåt.', f.fjader && 'En svartvit fjäder på fönsterbrädan.', f.slut && 'Tjuven är skatan! Hon flög till Spiken.']);
+  };
 
   /* ---------- Detektivboken: tre tips per läge ---------- */
   function hint(f, S) {
@@ -2873,7 +2910,7 @@ const STORY = (() => {
     });
   };
 
-  return { nollstall, verktyg: { px, twinkle, glitter, steam, draw, visaKarta, both, me, hej }, igen, hemligt, rooms, items, color, height, voice, on, nej, hint, intro, om: 'Berättelsen och personerna är påhittade. Läckö slott, Vänern, Kinnekulle, Spiken och Rörstrand finns på riktigt. I Spiken kallas siklöjan för sil, det är också sant. Slottet började byggas 1298, och greve Magnus Gabriel De la Gardie byggde ut det från 1650-talet.' };
+  return { lista, boksida, nollstall, verktyg: { px, twinkle, glitter, steam, draw, visaKarta, both, me, hej }, igen, hemligt, rooms, items, color, height, voice, on, nej, hint, intro, om: 'Berättelsen och personerna är påhittade. Läckö slott, Vänern, Kinnekulle, Spiken och Rörstrand finns på riktigt. I Spiken kallas siklöjan för sil, det är också sant. Slottet började byggas 1298, och greve Magnus Gabriel De la Gardie byggde ut det från 1650-talet.' };
 })();
 
 </script>
@@ -3167,6 +3204,14 @@ const STORY = (() => {
     await both(['folke', 'Pffft. Hörde du? Så låter sorg.'], ['hero', 'Det måste vara fiskaren Folke. Och det där måste ha varit ett dragspel.']);
   };
 
+  /* ---------- Detektivbokens anteckningar ---------- */
+  const sida1 = STORY.boksida;
+  STORY.boksida = (d, f, S, E) => {
+    if (!f.del2 || f.del3) return sida1(d, f, S, E);
+    STORY.lista(d, E, [['Kom upp i masten till skatan', f.klattrat], f.vetHal && ['Laga Folkes dragspel', f.lagat], f.klattrat && ['Byt till dig nyckeln mot något blankt', false], f.slut2 && ['Följ efter skatan till Kinnekulle', false]].filter(x => x && !(f.nyckelBytt && /Byt till/.test(x[0]))),
+      [f.vetLapp && !f.lagat && 'Så lagar man ett dragspel: gösskinn och varm tjära.', f.vetEnris && !f.rok && 'Ruts rök har slocknat. Hon har slut på enris.', f.vetPuts && !f.nyckelBytt && 'Rut säger att aska gör metall blank.', f.vetBlankt && 'Skatan har tagit kapsyler, en tumstock och en guldtand. Hon gillar blanka saker.', f.nyckelBytt && 'Skatan flög mot Kinnekulle, med nyckeln.', f.tavlaSett && f.tavelbit && f.nyckelBytt && 'På tavlan pekar greven på en blå blomma. Samma blomma finns på en tallrik hos Kent.']);
+  };
+
   /* ---------- Tips ---------- */
   const tips1 = STORY.hint;
   STORY.hint = (f, S) => {
@@ -3209,12 +3254,25 @@ const STORY = (() => {
   let pressad = 0; /* nyckeln ligger på räcket */
 
   /* ---------- Toppen ---------- */
+  /* Vattenpölen plaskar när man går i den */
+  let iPol = false, plaskT = -9, plaskX = 0, plaskat = 0, vantar = false;
+  (STORY.nollstall = STORY.nollstall || []).push(() => { iPol = false; plaskT = -9; plaskat = 0; vantar = false; });
+  function polen(g, T) {
+    const h = G.hero; if (!h) return; const inne = ((h.x - 96) / 17) ** 2 + ((h.y - 163) / 6) ** 2 < 1;
+    if (inne && h.walking && (!iPol || T - plaskT > 0.55)) { if (!iPol) { SND.fx('plask'); plaskat++; vantar = plaskat < 4; } plaskT = T; plaskX = h.x; }
+    if (T < plaskT) plaskT = -9; iPol = inne;
+    const u = (T - plaskT) / 0.6; if (u >= 0 && u < 1) for (let i = 0; i < 9; i++) { const a = (i - 4) / 4, x = plaskX + a * 17 * u, y = 163 - Math.sin(u * 3.14) * (15 - Math.abs(a) * 7); px(g, x, y, 1, 2, i % 2 ? '#e8f6ff' : '#8ec8f4'); }
+    if (inne) { const v = T * 1.2 % 1; g.globalAlpha = 0.7 * (1 - v); px(g, h.x - 5 - v * 6, 163, 4, 1, '#e8f6ff'); px(g, h.x + 2 + v * 6, 163, 4, 1, '#e8f6ff'); g.globalAlpha = 1; }
+    if (vantar && !G.upptagen && !document.querySelector('.ruta')) { vantar = false; const n = plaskat; G.run(() => me(['Plask. Nu bor det en liten sjö i min vänstra sko.', 'Plask igen. Jag går inte i pölar. De lägger sig i vägen.', 'Plask. Nu är skorna i alla fall jämnblöta.'][n - 1])); }
+  }
+
   R.toppen = {
     w: 480, band: [154, 174, 16, 468], song: 'toppen', bright: 1.05,
     key: f => [f.oppet, f.pinnen, f.pinne].map(Boolean).join(), paint: f => ART.toppen(f),
     actors: S => S.f.beratta ? [] : [{ id: 'alma', x: 172, y: 151, view: 'side', idle: T => ({ reach: T % 7 < 4 ? 1 : 0 }) }, { id: 'tilda', x: 400, y: 152, view: S.f.vanner ? 'front' : 'side' }],
     under(g, T, f) {
       glitter(g, T, 90, 50, 94, 106, 12, 60); fjarilar(g, T, [[110, 128, '#fdf8ee'], [440, 96, '#f6d84c']]);
+      polen(g, T);
       if (!f.nyckel3) { const s = ART.skata(T % 5 < 0.4 ? 's2' : 's1'); g.drawImage(s, 262, 1, Math.round(s.width * 0.6), Math.round(s.height * 0.6)); if (Math.sin(T * 4) > 0.6) { px(g, 259, 9, 5, 1, '#fff6c8'); px(g, 261, 7, 1, 5, '#fff6c8'); } px(g, 261, 9, 2, 3, '#f6cf4a'); }
       else if (!f.beratta) sitter(g, T, 222, 85);
     },
@@ -3562,10 +3620,11 @@ const STORY = (() => {
   /* ---------- Detektivbokens anteckningar ---------- */
   const sida2 = STORY.boksida;
   STORY.boksida = (d, f, S, E) => {
-    if (!f.del3 || f.slut3) return sida2 && sida2(d, f, S, E);
+    if (!f.del3 || f.del4) return sida2 && sida2(d, f, S, E);
     const l = E('ul', 'uppdrag'), rad = (t, k) => { const e = E('li', k ? 'klar' : '', t); l.append(e); };
     rad('Få tillbaka nyckeln från skatan', G.has('guldnyckel')); rad('Hitta den blå blomman som greven pekar på', f.sett); if (f.sett) rad('Hitta hålet som finns under blomman', f.hal); d.append(l);
     if (f.baksida && !f.sett) d.append(E('p', 'tips', 'Greven skrev: "Där kalken vilar på alunet växer den blå. Under henne finns hålet."'));
+    if (f.slut3) d.append(E('p', 'tips', 'Hålet gömde en halv tallrik med gamla rådhuset i Lidköping på. Var är den andra halvan?'));
     if (f.vetLager && !f.beratta) { const c = document.createElement('canvas'), b = ART.skiss().img; c.width = 190; c.height = 160; c.getContext('2d').drawImage(b, 0, 0); c.className = 'skiss'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Skiss av Kinnekulle, uppifrån: mörkgrå diabas, grågrön lerskiffer, ljus kalksten, svart alunskiffer och gul sandsten'); d.append(c); }
   };
 
@@ -3614,8 +3673,9 @@ const STORY = (() => {
   });
   /* Svaren till ordvitsduellen lär man sig genom att lyssna på folk */
   const TAL = ['noll', 'ett', 'två', 'tre', 'fyra'], kan = () => ['k1', 'k2', 'k3', 'k4'].filter(k => F()[k]).length;
-  const lar = async k => { SND.fx('badum'); await G.paus(1100); if (F()[k]) return; F()[k] = 1; if (!F().duell) return me('Den repliken var bra. Den ska jag komma ihåg.');
-    await me('Vänta. DET där var ett bra svar. Det ska jag spara till Glenn!'); const n = kan(); await me(n < 4 ? `Nu kan jag ${TAL[n]} av fyra. ${n === 3 ? 'Ett frågetecken kvar!' : 'Resten finns där ute någonstans.'}` : 'Nu kan jag alla fyra. Akta dig, Glenn!'); };
+  const lar = async k => { SND.fx('badum'); await G.paus(1100); if (F()[k]) return; F()[k] = 1; const n = kan();
+    if (!F().duell) return me(['Den repliken var bra. Den skriver jag upp i Detektivboken.', 'Där kom en till! Folk här är roliga utan att märka det.', 'Tre bra repliker på samma dag. Snart kan jag uppträda.', 'Fyra! Nu behöver jag bara någon att säga dem till.'][n - 1]);
+    await me(['Vänta. DET där var ett bra svar. Det ska jag spara till Glenn!', 'Där kom ett svar till! Det ska Glenn få höra.', 'Ett svar till! Jag skriver så att pennan ryker.', 'Och DÄR kom det sista!'][n - 1]); await me(n < 4 ? `Nu kan jag ${TAL[n]} av fyra. ${n === 3 ? 'Ett frågetecken kvar!' : 'Resten finns där ute någonstans.'}` : 'Nu kan jag alla fyra. Akta dig, Glenn!'); };
 
   const sitter = (g, T, x, y) => draw(g, ART.skata(T % 5 < 0.4 ? 's2' : 's1'), x, y);
   const vila = () => document.getElementById('panel').classList.contains('vila');
@@ -3660,7 +3720,7 @@ const STORY = (() => {
       { id: 'd4', glimt: [44, 92], n: 'dörren ut', r: [6, 44, 42, 84], w: [36, 157, 'back'], def: 'ga', gang: 'Gå ut på torget', look: 'Ut på torget. Man hör Glenn genom dörren. Man hör honom nog genom väggen också.' },
       { id: 'vapen4', n: 'vapensköldarna', r: [66, 39, 50, 29], w: [90, 158, 'back'], look: 'Två sköldar i muren. Lidköping är två städer i en: Gamla staden och Nya staden. Den nya är från 1670-talet. Undrar hur gammal den gamla är.' },
       { id: 'broschyr', n: 'broschyrerna', r: [65, 77, 52, 36], w: [90, 158, 'back'], look: '"Besök Läckö slott!" "Besök Spiken!" "Besök Kinnekulle!" Klart, klart och klart. Jag är den mest effektiva turisten någonsin.' },
-      { id: 'tavla4', n: 'svarta tavlan', r: [171, 25, 50, 40], w: [196, 158, 'back'], look: '"I dag: Läckökringla, 20 kr." Under står det: "Ingen här just nu. Lägg pengarna i burken. Greven ser dig."' },
+      { id: 'tavla4', n: 'svarta tavlan', r: [163, 25, 66, 40], w: [196, 158, 'back'], look: '"I dag: Läckökringla, 20 kr." Under står det: "Ingen här just nu. Lägg pengarna i burken. Greven ser dig."' },
       { id: 'kakfat', n: 'kringlorna', r: [170, 98, 25, 18], w: [182, 160, 'back'], look: 'Läckökringlor under en glaskupa. En riktig Lidköpingsspecialitet. Någon har klämt på kupan med näsan. Inte jag. Än.' },
       { id: 'burk4', glimt: [209, 113], n: 'betalburken', r: [202, 100, 14, 16], w: [208, 160, 'back'], look: 'En burk med en lapp: "TACK FÖR ATT DU ÄR ÄRLIG." Det är svårt att lura en så artig burk.' },
       { id: 'ring4', n: 'ringklockan', r: [218, 107, 11, 10], w: [222, 160, 'back'], look: 'En liten ringklocka. Bredvid ligger en lapp: "Ring inte. Det hjälper inte."' },
@@ -3693,7 +3753,7 @@ const STORY = (() => {
   R.garden = {
     w: 556, band: [160, 174, 60, 542], song: 'garden', bright: 1.05, key: () => '', paint: f => ART.garden(f),
     actors: () => [{ id: 'alma', x: 90, y: 152, view: 'front' }],
-    under(g, T) { for (let i = 0; i < 12; i++) if (Math.floor(T * 3 + i) % 3) { px(g, 398 + i * 5, 79, 1, 1, '#ffffff'); px(g, 398 + i * 5, 91, 1, 1, '#ffffff'); } const h = Math.abs(Math.sin(T * 2.4)) * 16, x = 340; px(g, x - 2, 134 - h, 5, 5, '#f0bd92'); px(g, x - 3, 132 - h, 7, 3, '#6a4030'); px(g, x - 3, 139 - h, 7, 6, '#4f9a5c'); px(g, x - 3, 145 - h, 2, 4, '#34508a'); px(g, x + 2, 145 - h, 2, 4, '#34508a'); px(g, x - 5, 138 - h, 2, 3, '#f0bd92'); px(g, x + 4, 138 - h, 2, 3, '#f0bd92'); },
+    under(g, T) { for (let i = 0; i < 12; i++) if (Math.floor(T * 3 + i) % 3) { px(g, 398 + i * 5, 79, 1, 1, '#ffffff'); px(g, 398 + i * 5, 91, 1, 1, '#ffffff'); } const h = Math.abs(Math.sin(T * 2.4)) * 16, x = 340; draw(g, ART.barnS(h > 7 ? 0 : 1), x - 12, Math.round(122 - h)); },
     hots: [
       { id: 'alma', n: 'Alma', r: [76, 92, 28, 38], w: [116, 165, 'v'], def: 'prata', person: true, look: () => F().almaMatt ? 'Alma läser så att sidorna fladdrar. Hon har strösocker på näsan.' : 'Alma, med näsan i den gamla mönsterboken. Det kurrar om henne. Högt.' },
       { id: 'bok4', n: 'mönsterboken', r: [73, 122, 28, 12], w: [116, 165, 'v'], look: 'Mönsterboken från 1680. Den är äldre än fabriken den låg i. Det är som att hitta ett ägg som är äldre än hönan.' },
@@ -3816,7 +3876,7 @@ const STORY = (() => {
   /* ---------- Handlingar ---------- */
   const forr = {}; ['alma', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => { ['prata:', 'ge:*+'].forEach(k => { forr[k + p] = on[k + p]; }); });
   const festPrat = {
-    kent: async () => F().slut4 ? both(['kent', 'Ho tog skeden IGEN! Ja vände ryggen te i två sekunder!'], ['hero', 'Vips?'], ['kent', 'Vips.']) : F().f_sked ? both(['kent', 'Ja har rört om i såsen mä na. Den grät. Såsen alltså. Eller va dä ja.']) : both(['kent', 'Välkommen te bords! Allt ä klart. Utom såsen.'], ['hero', 'Du har ju sleven!'], ['kent', 'Vi ä osams igen. Dä ä timjan den här gången mä. Ja behöver min sked.']),
+    kent: async () => F().slut4 ? both(['kent', 'Ho tog skeden IGEN! Ja vände ryggen te i två sekunder!'], ['hero', 'Vips?'], ['kent', 'Vips.']) : F().f_sked ? both(...hej('kent6', [[['kent', 'Ja har rört om i såsen mä na. Den grät. Såsen alltså. Eller va dä ja.']], [['kent', 'Ja släpper ente skeden mä blicken. Ja blinkar mä ett öga i taget.']]])) : both(...hej('kent5', [[['kent', 'Välkommen te bords! Allt ä klart. Utom såsen.'], ['hero', 'Du har ju sleven!'], ['kent', 'Vi ä osams igen. Dä ä timjan den här gången mä. Ja behöver min sked.']], [['kent', 'Ja har prova å smaka såsen mä en gaffel.'], ['hero', 'Vad smakade den?'], ['paus', 700], ['kent', 'Gaffel.']], [['kent', 'Ja ba Rut smaka på såsen i stället.'], ['hero', 'Vad sa hon?'], ['kent', '"Jo." Dä säjer ho om ALLT!']]])),
     rut: () => both(['rut', 'Fest.'], ['hero', 'Har du roligt?'], ['rut', 'Jo.'], ['paus', 800], ['narr', 'Hon var alldeles vild.']),
     ingegard: () => both(['ingegard', 'Han ä la lite söt ändå, Glenn. När han viskar.'], ['hero', 'Viskar han?'], ['paus', 900], ['ingegard', 'Nä.']),
     frida: () => F().f_nyckel ? both(['frida', 'TVÅ hål! Den gick till två hål, {n}! Jag måste beställa en större skylt!']) : both(['frida', '{n}! Alla jag förhörde kom! De är inte ens sura!'], ['hero', 'Och kungen?'], ['frida', 'Han svarade. Han kan inte. Han har fest själv.'], ['frida', 'Nu saknas bara en sak. Slottets finaste skatt.']),
@@ -3881,7 +3941,7 @@ const STORY = (() => {
     'anvand:silversked+kugg': () => me('Kents sked mellan kugghjulen? Då får han tillbaka en gaffel.'), 'anvand:guldnyckel+kugg': () => me('Den nyckeln har varit med om tillräckligt.'),
     'anvand:fjader+kugg': async () => {
       if (F().rent) return me('Klockan går. Den är inte kittlig längre.'); await me('Fjädern! Jag har burit på den sedan Läckö. Lång, smal och lätt ...'); await G.reach(700); SND.fx('snitt'); await wait(400); F().rent = 1; tid = 0; G.drop('fjader'); SND.fx('klick'); await wait(300); SND.fx('klick');
-      await both(['hero', 'Där lossnade den! En kvist. Den som tappade den var nog svartvit.'], ['hero', 'Och titta! Det sitter ett blått kronblad på den. Och ett frö!'], ['hero', 'Skator gömmer ju saker, och sedan glömmer de var.'], ['hero', 'Så DET är så blomman har klarat sig i trehundra år! Någon har planterat den! Med näbben!'], ['narr', 'Tick. Tack. Tick. Tack.'], ['hero', 'Klockan går! Fjädern får ligga på fönsterbrädan, om någon saknar den.'], ['hero', 'Tolv minuter i tre. Precis som min egen klocka! Den här hade stannat på rätt tid. Fast fel dag.']);
+      await both(['hero', 'Där lossnade den! En kvist. Den som tappade den var nog svartvit.'], ['hero', 'Och titta! Det sitter ett blått kronblad på den. Och ett frö!'], ['hero', 'Skator gömmer ju saker, och sedan glömmer de var.'], ['hero', 'Så DET är så blomman har klarat sig i trehundra år! Någon har planterat den! Med näbben!'], ['narr', 'Tick. Tack. Tick. Tack.'], ['hero', 'Klockan går! Fjädern får ligga på fönsterbrädan, om någon saknar den.'], ['hero', 'Tolv minuter i tre. Precis som min egen klocka!'], ['hero', 'En klocka som står still går rätt två gånger om dagen. Jag hade tur och kom till den ena.']);
       if (F().hel) { await wait(300); await skuggan(); } else await me('Snart tre, alltså. Undrar om det är viktigt.');
     },
     'titta:lapp4': async () => { await both(['hero', 'En handskriven lapp: "Klockan går inte. Den vilar benen. Hälsningar, vaktmästaren."']); if (F().rent) await me('Den lappen är lite gammal nu.'); await lar('k3'); }, 'anvand:lapp4': () => on['titta:lapp4'](),
@@ -3935,14 +3995,27 @@ const STORY = (() => {
     d3: { d1: 'DÅ E DET JU EN VÄGGKLOCKA! DEN VA BRA! MEN FEL!', d2: 'DEN SÄJER JU BARA TICK! HUR MOSIG KAN EN VA?', d4: 'GLÖMMER ALDRI? DEN HAR JU GLÖMT VA KLOCKAN E!' },
     d1: { d2: 'TALLRIKEN SA INTE HA MOS I RÖSTEN! DEN SA HA DET PÅ SEJ!', d3: 'VILAR BENEN? ETT FAT HAR JU BARA EN FOT!', d4: 'GLÖMMER ALDRI? DISKEN GLÖMMER ALLA!' }
   };
+  /* Rätta svar sparas. Kan man svaret får man försöka igen på en gång, annars får man leta vidare. */
+  const RET = ['EN GÅNG TE! SAMMA FRÅGE! JA HAR HELA DAN!', 'NÄRA! FAST ÅT ANDRA HÅLLET!', 'TULPANERNA HEJAR PÅ DEJ! BEGONIERNA FNISSAR!', 'FEL! MEN SÅ BRA SAGT!'];
   async function duell() {
-    SND.play('duell'); await both(['glenn', 'DÅ KÖR VI! FYRA FRÅGER! PUBLIKEN E TYST!'], ['ingegard', 'Dä ä bara du som låter, Glenn.']); let ratt = true;
+    SND.play('duell'); const f = F(), r0 = f.dratt || 0;
+    if (!f.dstart) await both(['glenn', 'DÅ KÖR VI! FYRA FRÅGER! PUBLIKEN E TYST!'], ['ingegard', 'Dä ä bara du som låter, Glenn.']);
+    else if (r0) await both(['glenn', `VÄLKOMMEN TEBAKS! DU HADE ${TAL[r0].toUpperCase()} RÄTT! VI TAR DET DÄRIFRÅN!`], ['ingegard', 'Å ja som just hade fått tebaks hörseln.']);
+    else await both(['glenn', 'NY CHANS! SAMMA FRÅGER! JA KAN INGA ANDRA!'], ['ingegard', 'Dä ä sant. Han kan ente dä.']);
+    f.dstart = 1; let fel = 0;
     if (kan() < 4) await me(`Jag kan ${kan() ? TAL[kan()] : 'inget'} av de fyra svaren. Frågetecknen måste jag hitta ute i stan.`);
-    for (let i = 0; i < 4 && ratt; i++) {
-      const [r, q, skratt] = FRAGA[i]; if (i === 3) await both(['ingegard', 'Tre rätt. Å två öron som gör ont.'], ['fx', 'virvel'], ['paus', 1500]); await say('glenn', q); let o; for (; ;) { o = await G.choose(SVAR.map(s => F()[s.k] ? { t: s.t, id: s.id, alltid: true } : { t: '???', id: s.id, alltid: true, okand: s.k }).concat([{ t: NEJ[i], id: 'dn', alltid: true }])); if (!o.okand) break; await me(LETA[o.okand]); } await say('hero', o.t);
-      if (o.id === r) { SND.fx('badum'); await G.paus(900); SND.fx('skratt'); G.hopp('glenn'); await say('glenn', skratt); } else { ratt = false; SND.fx('trumpet'); await G.paus(1400); await both(['glenn', o.id === 'dn' ? NEJSVAR[i] : FEL[r][o.id]], ['paus', 500], ['glenn', 'KOM TEBAKS NÄR DU HAR ÖVAT!']); }
+    for (let i = r0; i < 4; i++) {
+      const [r, q, skratt] = FRAGA[i], k = SVAR.find(s => s.id === r).k; let nej = true;
+      if (i === 3 && r0 < 3) await both(['ingegard', 'Tre rätt. Å två öron som gör ont.'], ['fx', 'virvel'], ['paus', 1500]); await say('glenn', q);
+      for (; ;) {
+        const o = await G.choose(SVAR.map(s => f[s.k] ? { t: s.t, id: s.id, alltid: true } : { t: '???', id: s.id, alltid: true, okand: s.k }).concat(nej ? [{ t: NEJ[i], id: 'dn', alltid: true }] : []), { rubrik: q });
+        if (o.okand) { await me(LETA[o.okand]); continue; } await say('hero', o.t);
+        if (o.id === r) { f.dratt = i + 1; SND.fx('badum'); await G.paus(900); SND.fx('skratt'); G.hopp('glenn'); await say('glenn', skratt); break; }
+        SND.fx('trumpet'); await G.paus(1400); await both(['glenn', o.id === 'dn' ? NEJSVAR[i] : FEL[r][o.id]], ['paus', 500]);
+        if (!f[k]) { await say('glenn', 'KOM TEBAKS NÄR DU HAR ÖVAT!'); SND.play('torget'); return me(`Jag behöver fler svar. Jag kan ${kan() ? TAL[kan()] : 'inga'} av fyra. Jag får prata mer med folk och läsa lappar.`); }
+        if (o.id === 'dn') nej = false; await say('glenn', RET[fel % 4]); if (++fel % 3 === 0) await say('ingegard', 'Kan du ta å svara rätt? Ja har bara två öron.');
+      }
     }
-    if (!ratt) { SND.play('torget'); const n = SVAR.filter(s => F()[s.k]).length; await me(n < 4 ? 'Jag behöver fler svar. Jag kan ' + (n || 'inga') + ' av fyra. Jag får prata mer med folk och läsa lappar.' : 'Jag har alla svaren. Jag måste bara säga dem på rätt ställe.'); return; }
     SND.fx('fanfar'); await both(['ingegard', 'HAHA! Nämen, han vann ju!'], ['glenn', 'JA E SLAGEN! AV EN GRÄBB ME RYGGSÄCK! JA E SÅ STOLT!'], ['glenn', 'ETT LÖFTE E ETT LÖFTE! NU RULLAR JA!']);
     const gl = G.actor('glenn'); await G.walk('hero', 340, 168); G.look('h'); G.focus = 420; gl.idle = null; await G.walk('glenn', 372, 160); gl.view = 'side'; gl.flip = false; gl.reach = 1; SND.fx('vev'); let klart = false; vagnX = 0.01; F().flyttad = 1; const x0 = gl.x; G.addFx((g, T, dt) => { vagnX = Math.min(130, vagnX + dt * 34 * (window.__fast || 1)); gl.x = Math.min(500, x0 + vagnX); if (vagnX >= 130) { klart = true; return false; } }); while (!klart) await wait(60);
     vagnX = 0; gl.reach = 0; await wait(300); await G.walk('glenn', 456, 156, true); gl.view = 'front'; SND.play('torget'); await both(['glenn', 'SÅ! TITTA! DET SITTER EN SÅN DÄR UNDER!'], ['hero', 'En rund sten! Med ett nyckelhål!'], ['glenn', 'JA HAR ALLTID TROTT ATT DET VA EN BRUNN! JA HAR VATTNAT DEN!']);
@@ -4009,6 +4082,15 @@ const STORY = (() => {
     const S = G.S; Object.assign(S.f, { intro: 1, slut: 1, del2: 1, slut2: 1, del3: 1, slut3: 1, nyckelBytt: 1, tavlaSett: 1, sked: 1, erkant: 1, baksida: 1, nyckel3: 1, lit: 1, fjader: 1, vetBlomma: 1, del4: 1 }); S.inv = ['fjader', 'silversked', 'tavelbit', 'guldnyckel', 'halvtallrik']; tid = 0; vagnX = 0; spelar4 = 0;
     await G.go('torget', 214, 168, 'side', false); await say('narr', 'Nya stadens torg i Lidköping. Det var lördag och torgdag, precis som det har varit sedan 1680.');
     await both(['hero', 'Där är det! Det röda huset från tallriken!'], ['skaka', 1.1], ['hopp', 'ingegard'], ['glenn', 'TULPANER! ROSOR! BEGONIOOOR!'], ['blick', 1100], ['hero', 'Aj. Mina öron.'], ['ingegard', 'Dä ä bara Glenn. En vänjer sej. Efter tretti år.']); await me('Den andra halvan av tallriken måste finnas här någonstans. Var letar man efter en gammal tallrik i Lidköping?');
+  };
+
+  /* ---------- Detektivbokens anteckningar ---------- */
+  const sida3 = STORY.boksida;
+  STORY.boksida = (d, f, S, E) => {
+    if (!f.del4) return sida3(d, f, S, E);
+    STORY.lista(d, E, f.fest ? [['Lämna tillbaka allt till rätt person', f.slut4]] : [['Hitta den andra halvan av tallriken', f.vetHalv], f.vetBevis && ['Bevis ett: ett papper som visar mönstret', f.bev1], f.vetBevis && ['Bevis två: ett avtryck av kanten', f.bev2], f.hel && ['Få tornuret att gå', f.rent], f.hel && ['Se vart skuggan pekar klockan tre', f.skugga], f.skugga && ['Få Glenn att flytta sin vagn', f.flyttad], f.flyttad && ['Öppna hålet i torget', f.sten]],
+      [f.vetKringla && !f.almaMatt && 'Alma är för hungrig för att läsa. Hon vill ha en Läckökringla.', f.hel && !f.sten && 'Runt tallriken står det: "När klockan är tre pekar rättvisan på hålet."']);
+    const n = kan(); if (!f.flyttad && (f.duell || n)) { const p = E('div', 'tips led'); p.append(E('b', '', f.duell ? 'Svar till Glenn' : 'Bra repliker')); SVAR.forEach(s => { if (f[s.k] || f.duell) p.append(E('span', '', f[s.k] ? s.t : '???')); }); d.append(p); }
   };
 
   /* ---------- Tips ---------- */

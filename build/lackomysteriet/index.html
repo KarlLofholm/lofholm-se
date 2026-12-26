@@ -983,9 +983,9 @@ const ART = (() => {
 (() => {
   const { mk, ctxOf, rnd, mix, sprite, quantize, H } = ART, { poly, rect, ell, line, grad, glow, mottle, light, kinnekulle, planks, leaves, cap, P2, el, part, CAST, HUVUD } = ART.verktyg;
 
-  /* ---------- Tilda och Pia ---------- */
+  /* ---------- Tilda och Alma ---------- */
   CAST.tilda = { h: 48, head: 1.04, skin: ['#f2b896', '#c48066'], hair: ['#c0602c', '#7e3820'], top: ['#f0dfae', '#b89a68'], leg: ['#4f7a48', '#32543a'], shoe: ['#5c7a4a', '#34482e'], apron: ['#5f9152', '#3c6440'], hat: ['#f2d47c', '#b88a3c'], gold: '#c8443c', belly: 2, style: 'halmhatt' };
-  CAST.pia = { h: 51, head: 0.98, skin: ['#f0c8ac', '#c08a78'], hair: ['#3a2c44', '#1e1628'], top: ['#33406c', '#1e2748'], leg: ['#2c2c40', '#1a1a2a'], shoe: ['#a03848', '#642030'], apron: ['#eceaf2', '#a8a6bc'], hat: ['#d23c48', '#86222e'], gold: '#f0c44c', style: 'basker' };
+  CAST.alma = { h: 51, head: 0.98, skin: ['#f0c8ac', '#c08a78'], hair: ['#3a2c44', '#1e1628'], top: ['#33406c', '#1e2748'], leg: ['#2c2c40', '#1a1a2a'], shoe: ['#a03848', '#642030'], apron: ['#eceaf2', '#a8a6bc'], hat: ['#d23c48', '#86222e'], gold: '#f0c44c', style: 'basker' };
   HUVUD.halmhatt = (g, c, v) => {
     const h = c.hair;
     if (v === 'back') { part(g, P2('M-5.8 -4Q-6.4 -13 0 -13Q6.4 -13 5.8 -4L2 -1L2 6L0 8.4L-2 6L-2 -1Z'), h); }
@@ -1482,7 +1482,7 @@ const ART = (() => {
     /* Uteservering vid Pinchos */
     [[392, 150], [444, 152]].forEach(([x, y]) => { ell(b, x, y - 12, 13, 2.8, '#c8443c'); rect(b, x - 1, y - 12, 2.4, 13, '#4c4450'); ell(b, x, y + 1, 6, 1.4, '#4c4450'); [-17, 13].forEach(k => { rect(b, x + k, y - 14, 1.6, 15, '#e2b23c'); rect(b, x + k, y - 7, 6, 1.8, '#e2b23c'); rect(b, x + k + 5, y - 6, 1.4, 8, '#b4842c'); }); });
     const lt = light(L, [[0, '#e4e0e6'], [1, '#dad4d0']], [{ x: 200, y: 40, r: 330, c: '#fff2cc', a: 0.25 }, { x: 428, y: 126, r: 60, c: '#ffc070', a: 0.3 }]); g.drawImage(lt.img, 0, 0);
-    const T = mk(W, H), t = ctxOf(T); /* Pias bord */ t.globalAlpha = 0.3; ell(t, 92, 157, 30, 3, '#201828'); t.globalAlpha = 1; [[68, 134], [112, 134]].forEach(([x, y]) => rect(t, x, y, 3, 23, '#6a7080')); poly(t, [[66, 130], [116, 130], [120, 136], [62, 136]], '#f4f2ee'); rect(t, 62, 136, 58, 2, '#b0acb0'); poly(t, [[76, 126], [87, 124], [98, 126], [99, 133], [87, 131.4], [75, 133]], '#f0e2bc'); line(t, 87, 124, 87, 131.4, '#b89c68', 1); for (let i = 0; i < 3; i++) { rect(t, 78, 127 + i * 1.6, 7, 0.7, '#8a7a94'); } ell(t, 93, 128.6, 2.6, 1.8, '#4a78d8'); ell(t, 93, 128.6, 0.9, 0.7, '#f6cf4a');
+    const T = mk(W, H), t = ctxOf(T); /* Almas bord */ t.globalAlpha = 0.3; ell(t, 92, 157, 30, 3, '#201828'); t.globalAlpha = 1; [[68, 134], [112, 134]].forEach(([x, y]) => rect(t, x, y, 3, 23, '#6a7080')); poly(t, [[66, 130], [116, 130], [120, 136], [62, 136]], '#f4f2ee'); rect(t, 62, 136, 58, 2, '#b0acb0'); poly(t, [[76, 126], [87, 124], [98, 126], [99, 133], [87, 131.4], [75, 133]], '#f0e2bc'); line(t, 87, 124, 87, 131.4, '#b89c68', 1); for (let i = 0; i < 3; i++) { rect(t, 78, 127 + i * 1.6, 7, 0.7, '#8a7a94'); } ell(t, 93, 128.6, 2.6, 1.8, '#4a78d8'); ell(t, 93, 128.6, 0.9, 0.7, '#f6cf4a');
     /* Lerhinken */
     t.fillStyle = grad(t, 124, 0, 144, 0, [[0, '#7a9ad0'], [1, '#3c5890']]); t.beginPath(); t.moveTo(123, 140); t.lineTo(145, 140); t.lineTo(142, 158); t.lineTo(126, 158); t.fill(); ell(t, 134, 140, 11, 2.8, '#a8c0e8'); ell(t, 134, 139.4, 9.4, 3, '#e8e2da'); ell(t, 132, 138, 5, 2.4, '#fbf8f2'); text(t, 'LERA', 134, 149.6, '#ffffff', 9);
     const tl = light(T, '#e2dcd8', [{ x: 120, y: 60, r: 200, c: '#fff2cc', a: 0.2 }]).img, pal = quantize(out, null, 160, 11); quantize(tl, null, 48, 7); return { img: out, front: { img: tl, y: 157 }, map: lt.map, pal, w: W };
@@ -2045,7 +2045,9 @@ const GAME = (() => {
   function punkt() { if (!S || mode !== 'spel') return; S.t = Date.now(); stabil = JSON.stringify(S); skriv(); }
   async function push() { if (!doc || sending || !stabil) return; sending = true; const d = stabil, t = JSON.parse(d).t; try { await doc.set({ data: d, t }); } catch (e) { if (['revoked', 'not_granted', 'invalid_argument'].includes(e && e.code)) doc = null; } sending = false; if (doc && stabil !== d) { clearTimeout(saveT); saveT = setTimeout(push, 1500); } }
   /* Hjälper äldre sparningar som hann fastna mitt i en scen */
-  const laga = o => { const f = o.f || {}; if (f.sten && !f.fest) delete f.sten; if (f.sagtKlart && f.slev && !f.slut && !o.inv.includes('femma')) o.inv.push('femma'); return o; };
+  /* Äldre sparningar: en figur har bytt namn, så nycklarna översätts */
+  const nyaNamn = o => JSON.parse(JSON.stringify(o).replace(/"([^"]*)":/g, k => k.replace(/pia/g, 'alma').replace(/Pia/g, 'Alma')));
+  const laga = gammal => { const o = nyaNamn(gammal), f = o.f || (o.f = {}); if (f.sten && !f.fest) delete f.sten; if (f.sagtKlart && f.slev && !f.slut && !o.inv.includes('femma')) o.inv.push('femma'); return o; };
   const okSave = o => o && o.v === 1 && ST.rooms[o.room] && Array.isArray(o.inv) ? laga(o) : null;
   function readLocal() { try { return okSave(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
   async function cloud() {
@@ -2544,7 +2546,7 @@ const STORY = (() => {
         { id: 'gryta', n: 'grytan', r: [46, 78, 34, 29], w: [82, 155, 'back'], look: () => F().smor ? 'Fisksoppa. Snart med fisk.' : 'Den bubblar misstänkt. Kent säger att det är soppa. Grytan har inte uttalat sig.' },
         { id: 'eld', n: 'elden', r: [34, 107, 60, 15], w: [68, 155, 'back'], look: 'En rejäl brasa. I en spis där man kan parkera en liten bil.' },
         { id: 'durkslag', n: 'durkslaget', r: [163, 58, 23, 25], w: [178, 156, 'back'], def: 'plocka', when: f => !f.durk, look: 'Ett durkslag av plåt. Det släpper ut vattnet och behåller resten. Klokare än de flesta.' },
-        { id: 'tallrikar', n: 'tallrikarna', r: [122, 25, 78, 23], w: [160, 156, 'back'], look: 'Blåvita tallrikar från Rörstrand i Lidköping. Pia har målat dem. Mönstret på den tredje är lite annorlunda. En gul prick i mitten. Undrar varför?' },
+        { id: 'tallrikar', n: 'tallrikarna', r: [122, 25, 78, 23], w: [160, 156, 'back'], look: 'Blåvita tallrikar från Rörstrand i Lidköping. Alma har målat dem. Mönstret på den tredje är lite annorlunda. En gul prick i mitten. Undrar varför?' },
         { id: 'kastruller', n: 'kastrullerna', r: [126, 58, 34, 24], w: [146, 156, 'back'], look: 'Kopparkastruller. Så blanka att jag kan se mig själv. Jag ser ut som en rund, orange person.' },
         { id: 'fonster', glimt: [213, 58], n: 'fönstret', r: [209, 41, 48, 50], w: [234, 156, 'back'], look: () => F().vetSked ? 'Öppet fönster, försvunnen sked. Precis som i tornrummet. Någon här i trakten gillar öppna fönster.' : 'Fönstret står öppet mot natten. Man ser ända till Kinnekulle.' },
         { id: 'krok', glimt: [263, 61], n: 'kroken', r: [257, 52, 14, 28], w: [252, 156, 'back'], look: () => 'En tom krok. Under den syns ett blekt märke på väggen, format som en sked.' },
@@ -2615,7 +2617,7 @@ const STORY = (() => {
 
   /* ---------- Samtal ---------- */
   const fridaTree = [
-    { id: 'f1', t: 'Vilka var på slottet i går kväll?', go: async () => { await both(['frida', 'Fyra stycken. Kocken Kent. Trädgårdsmästaren Tilda. Fiskaren Folke från Spiken. Och Pia, som målar porslin på Rörstrand.'], ['hero', 'Och du?'], ['paus', 300], ['frida', 'Och jag! Men jag har redan förhört mig själv. Jag var oskyldig.']); F().misstankta = 1; } },
+    { id: 'f1', t: 'Vilka var på slottet i går kväll?', go: async () => { await both(['frida', 'Fyra stycken. Kocken Kent. Trädgårdsmästaren Tilda. Fiskaren Folke från Spiken. Och Alma, som målar porslin på Rörstrand.'], ['hero', 'Och du?'], ['paus', 300], ['frida', 'Och jag! Men jag har redan förhört mig själv. Jag var oskyldig.']); F().misstankta = 1; } },
     { id: 'f2', t: 'Vad går den gyllene nyckeln till?', go: () => both(['frida', 'Det är det som är så spännande. Ingen vet!'], ['frida', 'Greve Magnus Gabriel De la Gardie lät göra den på 1600-talet. Sedan glömde han berätta varför.'], ['hero', 'Så ni ska visa upp en nyckel som inte går till något?'], ['frida', 'Den går till NÅGOT, {n}. Vi har bara inte hittat hålet.']) },
     { id: 'f3', t: 'Hur får jag upp torndörren?', when: () => !F().dorr, go: () => F().karvar ? both(['frida', 'Smörj låset! Jag hade olja, men den tog slut när jag smorde min cykel.'], ['hero', 'Finns det något annat som är halt här?'], ['frida', 'Inget jag kommer på. Fråga i köket. Där är allting kladdigt.']) : say('frida', 'Med järnnyckeln du fick av mig. Använd den på dörren. Hur svårt kan det vara?') },
     { id: 'f4', t: 'Får jag låna lyktan där borta?', when: () => !F().lykta, go: () => both(['frida', 'Ta den! Fast den är släckt, och tändstickorna har Kent beslagtagit.'], ['frida', 'Han säger att han behöver dem för "matlagningens skull".']) },
@@ -3106,7 +3108,7 @@ const STORY = (() => {
     /* Ledtråden */
     await G.go('hamn', 222, 162, 'side', false); G.look('h');
     if (!F().tavelbit) { await say('folke', 'Förresten, ta mä min skärbräda. Dä ä nôtt kludd på baksidan som du la sulle se.'); F().tavelbit = 1; F().knivTagen = 1; G.take('tavelbit'); await me('Det är en målning! En hand i röd sammet!'); }
-    await both(['hero', 'Folke, titta på den här. Greven pekar på ett platt berg.'], ['folke', 'Dä ä ju Kinnekulle! Dä ser en på plattheten.'], ['hero', 'Och ovanför är det en blå blomma med en gul prick. Den har jag sett förut!'], ['hero', 'På en av tallrikarna i Kents kök. Pia på Rörstrand har målat dem.'], ['folke', 'Så greven pekar dit, tallriken pekar dit å skatan flög dit?'], ['hero', 'Då är det dit jag ska.'], ['folke', 'Ja skjutsar dej över vattnet. Gullbritt går som en klocka.'], ['hero', 'Så hon är punktlig?'], ['folke', 'Nä. Ho stannar om en ente drar opp na.']);
+    await both(['hero', 'Folke, titta på den här. Greven pekar på ett platt berg.'], ['folke', 'Dä ä ju Kinnekulle! Dä ser en på plattheten.'], ['hero', 'Och ovanför är det en blå blomma med en gul prick. Den har jag sett förut!'], ['hero', 'På en av tallrikarna i Kents kök. Alma på Rörstrand har målat dem.'], ['folke', 'Så greven pekar dit, tallriken pekar dit å skatan flög dit?'], ['hero', 'Då är det dit jag ska.'], ['folke', 'Ja skjutsar dej över vattnet. Gullbritt går som en klocka.'], ['hero', 'Så hon är punktlig?'], ['folke', 'Nä. Ho stannar om en ente drar opp na.']);
     await say('narr', 'Samtidigt, i ett tornrum på Läckö slott, log en greve i en förgylld ram. Ingen såg det. Utom du.');
     await visaKarta([[151, 21], [166, 27], [174, 46], [184, 64], [195, 78], [208, 86], [220, 86]], 226, 88); F().slut2 = 1; G.punkt();
     await say('narr', 'Slut på del två. I del tre: Kinnekulle, ett torn med utsikt åt alla håll och en blomma som inte borde finnas.');
@@ -3146,13 +3148,13 @@ const STORY = (() => {
 "use strict";
 (() => {
   const G = GAME, say = G.say, F = () => G.S.f, wait = G.wait, { px, twinkle, glitter, draw, visaKarta, both, me, hej } = STORY.verktyg, R = STORY.rooms, on = STORY.on;
-  Object.assign(STORY.color, { tilda: '#b9e58c', pia: '#d8b8ff' });
-  Object.assign(STORY.height, { tilda: 56, pia: 58 });
-  Object.assign(STORY.voice, { tilda: [0.95, 0.98], pia: [1.25, 1.05] });
+  Object.assign(STORY.color, { tilda: '#b9e58c', alma: '#d8b8ff' });
+  Object.assign(STORY.height, { tilda: 56, alma: 58 });
+  Object.assign(STORY.voice, { tilda: [0.95, 0.98], alma: [1.25, 1.05] });
   Object.assign(STORY.items, {
     glasspinne: { n: 'glasspinnen', t: 'En glasspinne. Rak, ren och doftar svagt av jordgubb.' },
     pensel: { n: 'guldpenseln', t: 'En mycket fin pensel med guld i toppen. Och lite pelargonjord i botten.' },
-    trasa: { n: 'målartrasan', t: 'Pias målartrasa. Den är torr. Och nästan ren, enligt Pia.' },
+    trasa: { n: 'målartrasan', t: 'Almas målartrasa. Den är torr. Och nästan ren, enligt Alma.' },
     blottrasa: { n: 'den blöta trasan', t: 'Genomblöt av äkta bergsvatten. Den kan torka av precis vad som helst. Utom sig själv.' },
     guldnyckel: { n: 'den gyllene nyckeln', t: 'Den gyllene nyckeln! Varm av skata och lite repig av dragspel.' },
     halvtallrik: { n: 'den halva tallriken', t: 'En halv tallrik från 1680. Ett rött hus med torn, en blå blomma och en kant som saknar sin andra hälft.' }
@@ -3169,7 +3171,7 @@ const STORY = (() => {
   R.toppen = {
     w: 480, band: [154, 174, 16, 468], song: 'toppen', bright: 1.05,
     key: f => [f.oppet, f.pinnen, f.pinne].map(Boolean).join(), paint: f => ART.toppen(f),
-    actors: S => S.f.beratta ? [] : [{ id: 'pia', x: 172, y: 151, view: 'side', idle: T => ({ reach: T % 7 < 4 ? 1 : 0 }) }, { id: 'tilda', x: 400, y: 152, view: S.f.vanner ? 'front' : 'side' }],
+    actors: S => S.f.beratta ? [] : [{ id: 'alma', x: 172, y: 151, view: 'side', idle: T => ({ reach: T % 7 < 4 ? 1 : 0 }) }, { id: 'tilda', x: 400, y: 152, view: S.f.vanner ? 'front' : 'side' }],
     under(g, T, f) {
       glitter(g, T, 90, 50, 94, 106, 12, 60); fjarilar(g, T, [[110, 128, '#fdf8ee'], [440, 96, '#f6d84c']]);
       if (!f.nyckel3) { const s = ART.skata(T % 5 < 0.4 ? 's2' : 's1'); g.drawImage(s, 262, 1, Math.round(s.width * 0.6), Math.round(s.height * 0.6)); if (Math.sin(T * 4) > 0.6) { px(g, 259, 9, 5, 1, '#fff6c8'); px(g, 261, 7, 1, 5, '#fff6c8'); } px(g, 261, 9, 2, 3, '#f6cf4a'); }
@@ -3179,7 +3181,7 @@ const STORY = (() => {
     hots: [
       { id: 't_skata', n: 'skatan', r: [256, 0, 34, 20], far: true, person: true, when: f => !f.nyckel3, look: 'Där är hon! På räcket högst upp i tornet, med nyckeln i näbben. Hon har verkligen något emot markplan.' },
       { id: 't_skata2', n: 'skatan', r: [220, 82, 34, 24], far: true, person: true, when: f => f.nyckel3 && !f.beratta, look: 'Min skata. Eller hennes detektiv. Vi har inte bestämt vem som äger vem.' },
-      { id: 'pia', n: 'Pia', r: [157, 92, 28, 59], w: [148, 162, 'h'], def: 'prata', person: true, when: f => !f.beratta, look: () => F().guld ? 'Pia från Rörstrand. Hon målar guldkanten med tungan i mungipan.' : 'Pia från Rörstrand. Hon målar en tallrik och tittar inte alls på Tilda. Hon gör det väldigt tydligt.' },
+      { id: 'alma', n: 'Alma', r: [157, 92, 28, 59], w: [148, 162, 'h'], def: 'prata', person: true, when: f => !f.beratta, look: () => F().guld ? 'Alma från Rörstrand. Hon målar guldkanten med tungan i mungipan.' : 'Alma från Rörstrand. Hon målar en tallrik och tittar inte alls på Tilda. Hon gör det väldigt tydligt.' },
       { id: 'tilda', n: 'Tilda', r: [386, 95, 28, 57], w: [424, 161, 'v'], def: 'prata', person: true, when: f => !f.beratta, look: () => F().vanner ? 'Slottets trädgårdsmästare Tilda. Hon ser ut som en solros som har fått vatten.' : 'Slottets trädgårdsmästare Tilda. Hon står med armarna rakt ner och är arg åt vänster.' },
       { id: 'staffli', n: 'tallriken', r: [187, 106, 32, 28], w: [202, 160, 'back'], look: () => F().guld ? 'Nu har den guldkant. Den är så fin att man knappt vågar lägga en köttbulle på den.' : 'En vit tallrik med en blå blomma. Sex kronblad. Det saknas guld i mitten och runt kanten.' },
       { id: 't_trasa', glimt: [214, 138], n: 'målartrasan', r: [209, 133, 15, 16], w: [212, 160, 'back'], def: 'plocka', when: f => !f.trasa, look: 'En målartrasa. Den hänger på staffliet och väntar på en katastrof.' },
@@ -3211,7 +3213,7 @@ const STORY = (() => {
       { id: 'bossa', n: 'bössan', r: [193, 99, 16, 17], w: [200, 160, 'back'], look: 'En bössa för inträdet. På en lapp står det: "Den som inte betalar får gå ner igen. Den som betalar också, men senare."' },
       { id: 'stegskylt', n: 'skylten', r: [185, 39, 26, 20], w: [198, 160, 'back'], look: '"117 steg". Slottet hade nittiotvå. Jag börjar tro att någon i den här trakten har något emot mina ben.' },
       { id: 'trappa3', glimt: [229, 82], n: 'trappan', r: [226, 14, 88, 112], w: [240, 157, 'back'], def: 'ga', gang: 'Gå upp i tornet', look: 'Trappan upp. Den går runt, runt, runt. Precis som jag kommer att göra efteråt.' },
-      { id: 'n_fonster', n: 'fönstret', r: [58, 38, 38, 37], w: [78, 160, 'back'], look: () => F().beratta ? 'Tomt på gårdsplanen. Bara Doris är kvar. Hon vaktar.' : 'Där ute står Tilda och Pia. De pratar! Båda två samtidigt, men ändå.' },
+      { id: 'n_fonster', n: 'fönstret', r: [58, 38, 38, 37], w: [78, 160, 'back'], look: () => F().beratta ? 'Tomt på gårdsplanen. Bara Doris är kvar. Hon vaktar.' : 'Där ute står Tilda och Alma. De pratar! Båda två samtidigt, men ändå.' },
       { id: 'n_dorr', glimt: [47, 90], n: 'dörren ut', r: [4, 42, 46, 86], w: [36, 157, 'back'], def: 'ga', gang: 'Gå ut', look: 'Ut i solen.' }
     ]
   };
@@ -3246,12 +3248,12 @@ const STORY = (() => {
   /* ---------- Stenbrottet ---------- */
   R.brott = {
     w: 320, band: [154, 174, 20, 300], song: 'brott', bright: 1.1, key: f => String(!!f.lucka), paint: f => ART.brott(f),
-    actors: () => [{ id: 'pia', x: 118, y: 156, view: 'side' }, { id: 'tilda', x: 252, y: 155, view: 'side', flip: true }],
+    actors: () => [{ id: 'alma', x: 118, y: 156, view: 'side' }, { id: 'tilda', x: 252, y: 155, view: 'side', flip: true }],
     under(g, T, f) { draw(g, ART.blommaS(1), 187, 26); fjarilar(g, T, [[230, 34, '#fdf8ee']]); if (f.nyckel3) sitter(g, T, 54, 90); },
     hots: [
       { id: 'blomma3', glimt: [199, 33], n: 'den blå blomman', r: [185, 24, 28, 25], w: [176, 159, 'back'], look: 'Sex blå kronblad och en gul prick. Den ser helt vanlig ut. Det är det som är så ovanligt.' },
       { id: 'hal', glimt: [199, 60], n: 'nyckelhålet', r: [185, 52, 30, 22], w: [176, 159, 'back'], def: 'anvand' },
-      { id: 'pia', n: 'Pia', r: [104, 97, 28, 59], w: [146, 164, 'v'], def: 'prata', person: true, look: 'Pia tittar på blomman. Sedan i sin bok. Sedan på blomman. Boken har börjat svettas.' },
+      { id: 'alma', n: 'Alma', r: [104, 97, 28, 59], w: [146, 164, 'v'], def: 'prata', person: true, look: 'Alma tittar på blomman. Sedan i sin bok. Sedan på blomman. Boken har börjat svettas.' },
       { id: 'tilda', n: 'Tilda', r: [238, 98, 28, 57], w: [224, 164, 'h'], def: 'prata', person: true, look: 'Tilda. Hon har letat i tio år. Nu ler hon så att hatten knappt får plats.' },
       { id: 'b_skata', n: 'skatan', r: [50, 88, 40, 24], far: true, person: true, when: f => f.nyckel3, look: 'Skatan följde med. Hon säger att det är för sällskapets skull. Men hon tittar på skeden.' },
       { id: 'vagn', n: 'stenvagnen', r: [26, 113, 66, 40], w: [104, 162, 'v'], look: 'En gammal vagn full med kalksten. De som jobbade här måste ha haft armar som trädstammar.' },
@@ -3265,23 +3267,23 @@ const STORY = (() => {
 
   /* ---------- Samtal ---------- */
   const tildaTree = [
-    { id: 't1', t: 'Varför pratar ni inte med varandra?', when: () => !F().vanner, go: async () => { await both(['tilda', 'Dä ä för blomman.'], ['hero', 'Vilken blomma?'], ['tilda', 'Den blå på grevens tavla. Sex kronblad å en gul prick. Ja har letat efter na i tio år.'], ['tilda', 'Å Pia säjer att den ente finns. Å att ja ä en drömmare.'], ['hero', 'Är du det?'], ['paus', 600], ['tilda', 'Hamän. Men dä har la ente ho mä å göra!']); F().vetBlomma = 1; } },
-    { id: 't2', t: 'Kan du öppna tornet?', when: () => !F().oppet, go: async () => { await both(['tilda', 'Ja har nyckeln. Dä ä ja som vattnar i fönstren.'], ['hero', 'Så bra!'], ['tilda', 'Men ja öppnar ente förrn Pia har sagt förlåt.'], ['hero', 'Och om hon inte gör det?'], ['tilda', 'Ja har matsäck så dä räcker te torsda.']); F().vetForlat = 1; } },
+    { id: 't1', t: 'Varför pratar ni inte med varandra?', when: () => !F().vanner, go: async () => { await both(['tilda', 'Dä ä för blomman.'], ['hero', 'Vilken blomma?'], ['tilda', 'Den blå på grevens tavla. Sex kronblad å en gul prick. Ja har letat efter na i tio år.'], ['tilda', 'Å Alma säjer att den ente finns. Å att ja ä en drömmare.'], ['hero', 'Är du det?'], ['paus', 600], ['tilda', 'Hamän. Men dä har la ente ho mä å göra!']); F().vetBlomma = 1; } },
+    { id: 't2', t: 'Kan du öppna tornet?', when: () => !F().oppet, go: async () => { await both(['tilda', 'Ja har nyckeln. Dä ä ja som vattnar i fönstren.'], ['hero', 'Så bra!'], ['tilda', 'Men ja öppnar ente förrn Alma har sagt förlåt.'], ['hero', 'Och om hon inte gör det?'], ['tilda', 'Ja har matsäck så dä räcker te torsda.']); F().vetForlat = 1; } },
     { id: 't3', t: 'Varför har du med dig en pelargon?', go: () => both(['tilda', 'Dä ä Doris. Ho ä min pelargon.'], ['hero', 'Och varför är Doris på ett berg?'], ['tilda', 'Ho har aldri sett Vänern.'], ['hero', 'Vad tyckte hon?'], ['tilda', 'Ho sa ente så möcke. Men ho vände sej ditåt.']) },
     { id: 't4', t: 'Vad vet du om skatan där uppe?', when: () => !F().nyckel3, go: async () => { await both(['tilda', 'Ho har suttit å tittat på sej själv i fönsterrutan hela morron.'], ['hero', 'Varför då?'], ['tilda', 'Ho tycker la ho ä fin.'], ['hero', 'Är hon det?'], ['tilda', 'Jadå. Men dä sa en ente säja te na. Ho ä mallig nog ändå.']); F().vetSpegel = 1; } },
     { id: 't5', t: 'Var var du natten när nyckeln försvann?', go: () => both(['tilda', 'Ja bar äpplen te Kent. Fram å tebaks, hela natta.'], ['hero', 'Såg du något konstigt?'], ['tilda', 'Kent stod å pratade mä en deg.'], ['hero', 'Är inte det konstigt?'], ['tilda', 'Ja pratar mä kål. Så ja sa ente säja nôtt.']) },
     { id: 't6', t: 'Titta på den här målningen.', when: () => G.has('tavelbit') && !F().erkant, go: () => on['ge:tavelbit+tilda']() },
     { id: 't7', t: 'Var tror du att blomman växer?', when: () => F().vanner && !F().sett, go: () => both(['tilda', F().baksida ? 'Där kalken möter alunet? Dä finns en modell av berget i tornet. Titta på den, så förstår du.' : 'Greven visste. Han skrev nôtt på baksidan av tavlan. Men dä ä fisk på\'t nu.'], ['tilda', 'Oppe i tornet står dä en kikare. Därifrån ser en rätt ner i brottet.']) },
-    { id: 't0', t: 'Vi ses, Tilda.', slut: true, go: () => say('tilda', F().vanner ? 'Hej å hå! Hälsa Pia! Nä just dä, dä kan ja ju göra själv nu.' : 'Hälsa ente Pia.') }
+    { id: 't0', t: 'Vi ses, Tilda.', slut: true, go: () => say('tilda', F().vanner ? 'Hej å hå! Hälsa Alma! Nä just dä, dä kan ja ju göra själv nu.' : 'Hälsa ente Alma.') }
   ];
-  const piaTree = [
-    { id: 'p1', t: 'Varför pratar ni inte med varandra?', when: () => !F().vanner, go: async () => { await both(['pia', 'Tilda påstår att blomman på min tallrik finns på riktigt.'], ['hero', 'Och det gör den inte?'], ['pia', 'Blå med gul prick, det är en förgätmigej. Men en förgätmigej har FEM kronblad. Den här har sex.'], ['pia', 'Jag har kollat i tre böcker och frågat en botaniker.'], ['hero', 'Vad sa han?'], ['paus', 900], ['pia', '"Nej." Det är tydligen en fackterm.']); F().vetBlomma = 1; } },
-    { id: 'p2', t: 'Vad målar du?', when: () => !F().guld, go: async () => { await both(['pia', 'En tallrik. Det är bara guldet kvar.'], ['hero', 'Varför målar du inte guldet då?'], ['pia', 'För att någon har tagit min guldpensel! Röd, med guld i toppen. Jag var borta i två minuter!'], ['hero', 'Vem tror du tog den?'], ['pia', 'Jag anklagar ingen. Men det börjar på T och slutar på ILDA.']); F().vetPensel = 1; } },
-    { id: 'p3', t: 'Kan du säga förlåt till Tilda?', when: () => F().vetForlat && !F().guld, go: async () => { await both(['pia', 'Förlåt? Till en penseltjuv? ALDRIG.'], ['pia', 'Inte förrän jag har min pensel tillbaka.'], ['hero', 'Och om du får den?'], ['pia', 'Då är jag en mycket trevlig person.']); F().vetPensel = 1; } },
-    { id: 'p4', t: 'Var hittade du mönstret med blomman?', go: async () => { await both(['pia', 'I en gammal mönsterbok på fabriken. Den låg längst in i ett skåp.'], ['hero', 'Hur gammal?'], ['pia', 'Det är det som är så konstigt. Det står 1680 i den. Men Rörstrand grundades 1726.'], ['hero', 'Så boken är äldre än fabriken?'], ['pia', 'Jag har bestämt mig för att inte tänka på det. Jag får rynkor.']); F().vetMonster = 1; } },
-    { id: 'p5', t: 'Får jag låna din trasa?', when: () => !F().trasa, go: () => F().guld ? say('pia', 'Ta den du! Den är ren. Nästan. Undvik den blå fläcken. Och den röda.') : say('pia', 'Nej. Just nu lånar jag inte ut något till någon.') },
-    { id: 'p6', t: 'Var var du natten när nyckeln försvann?', go: () => both(['pia', 'Först på slottet, sedan hemma. Jag målade hela natten.'], ['hero', 'Kan någon intyga det?'], ['pia', 'Tolv tekoppar och en soppskål.']) },
-    { id: 'p0', t: 'Jag ska inte störa.', slut: true, go: () => say('pia', F().guld ? 'Du stör inte! Du är den bästa som har hänt den här tallriken.' : 'Tack. Om du ser Tilda, så har jag inte sett henne.') }
+  const almaTree = [
+    { id: 'p1', t: 'Varför pratar ni inte med varandra?', when: () => !F().vanner, go: async () => { await both(['alma', 'Tilda påstår att blomman på min tallrik finns på riktigt.'], ['hero', 'Och det gör den inte?'], ['alma', 'Blå med gul prick, det är en förgätmigej. Men en förgätmigej har FEM kronblad. Den här har sex.'], ['alma', 'Jag har kollat i tre böcker och frågat en botaniker.'], ['hero', 'Vad sa han?'], ['paus', 900], ['alma', '"Nej." Det är tydligen en fackterm.']); F().vetBlomma = 1; } },
+    { id: 'p2', t: 'Vad målar du?', when: () => !F().guld, go: async () => { await both(['alma', 'En tallrik. Det är bara guldet kvar.'], ['hero', 'Varför målar du inte guldet då?'], ['alma', 'För att någon har tagit min guldpensel! Röd, med guld i toppen. Jag var borta i två minuter!'], ['hero', 'Vem tror du tog den?'], ['alma', 'Jag anklagar ingen. Men det börjar på T och slutar på ILDA.']); F().vetPensel = 1; } },
+    { id: 'p3', t: 'Kan du säga förlåt till Tilda?', when: () => F().vetForlat && !F().guld, go: async () => { await both(['alma', 'Förlåt? Till en penseltjuv? ALDRIG.'], ['alma', 'Inte förrän jag har min pensel tillbaka.'], ['hero', 'Och om du får den?'], ['alma', 'Då är jag en mycket trevlig person.']); F().vetPensel = 1; } },
+    { id: 'p4', t: 'Var hittade du mönstret med blomman?', go: async () => { await both(['alma', 'I en gammal mönsterbok på fabriken. Den låg längst in i ett skåp.'], ['hero', 'Hur gammal?'], ['alma', 'Det är det som är så konstigt. Det står 1680 i den. Men Rörstrand grundades 1726.'], ['hero', 'Så boken är äldre än fabriken?'], ['alma', 'Jag har bestämt mig för att inte tänka på det. Jag får rynkor.']); F().vetMonster = 1; } },
+    { id: 'p5', t: 'Får jag låna din trasa?', when: () => !F().trasa, go: () => F().guld ? say('alma', 'Ta den du! Den är ren. Nästan. Undvik den blå fläcken. Och den röda.') : say('alma', 'Nej. Just nu lånar jag inte ut något till någon.') },
+    { id: 'p6', t: 'Var var du natten när nyckeln försvann?', go: () => both(['alma', 'Först på slottet, sedan hemma. Jag målade hela natten.'], ['hero', 'Kan någon intyga det?'], ['alma', 'Tolv tekoppar och en soppskål.']) },
+    { id: 'p0', t: 'Jag ska inte störa.', slut: true, go: () => say('alma', F().guld ? 'Du stör inte! Du är den bästa som har hänt den här tallriken.' : 'Tack. Om du ser Tilda, så har jag inte sett henne.') }
   ];
   const brottTilda = [
     { id: 'bt1', t: 'Är det rätt blomma?', go: () => both(['tilda', 'Dä ä HO. Tio år, {n}. Ja har letat i diken å på åkrar å en gång på en rondell.'], ['hero', 'Vad ska den heta?'], ['tilda', 'Ho har redan ett namn. Ja vet ente va dä ä bara. Ho ä blyg.']) },
@@ -3289,34 +3291,34 @@ const STORY = (() => {
     { id: 'bt9', t: 'Nu är det dags för Lidköping!', when: () => F().slut3, slut: true, go: async () => { await say('tilda', 'Hälsa torget! Å köp ente tulpaner av han som skriker.'); await STORY.del4(); } },
     { id: 'bt0', t: 'Jag går och undersöker.', slut: true, go: () => say('tilda', 'Gör dä. Men rör ente blomman!') }
   ];
-  const brottPia = [
-    { id: 'bp1', t: 'Tror du på blomman nu?', go: () => both(['pia', 'Sex kronblad. Jag har räknat åtta gånger. Det blir sex varje gång.'], ['hero', 'Så Tilda hade rätt?'], ['pia', 'Ja. Jag har skrivit ner det. Hon ville ha det skriftligt.']) },
-    { id: 'bp2', t: 'Varför målade greven blomman?', go: () => both(['pia', 'För att någon skulle hitta hit, tror jag. Man pekar inte på ett berg i olja för skojs skull.'], ['hero', 'Men vad finns här?'], ['pia', 'Du är detektiven. Jag är tallriken.']) },
-    { id: 'bp0', t: 'Jag fortsätter leta.', slut: true, go: () => say('pia', 'Jag fortsätter räkna.') }
+  const brottAlma = [
+    { id: 'bp1', t: 'Tror du på blomman nu?', go: () => both(['alma', 'Sex kronblad. Jag har räknat åtta gånger. Det blir sex varje gång.'], ['hero', 'Så Tilda hade rätt?'], ['alma', 'Ja. Jag har skrivit ner det. Hon ville ha det skriftligt.']) },
+    { id: 'bp2', t: 'Varför målade greven blomman?', go: () => both(['alma', 'För att någon skulle hitta hit, tror jag. Man pekar inte på ett berg i olja för skojs skull.'], ['hero', 'Men vad finns här?'], ['alma', 'Du är detektiven. Jag är tallriken.']) },
+    { id: 'bp0', t: 'Jag fortsätter leta.', slut: true, go: () => say('alma', 'Jag fortsätter räkna.') }
   ];
   const vand = async (id, f) => { const a = G.actor(id); if (!a) return f(); const v = a.view, fl = a.flip, i = a.idle; a.idle = null; if (G.S.room === 'toppen') { a.view = 'front'; a.flip = false; } try { await f(); } finally { a.view = v; a.flip = fl; a.idle = i; } };
 
   /* ---------- Vad som händer: toppen ---------- */
   const berattaScen = async () => {
-    const p = G.actor('pia'); if (p) { p.idle = null; p.view = 'side'; p.flip = false; }
-    await both(['hero', 'JAG HAR SETT BLOMMAN! Den växer i stenbrottet!'], ['tilda', 'VA SA DU?'], ['pia', 'Hur många kronblad?'], ['hero', 'Sex.'], ['pia', '... Räknade du ordentligt?'], ['hero', 'Två gånger.'], ['tilda', 'TIO ÅR! Tio år har ja letat! Å så står na i BROTTET?'], ['pia', 'Jag måste sätta mig.'], ['tilda', 'Ente nu! Nu GÅR vi!']);
+    const p = G.actor('alma'); if (p) { p.idle = null; p.view = 'side'; p.flip = false; }
+    await both(['hero', 'JAG HAR SETT BLOMMAN! Den växer i stenbrottet!'], ['tilda', 'VA SA DU?'], ['alma', 'Hur många kronblad?'], ['hero', 'Sex.'], ['alma', '... Räknade du ordentligt?'], ['hero', 'Två gånger.'], ['tilda', 'TIO ÅR! Tio år har ja letat! Å så står na i BROTTET?'], ['alma', 'Jag måste sätta mig.'], ['tilda', 'Ente nu! Nu GÅR vi!']);
     F().beratta = 1; await G.go('brott', 290, 163, 'side', true); SND.fx('fanfar');
-    await both(['tilda', 'Där! Där oppe! Titta på na!'], ['pia', 'Den finns.'], ['tilda', 'Va sa ja?'], ['pia', 'Du sa att den fanns.'], ['tilda', 'Å va sa du?'], ['pia', 'Jag sa "drömmare". Det var en komplimang. Från och med nu.']);
+    await both(['tilda', 'Där! Där oppe! Titta på na!'], ['alma', 'Den finns.'], ['tilda', 'Va sa ja?'], ['alma', 'Du sa att den fanns.'], ['tilda', 'Å va sa du?'], ['alma', 'Jag sa "drömmare". Det var en komplimang. Från och med nu.']);
   };
   Object.assign(on, {
     'prata:tilda': async () => {
       if (G.S.room === 'brott') return G.talk(brottTilda);
       if (F().sett) return berattaScen();
-      await vand('tilda', async () => { if (!F().tildaHej) { F().tildaHej = 1; await both(['tilda', 'Hej å hå! Ä du den där detektiven? Kent har pratat om dej.'], ['hero', 'Vad sa han?'], ['paus', 900], ['tilda', 'Smör.'], ['blick', 1100]); } else await say('tilda', F().vanner ? hej('tilda2', ['Hej igen! Pia å ja har pratat. Dä gick riktit bra. Vi feck pausa två gånger.', 'Doris hälsar.', 'Pia sa nôtt snällt nyss. Ja feck sätta mej.']) : hej('tilda1', ['Ä ho kvar där borta? Ja tittar ente.', 'Säj te na att ja ente pratar mä na.', 'Ja ä ente arg. Ja ä bara väldit stilla.'])); await G.talk(tildaTree); });
+      await vand('tilda', async () => { if (!F().tildaHej) { F().tildaHej = 1; await both(['tilda', 'Hej å hå! Ä du den där detektiven? Kent har pratat om dej.'], ['hero', 'Vad sa han?'], ['paus', 900], ['tilda', 'Smör.'], ['blick', 1100]); } else await say('tilda', F().vanner ? hej('tilda2', ['Hej igen! Alma å ja har pratat. Dä gick riktit bra. Vi feck pausa två gånger.', 'Doris hälsar.', 'Alma sa nôtt snällt nyss. Ja feck sätta mej.']) : hej('tilda1', ['Ä ho kvar där borta? Ja tittar ente.', 'Säj te na att ja ente pratar mä na.', 'Ja ä ente arg. Ja ä bara väldit stilla.'])); await G.talk(tildaTree); });
     },
-    'prata:pia': async () => {
-      if (G.S.room === 'brott') return G.talk(brottPia);
+    'prata:alma': async () => {
+      if (G.S.room === 'brott') return G.talk(brottAlma);
       if (F().sett) return berattaScen();
-      await vand('pia', async () => { if (!F().piaHej) { F().piaHej = 1; await both(['pia', 'Stå stilla! Nej, inte du. Himlen.'], ['hero', 'Hej. Jag heter {n}. Jag är detektiv.'], ['pia', 'Bra. Då kan du gripa henne där borta.']); } else await say('pia', F().guld ? hej('pia2', ['Guld! Titta vad det glänser! Skatan har redan varit nere och tittat.', 'Tilda sa nyss "fint". Jag har skrivit upp klockslaget.', 'Titta inte för länge på guldet. Man blir konstig. Fråga greven.']) : hej('pia1', ['Står hon kvar där borta? Jag frågar inte för att jag bryr mig.', 'Jag är inte sur. Jag är koncentrerad åt ett annat håll.', 'Har hon sagt något om mig? Säg inget. Vad sa hon?'])); await G.talk(piaTree); });
+      await vand('alma', async () => { if (!F().almaHej) { F().almaHej = 1; await both(['alma', 'Stå stilla! Nej, inte du. Himlen.'], ['hero', 'Hej. Jag heter {n}. Jag är detektiv.'], ['alma', 'Bra. Då kan du gripa henne där borta.']); } else await say('alma', F().guld ? hej('alma2', ['Guld! Titta vad det glänser! Skatan har redan varit nere och tittat.', 'Tilda sa nyss "fint". Jag har skrivit upp klockslaget.', 'Titta inte för länge på guldet. Man blir konstig. Fråga greven.']) : hej('alma1', ['Står hon kvar där borta? Jag frågar inte för att jag bryr mig.', 'Jag är inte sur. Jag är koncentrerad åt ett annat håll.', 'Har hon sagt något om mig? Säg inget. Vad sa hon?'])); await G.talk(almaTree); });
     },
     'ge:*+tilda': () => say('tilda', 'Va sa ja mä dä te? Växer dä?'),
-    'ge:*+pia': () => say('pia', 'Tack, men det går inte att måla med. Eller på.'),
-    'ge:tavelbit+pia': () => G.S.room === 'brott' ? say('pia', 'Nu är det greven som har målat av verkligheten. Det är så förargligt.') : both(['pia', 'Men det är ju min blomma! Och den där är över trehundra år gammal.'], ['hero', 'Så blomman finns!'], ['pia', 'En MÅLAD blomma finns. Jag har målat en drake på en gräddkanna. Den flyger inte heller.']),
+    'ge:*+alma': () => say('alma', 'Tack, men det går inte att måla med. Eller på.'),
+    'ge:tavelbit+alma': () => G.S.room === 'brott' ? say('alma', 'Nu är det greven som har målat av verkligheten. Det är så förargligt.') : both(['alma', 'Men det är ju min blomma! Och den där är över trehundra år gammal.'], ['hero', 'Så blomman finns!'], ['alma', 'En MÅLAD blomma finns. Jag har målat en drake på en gräddkanna. Den flyger inte heller.']),
     'ge:tavelbit+tilda': async () => {
       if (F().erkant) return say('tilda', F().baksida ? 'Kalk på alun. Han kunde la ha ritat en karta som alla andra.' : 'Baksidan, sa ja ju. Få bort fisken, så kan du läsa.');
       F().erkant = 1; await both(['tilda', '... Jaha. Den ja.'], ['hero', 'Du känner igen den!'], ['tilda', 'Dä va ja som sågade.'], ['hero', 'VA? Sågade du i GREVEN?'], ['paus', 500], ['tilda', 'Ente I greven. Brevid.'], ['tilda', 'Ja ville ha mä mej blomman ut å leta. Dä ä så otympligt mä en hel greve.'], ['hero', 'Och sedan?'], ['tilda', 'Sen la ja den i vedboden. För å den sulle ligga säkert.'], ['hero', 'Och där hittade Folke den. Och skar fisk på den.'], ['tilda', 'Dä sulle ja la ha räknat mä.']);
@@ -3324,18 +3326,18 @@ const STORY = (() => {
       await me('Ett mysterium löst. Då är det bara alla de andra kvar.');
     },
     'ge:glasspinne+tilda': () => both(['tilda', 'En pinne? Ja har redan en. Den sitter i Doris.'], ['hero', 'Just det ...']),
-    'ge:pensel+tilda': () => both(['tilda', 'Nä, den hör visst te Pia. Gå du å ge na den.'], ['tilda', 'Å säj att den gjorde stor nytta där den satt.']),
+    'ge:pensel+tilda': () => both(['tilda', 'Nä, den hör visst te Alma. Gå du å ge na den.'], ['tilda', 'Å säj att den gjorde stor nytta där den satt.']),
     'ge:silversked+tilda': () => say('tilda', 'Kents sked! Den har han gråtit för sen midsommar.'),
     'ge:guldnyckel+tilda': () => say('tilda', 'Den va mindre än ja trodde. Men dä säjer fôlk om mej mä.'),
-    'ge:guldnyckel+pia': () => say('pia', 'Tjugofyra karat. Jag känner det på lukten. Och på skatan.'),
-    'ge:halvtallrik+pia': () => say('pia', 'Håll den med BÅDA händerna. Nej, andas inte på den.'),
-    'ge:glasspinne+pia': () => say('pia', 'En glasspinne. Det är tur för dig att jag är väluppfostrad.'),
-    'ge:pensel+pia': async () => {
-      await G.reach(); G.drop('pensel'); SND.fx('ta'); const p = G.actor('pia'); p.idle = null; p.view = 'front';
-      await both(['pia', 'MIN PENSEL! Var hittade du den?'], ['hero', 'Den höll upp en pelargon.'], ['pia', 'Så hon TOG den!'], ['hero', 'Hon hittade den på marken. Hon trodde att det var en pinne.'], ['pia', 'Det är mårdhår och äkta guld!'], ['tilda', 'Säj te na att dä va en väldit bra pinne!'], ['pia', '...'], ['pia', 'Hälsa henne att det var snällt att hon tog hand om den.'], ['hero', 'Hon säger att det var snällt!'], ['tilda', 'Säj te na att ho målar gött!'], ['hero', 'Hon säger att du målar gött.'], ['pia', 'Säg att jag är ledsen att jag kallade henne drömmare.'], ['hero', 'TILDA! HON SÄGER FÖRLÅT!'], ['paus', 600], ['hopp', 'tilda'], ['tilda', 'JA HÖRDE DÄ! JA STÅR JU HÄR!']);
+    'ge:guldnyckel+alma': () => say('alma', 'Tjugofyra karat. Jag känner det på lukten. Och på skatan.'),
+    'ge:halvtallrik+alma': () => say('alma', 'Håll den med BÅDA händerna. Nej, andas inte på den.'),
+    'ge:glasspinne+alma': () => say('alma', 'En glasspinne. Det är tur för dig att jag är väluppfostrad.'),
+    'ge:pensel+alma': async () => {
+      await G.reach(); G.drop('pensel'); SND.fx('ta'); const p = G.actor('alma'); p.idle = null; p.view = 'front';
+      await both(['alma', 'MIN PENSEL! Var hittade du den?'], ['hero', 'Den höll upp en pelargon.'], ['alma', 'Så hon TOG den!'], ['hero', 'Hon hittade den på marken. Hon trodde att det var en pinne.'], ['alma', 'Det är mårdhår och äkta guld!'], ['tilda', 'Säj te na att dä va en väldit bra pinne!'], ['alma', '...'], ['alma', 'Hälsa henne att det var snällt att hon tog hand om den.'], ['hero', 'Hon säger att det var snällt!'], ['tilda', 'Säj te na att ho målar gött!'], ['hero', 'Hon säger att du målar gött.'], ['alma', 'Säg att jag är ledsen att jag kallade henne drömmare.'], ['hero', 'TILDA! HON SÄGER FÖRLÅT!'], ['paus', 600], ['hopp', 'tilda'], ['tilda', 'JA HÖRDE DÄ! JA STÅR JU HÄR!']);
       F().guld = 1; F().vanner = 1; await say('narr', 'De hade varit osams i ett halvår. Det tog {n} en förmiddag och en glasspinne.');
       const t = G.actor('tilda'); await say('tilda', 'Då sa ja öppna tornet åt dej.'); await G.walk('tilda', 344, 155); t.view = 'back'; G.focus = 330; t.reach = 1; SND.fx('las'); await wait(500); F().oppet = 1; t.reach = 0; SND.fx('dorr'); await wait(500); t.view = 'front';
-      await both(['tilda', 'Varsego! Hundrasjutton steg. Ja väntar här nere.'], ['pia', 'Och säg till om du behöver låna något. Penslar, färg, en trasa. Allt utom penslar.']); await G.walk('tilda', 400, 152); t.view = 'front'; t.flip = false; p.view = 'side'; p.idle = T => ({ reach: T % 7 < 4 ? 1 : 0 });
+      await both(['tilda', 'Varsego! Hundrasjutton steg. Ja väntar här nere.'], ['alma', 'Och säg till om du behöver låna något. Penslar, färg, en trasa. Allt utom penslar.']); await G.walk('tilda', 400, 152); t.view = 'front'; t.flip = false; p.view = 'side'; p.idle = T => ({ reach: T % 7 < 4 ? 1 : 0 });
     },
     'anvand:korg': async () => { if (F().pinne) return me('Resten får vara. Det bor en geting där, och hon har precis städat.'); await G.reach(); F().pinne = 1; G.take('glasspinne'); await me('En glasspinne! Någon har redan ätit upp det tråkiga runt den.'); },
     'anvand:pelargon': async () => { if (F().pinnen) return me('Doris står stadigt nu. Jag rör henne inte. Jag har hört hur Tilda låter.'); await both(['hero', 'Om jag drar lite i den där fina pinnen ...'], ['hopp', 'tilda'], ['tilda', 'RÖR ENTE DORIS! Tar du pinnen så ramlar ho!'], ['hero', 'Hon behöver alltså EN pinne. Men inte nödvändigtvis DEN pinnen.']); F().vetPinne = 1; },
@@ -3343,9 +3345,9 @@ const STORY = (() => {
       await G.reach(500); G.drop('glasspinne'); F().pinnen = 1; G.take('pensel');
       await both(['hero', 'Ut med den fina, i med glasspinnen. Så där! Doris står kvar.'], ['tilda', 'Va gör du mä Doris?'], ['hero', 'Ger henne en ny pinne. Den luktar jordgubb.'], ['tilda', 'Då ä dä gött. Ho gillar jordgubb.'], ['hero', 'Och det här är ingen blompinne. Det är en guldpensel!'], ['tilda', 'Jaså? Den låg på backen å såg ensam ut.']);
     },
-    'anvand:pensel+staffli': () => me('Jag? Måla guld? Då blir det en helt annan sorts mysterium. Den ska Pia ha.'), 'anvand:pensel+pelargon': () => me('Nej, nu har vi precis bytt. Doris behöver lugn och ro.'),
-    'anvand:staffli': () => say('pia', 'Titta med ögonen, inte med fingrarna.'),
-    'plocka:t_trasa': async () => { if (!F().guld) return both(['pia', 'Rör inte min trasa! Folk har tagit tillräckligt av mig i dag.'], ['hero', 'Oj. Förlåt.']); await G.reach(); F().trasa = 1; G.take('trasa'); await both(['pia', 'Ta den du! Men den ska vara lika smutsig när jag får tillbaka den.'], ['hero', 'Jag lovar att den blir smutsigare.']); },
+    'anvand:pensel+staffli': () => me('Jag? Måla guld? Då blir det en helt annan sorts mysterium. Den ska Alma ha.'), 'anvand:pensel+pelargon': () => me('Nej, nu har vi precis bytt. Doris behöver lugn och ro.'),
+    'anvand:staffli': () => say('alma', 'Titta med ögonen, inte med fingrarna.'),
+    'plocka:t_trasa': async () => { if (!F().guld) return both(['alma', 'Rör inte min trasa! Folk har tagit tillräckligt av mig i dag.'], ['hero', 'Oj. Förlåt.']); await G.reach(); F().trasa = 1; G.take('trasa'); await both(['alma', 'Ta den du! Men den ska vara lika smutsig när jag får tillbaka den.'], ['hero', 'Jag lovar att den blir smutsigare.']); },
     'anvand:pol': () => me('Jag sticker ner ett finger. Kallt och blött. Precis som vatten ska vara.'),
     'anvand:trasa+pol': async () => { await G.reach(400); SND.fx('plask'); G.drop('trasa'); G.take('blottrasa', true); await me('Plask! Nu är den blöt. Bergsvatten, 306 meter över havet. I affären hade det kostat trettio kronor.'); },
     'anvand:blottrasa+pol': () => me('Den kan inte bli blötare. Det kan bara jag.'),
@@ -3416,7 +3418,7 @@ const STORY = (() => {
       if (o.id === 'q4') { await titta('brott'); if (await brottet()) break; }
     }
     if (i) await G.go('utsikt', 204, 158, 'side', false);
-    if (F().sett && !F().sagtSett) { F().sagtSett = 1; await me(F().nyckel3 ? 'Jag måste berätta för Tilda och Pia!' : 'Jag måste berätta för Tilda och Pia! Men först borde jag nog göra något åt den där skatan.'); }
+    if (F().sett && !F().sagtSett) { F().sagtSett = 1; await me(F().nyckel3 ? 'Jag måste berätta för Tilda och Alma!' : 'Jag måste berätta för Tilda och Alma! Men först borde jag nog göra något åt den där skatan.'); }
   }
   async function brottet() {
     const f = F(); if (f.sett) { await me('Fem lager sten. Och en liten, liten blå prick.'); return false; }
@@ -3446,33 +3448,33 @@ const STORY = (() => {
 
   /* ---------- Tre på höjden ---------- */
   async function pyramid() {
-    if (!F().vetPyr) { F().vetPyr = 1; await both(['hero', 'Det sitter för högt upp. Jag når inte.'], ['pia', 'Vi får stå på varandra! Som på cirkus!'], ['tilda', 'Ja ställer mej ente underst. Ja har dålit knä.'], ['pia', 'Och jag kan inte stå överst. Jag är höjdrädd. Jag blir yr av tjocka sulor.']); }
-    else await say('pia', 'Ska vi försöka igen? Tilda kan inte stå underst och jag kan inte stå överst.');
+    if (!F().vetPyr) { F().vetPyr = 1; await both(['hero', 'Det sitter för högt upp. Jag når inte.'], ['alma', 'Vi får stå på varandra! Som på cirkus!'], ['tilda', 'Ja ställer mej ente underst. Ja har dålit knä.'], ['alma', 'Och jag kan inte stå överst. Jag är höjdrädd. Jag blir yr av tjocka sulor.']); }
+    else await say('alma', 'Ska vi försöka igen? Tilda kan inte stå underst och jag kan inte stå överst.');
     await me('Och den som är överst måste ha nyckeln. Då ska vi se ...');
     for (; ;) {
-      const o = await G.choose([{ t: 'Underst Tilda, sedan Pia, överst jag', id: 'h1' }, { t: 'Underst jag, sedan Pia, överst Tilda', id: 'h2' }, { t: 'Underst Pia, sedan Tilda, överst jag', id: 'h3' }, { t: 'Underst Pia, sedan jag, överst Tilda', id: 'h4' }, { t: 'Jag måste tänka lite till', id: 'h0', slut: true }]);
+      const o = await G.choose([{ t: 'Underst Tilda, sedan Alma, överst jag', id: 'h1' }, { t: 'Underst jag, sedan Alma, överst Tilda', id: 'h2' }, { t: 'Underst Alma, sedan Tilda, överst jag', id: 'h3' }, { t: 'Underst Alma, sedan jag, överst Tilda', id: 'h4' }, { t: 'Jag måste tänka lite till', id: 'h0', slut: true }]);
       if (o.id === 'h0') return me('Man ska inte ha för bråttom när man bygger torn av människor.');
       if (o.id === 'h1') await both(['hopp', 'tilda'], ['tilda', 'KNÄT, sa ja ju! Dä låter som en gammal grind.'], ['hero', 'Just det. Inte Tilda underst.']);
       if (o.id === 'h2') await both(['hero', 'Jag provade i huvudet. Det sa knak. Jag är minst, jag ska nog inte ligga i botten.']);
       if (o.id === 'h4') await both(['tilda', 'Va sa ja göra där oppe? Dä ä ju du som har nyckeln!'], ['hero', 'Just det. Jag måste vara överst.']);
       if (o.id === 'h3') break;
     }
-    const h = G.hero, p = G.actor('pia'), t = G.actor('tilda'), X = 180;
-    G.walk('hero', 150, 168); G.focus = 190; await G.walk('pia', X, 162); p.view = 'front'; await say('pia', 'Jag står. Stadigt. Ungefär.');
-    await G.walk('tilda', X + 16, 164); SND.fx('klick'); Object.assign(t, { x: X, y: 126, view: 'front', flip: false, luft: 1 }); await both(['tilda', 'Oj, oj, oj. Dä ä fin utsikt härifrån mä.'], ['pia', 'Du står på mitt öra.']);
-    await G.walk('hero', X - 14, 168); SND.fx('klick'); Object.assign(h, { x: X, y: 91, view: 'side', flip: false, luft: 1 }); await both(['hero', 'Jag är uppe! Ingen rör sig!'], ['pia', 'Jag måste andas!'], ['hero', 'Andas UTAN att röra dig!']);
+    const h = G.hero, p = G.actor('alma'), t = G.actor('tilda'), X = 180;
+    G.walk('hero', 150, 168); G.focus = 190; await G.walk('alma', X, 162); p.view = 'front'; await say('alma', 'Jag står. Stadigt. Ungefär.');
+    await G.walk('tilda', X + 16, 164); SND.fx('klick'); Object.assign(t, { x: X, y: 126, view: 'front', flip: false, luft: 1 }); await both(['tilda', 'Oj, oj, oj. Dä ä fin utsikt härifrån mä.'], ['alma', 'Du står på mitt öra.']);
+    await G.walk('hero', X - 14, 168); SND.fx('klick'); Object.assign(h, { x: X, y: 91, view: 'side', flip: false, luft: 1 }); await both(['hero', 'Jag är uppe! Ingen rör sig!'], ['alma', 'Jag måste andas!'], ['hero', 'Andas UTAN att röra dig!']);
     h.reach = 1; SND.fx('las'); await say('hero', 'Den passar. Den gyllene nyckeln PASSAR!'); await say('hero', 'Ett halvt varv ... och ...'); SND.fx('las'); await wait(300); F().lucka = 1; SND.fx('dorr'); await wait(800);
-    await both(['hero', 'Den gick upp! Det ligger något där inne! Insvept i tyg!'], ['tilda', 'Va ä dä? Va ä dä?'], ['pia', 'Skynda dig! Det kommer en fjäril! Den siktar på min näsa!']); G.take('halvtallrik'); h.reach = 0;
-    await both(['pia', 'A ... a ... aaa ...'], ['hero', 'Nej. Pia. NEJ.']); SND.fx('tut'); await say('pia', 'TJOOO!'); await slutet();
+    await both(['hero', 'Den gick upp! Det ligger något där inne! Insvept i tyg!'], ['tilda', 'Va ä dä? Va ä dä?'], ['alma', 'Skynda dig! Det kommer en fjäril! Den siktar på min näsa!']); G.take('halvtallrik'); h.reach = 0;
+    await both(['alma', 'A ... a ... aaa ...'], ['hero', 'Nej. Alma. NEJ.']); SND.fx('tut'); await say('alma', 'TJOOO!'); await slutet();
   }
 
   /* ---------- Den halva tallriken ---------- */
   async function slutet() {
-    await G.go('brott', 158, 166, 'front'); SND.fx('kladd'); Object.assign(G.actor('pia'), { x: 186, y: 163, view: 'front', flip: false }); Object.assign(G.actor('tilda'), { x: 216, y: 160, view: 'side', flip: true }); G.focus = 186;
-    await both(['narr', 'Alla tre landade. I omvänd ordning.'], ['tilda', 'Ja landade mjukt!'], ['paus', 800], ['pia', 'Ja. På mig.'], ['hero', 'Den är hel! Eller ... den är halv. Men den var halv från början!']);
-    await G.go('tallrik'); await both(['hero', 'En halv tallrik.'], ['paus', 600], ['pia', 'Det är mitt mönster! Fast ... nej. Det här går inte.'], ['pia', 'Det är äkta porslin från 1680. Då kunde ingen i hela Europa göra äkta porslin!'], ['hero', 'Så det är en tallrik som inte borde finnas.'], ['paus', 700], ['tilda', 'Dä sa ho om blomman mä.'], ['hero', 'Och titta på huset! Rött, med torn!'], ['pia', 'Gamla rådhuset i Lidköping! Greven lät flytta dit det. Han flyttade ett HUS.'], ['hero', 'Då kan han ha flyttat en halv tallrik också.']);
-    await G.go('brott', 158, 166, 'front'); Object.assign(G.actor('pia'), { x: 186, y: 163, view: 'front', flip: false }); Object.assign(G.actor('tilda'), { x: 216, y: 160, view: 'front', flip: false }); G.focus = 186;
-    await both(['pia', 'Jag måste till fabriken och titta i min bok igen. Rynkor eller inte.'], ['hero', 'Och jag måste till torget och hitta den andra halvan.'], ['tilda', 'Ja stannar här. Blomman å ja har möcke å prata om.'], ['skata', 'Skrak!'], ['hero', 'Ja, du får följa med. Men det är jag som håller i skeden.']);
+    await G.go('brott', 158, 166, 'front'); SND.fx('kladd'); Object.assign(G.actor('alma'), { x: 186, y: 163, view: 'front', flip: false }); Object.assign(G.actor('tilda'), { x: 216, y: 160, view: 'side', flip: true }); G.focus = 186;
+    await both(['narr', 'Alla tre landade. I omvänd ordning.'], ['tilda', 'Ja landade mjukt!'], ['paus', 800], ['alma', 'Ja. På mig.'], ['hero', 'Den är hel! Eller ... den är halv. Men den var halv från början!']);
+    await G.go('tallrik'); await both(['hero', 'En halv tallrik.'], ['paus', 600], ['alma', 'Det är mitt mönster! Fast ... nej. Det här går inte.'], ['alma', 'Det är äkta porslin från 1680. Då kunde ingen i hela Europa göra äkta porslin!'], ['hero', 'Så det är en tallrik som inte borde finnas.'], ['paus', 700], ['tilda', 'Dä sa ho om blomman mä.'], ['hero', 'Och titta på huset! Rött, med torn!'], ['alma', 'Gamla rådhuset i Lidköping! Greven lät flytta dit det. Han flyttade ett HUS.'], ['hero', 'Då kan han ha flyttat en halv tallrik också.']);
+    await G.go('brott', 158, 166, 'front'); Object.assign(G.actor('alma'), { x: 186, y: 163, view: 'front', flip: false }); Object.assign(G.actor('tilda'), { x: 216, y: 160, view: 'front', flip: false }); G.focus = 186;
+    await both(['alma', 'Jag måste till fabriken och titta i min bok igen. Rynkor eller inte.'], ['hero', 'Och jag måste till torget och hitta den andra halvan.'], ['tilda', 'Ja stannar här. Blomman å ja har möcke å prata om.'], ['skata', 'Skrak!'], ['hero', 'Ja, du får följa med. Men det är jag som håller i skeden.']);
     await say('narr', 'Samtidigt, i ett tornrum på Läckö slott, höll en greve i en förgylld ram tummarna. Det hade han inte gjort när han målades.');
     await visaKarta([[222, 90], [205, 98], [198, 116], [190, 138], [186, 158], [174, 167], [156, 166], [138, 160]], 128, 160); F().slut3 = 1; G.punkt();
     await say('narr', 'Slut på del tre. I del fyra: Lidköping, ett rött hus som har flyttat en gång och en halv tallrik som vill bli hel.');
@@ -3486,7 +3488,7 @@ const STORY = (() => {
     const S = G.S; Object.assign(S.f, { intro: 1, slut: 1, del2: 1, slut2: 1, nyckelBytt: 1, tavlaSett: 1, sked: 1, del3: 1 }); S.inv = ['fjader', 'silversked', 'tavelbit']; pressad = 0;
     await G.go('toppen', 456, 163, 'side', true); await say('narr', 'Kinnekulles topp, 306 meter över havet. Folke satte av {n} vid stranden och sa att det bara var att gå uppåt.');
     await me('Trehundrasex meter. Jag har träffat varenda en.'); await G.walk('hero', 340, 164); G.look('v'); G.focus = 286; await wait(700);
-    await both(['hero', 'Där är hon! På räcket, högst upp i tornet!'], ['skata', 'Skrak.'], ['tilda', 'HALLÅ DU! Kan du hälsa na mä penseln att ho skymmer Doris utsikt?'], ['pia', 'Kan du hälsa henne med hatten att jag var här FÖRST?'], ['hero', 'Men ... ni hör ju varandra.'], ['tilda', 'Vi pratar ente mä varann.'], ['pia', 'Nej. Det var det enda vi kom överens om.']); await me('Det måste vara Tilda och Pia. De två sista på Fridas lista.');
+    await both(['hero', 'Där är hon! På räcket, högst upp i tornet!'], ['skata', 'Skrak.'], ['tilda', 'HALLÅ DU! Kan du hälsa na mä penseln att ho skymmer Doris utsikt?'], ['alma', 'Kan du hälsa henne med hatten att jag var här FÖRST?'], ['hero', 'Men ... ni hör ju varandra.'], ['tilda', 'Vi pratar ente mä varann.'], ['alma', 'Nej. Det var det enda vi kom överens om.']); await me('Det måste vara Tilda och Alma. De två sista på Fridas lista.');
   };
 
   /* ---------- Tips ---------- */
@@ -3494,16 +3496,16 @@ const STORY = (() => {
   STORY.hint = (f, S) => {
     if (!f.del3) return tips2(f, S); const h = G.has;
     if (f.slut3) return ['k_slut', 'Du är klar med del tre. Mästerligt, detektiv {n}!', 'Prata med Tilda i stenbrottet när du vill vidare till Lidköping.'];
-    if (f.beratta) return !h('guldnyckel') ? spegel(f) : f.vetPyr ? ['k9', 'Tre personer ska stå på varandra. Vem sa vad?', 'Tilda kan inte stå underst. Pia kan inte stå överst. Den som har nyckeln måste vara överst.', 'Använd nyckelhålet och välj: underst Pia, sedan Tilda, överst jag.'] : ['k8', 'Titta noga precis under blomman.', 'Där sitter ett nyckelhål. Använd den gyllene nyckeln med det.'];
-    if (f.sett) return h('guldnyckel') ? ['k7', 'Du har sett blomman. Vem har letat efter den i tio år?', 'Gå ner och ut ur tornet och berätta för Tilda och Pia.'] : spegel(f);
+    if (f.beratta) return !h('guldnyckel') ? spegel(f) : f.vetPyr ? ['k9', 'Tre personer ska stå på varandra. Vem sa vad?', 'Tilda kan inte stå underst. Alma kan inte stå överst. Den som har nyckeln måste vara överst.', 'Använd nyckelhålet och välj: underst Alma, sedan Tilda, överst jag.'] : ['k8', 'Titta noga precis under blomman.', 'Där sitter ett nyckelhål. Använd den gyllene nyckeln med det.'];
+    if (f.sett) return h('guldnyckel') ? ['k7', 'Du har sett blomman. Vem har letat efter den i tio år?', 'Gå ner och ut ur tornet och berätta för Tilda och Alma.'] : spegel(f);
     if (!f.guld) {
-      if (h('pensel')) return ['k1d', 'Vem saknar en pensel?', 'Använd guldpenseln med Pia.'];
+      if (h('pensel')) return ['k1d', 'Vem saknar en pensel?', 'Använd guldpenseln med Alma.'];
       if (h('glasspinne')) return ['k1c', 'En glasspinne är rak och stark. Vad mer behöver en pinne?', 'Använd glasspinnen med pelargonen. Då kan du ta den fina pinnen.'];
-      if (f.vetPensel) return ['k1b', 'Pias pensel är röd med guld i toppen. Har du sett något sådant?', 'Titta på Tildas pelargon. Vad är det som håller upp den?', 'Pelargonen behöver en annan pinne. Titta i papperskorgen.'];
-      return ['k1', 'Tilda och Pia är osams. Prata med båda två.', 'Fråga Tilda om hon kan öppna tornet, och fråga Pia vad hon målar.'];
+      if (f.vetPensel) return ['k1b', 'Almas pensel är röd med guld i toppen. Har du sett något sådant?', 'Titta på Tildas pelargon. Vad är det som håller upp den?', 'Pelargonen behöver en annan pinne. Titta i papperskorgen.'];
+      return ['k1', 'Tilda och Alma är osams. Prata med båda två.', 'Fråga Tilda om hon kan öppna tornet, och fråga Alma vad hon målar.'];
     }
-    if (!f.trasa) return ['k2', f.uppe ? 'Kikaren i tornet måste torkas av. Vem har något att torka med?' : 'Tornet är öppet! Men titta dig omkring först. Vad skulle en trasa kunna användas till?', 'Det hänger en målartrasa på Pias staffli. Nu får du låna den.'];
-    if (h('trasa')) return ['k3', 'Trasan är torr. Det går mycket bättre med en blöt.', 'Det finns en vattenpöl i berget till vänster om Pia. Använd trasan med den.'];
+    if (!f.trasa) return ['k2', f.uppe ? 'Kikaren i tornet måste torkas av. Vem har något att torka med?' : 'Tornet är öppet! Men titta dig omkring först. Vad skulle en trasa kunna användas till?', 'Det hänger en målartrasa på Almas staffli. Nu får du låna den.'];
+    if (h('trasa')) return ['k3', 'Trasan är torr. Det går mycket bättre med en blöt.', 'Det finns en vattenpöl i berget till vänster om Alma. Använd trasan med den.'];
     if (!f.baksida) return ['k4', 'Tavelbiten har en baksida. Den är täckt av gammal fisk.', 'Använd den blöta trasan med tavelbiten i ryggsäcken.'];
     if (!f.ren) return ['k5', 'Greven skrev om kalk och alun. Finns det något ställe där man ser hela berget?', 'Högst upp i tornet står en kikare. Den är smutsig.', 'Använd den blöta trasan med kikaren.'];
     return f.vetLager ? ['k6b', 'Kalken är ljus och alunet är svart.', 'Använd kikaren, titta ner i stenbrottet och välj "Mellan det ljusa och det svarta".'] : ['k6', '"Där kalken vilar på alunet." Vilken färg har de?', 'Titta på bergsmodellen på tornets bottenvåning.'];
@@ -3613,10 +3615,10 @@ const STORY = (() => {
   /* ---------- Gården på Rörstrand ---------- */
   R.garden = {
     w: 556, band: [160, 174, 60, 542], song: 'garden', bright: 1.05, key: () => '', paint: f => ART.garden(f),
-    actors: () => [{ id: 'pia', x: 90, y: 152, view: 'front' }],
+    actors: () => [{ id: 'alma', x: 90, y: 152, view: 'front' }],
     under(g, T) { for (let i = 0; i < 12; i++) if (Math.floor(T * 3 + i) % 3) { px(g, 398 + i * 5, 79, 1, 1, '#ffffff'); px(g, 398 + i * 5, 91, 1, 1, '#ffffff'); } const h = Math.abs(Math.sin(T * 2.4)) * 16, x = 340; px(g, x - 2, 134 - h, 5, 5, '#f0bd92'); px(g, x - 3, 132 - h, 7, 3, '#6a4030'); px(g, x - 3, 139 - h, 7, 6, '#4f9a5c'); px(g, x - 3, 145 - h, 2, 4, '#34508a'); px(g, x + 2, 145 - h, 2, 4, '#34508a'); px(g, x - 5, 138 - h, 2, 3, '#f0bd92'); px(g, x + 4, 138 - h, 2, 3, '#f0bd92'); },
     hots: [
-      { id: 'pia', n: 'Pia', r: [76, 92, 28, 38], w: [116, 165, 'v'], def: 'prata', person: true, look: () => F().piaMatt ? 'Pia läser så att sidorna fladdrar. Hon har strösocker på näsan.' : 'Pia, med näsan i den gamla mönsterboken. Det kurrar om henne. Högt.' },
+      { id: 'alma', n: 'Alma', r: [76, 92, 28, 38], w: [116, 165, 'v'], def: 'prata', person: true, look: () => F().almaMatt ? 'Alma läser så att sidorna fladdrar. Hon har strösocker på näsan.' : 'Alma, med näsan i den gamla mönsterboken. Det kurrar om henne. Högt.' },
       { id: 'bok4', n: 'mönsterboken', r: [73, 122, 28, 12], w: [116, 165, 'v'], look: 'Mönsterboken från 1680. Den är äldre än fabriken den låg i. Det är som att hitta ett ägg som är äldre än hönan.' },
       { id: 'lerhink', glimt: [130, 139], n: 'lerhinken', r: [122, 135, 25, 24], w: [150, 165, 'v'], def: 'anvand', look: 'En hink med vit porslinslera. Mjuk som smör. Men man ska inte breda den på en macka. Det står på hinken.' },
       { id: 'museidorr', glimt: [192, 128], n: 'museets dörr', r: [176, 109, 32, 36], w: [192, 161, 'back'], def: 'ga', gang: 'Gå in i museet', look: 'Rörstrands museum. Nästan trehundra år av porslin, och en dörr som alla är väldigt försiktiga med.' },
@@ -3649,13 +3651,13 @@ const STORY = (() => {
   /* ---------- Slottsfesten ---------- */
   let spelar4 = 0;
   /* Vad var och en saknar på festen: flagga, sak, plats */
-  const SAKNAR = { kent: ['f_sked', 'silversked', 140, 98], pia: ['f_brev', 'brev', 170, 99], frida: ['f_nyckel', 'guldnyckel', 230, 101], tilda: ['f_fro', 'froer', 282, 101], valfrid: ['f_tall', 'heltallrik', 454, 97] };
+  const SAKNAR = { kent: ['f_sked', 'silversked', 140, 98], alma: ['f_brev', 'brev', 170, 99], frida: ['f_nyckel', 'guldnyckel', 230, 101], tilda: ['f_fro', 'froer', 282, 101], valfrid: ['f_tall', 'heltallrik', 454, 97] };
   /* Har personen fått sin sak? Efter slutet har alla fått allt. */
   const fatt = (p, f) => !!(f[SAKNAR[p][0]] || f.slut4);
   const bubbla = (() => { const minne = {}; return id => { if (minne[id]) return minne[id]; const c = ART.mk(28, 30), q = c.getContext('2d'); const rund = (x, y, w, h, f) => { q.fillStyle = f; q.fillRect(x + 3, y, w - 6, h); q.fillRect(x + 1, y + 1, w - 2, h - 2); q.fillRect(x, y + 3, w, h - 6); }; rund(0, 0, 28, 22, '#1c1428'); rund(1, 1, 26, 20, '#fdfaf2'); q.fillStyle = '#d8d4e4'; q.fillRect(4, 20, 20, 1); [[12, 22, 5], [13, 27, 3]].forEach(([x, y, d]) => { q.fillStyle = '#1c1428'; q.fillRect(x, y, d, d); q.fillStyle = '#fdfaf2'; q.fillRect(x + 1, y + 1, d - 2, d - 2); }); const i = ART.icon(id), k = Math.min(24 / i.width, 18 / i.height); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(i, 14 - i.width * k / 2, 11 - i.height * k / 2, i.width * k, i.height * k); return minne[id] = c; }; })();
   R.fest = {
     w: 480, band: [170, 176, 14, 466], song: 'fest', bright: 1.9, key: () => '', paint: () => ART.fest(),
-    actors: S => [['kent', 140], ['pia', 170], ['ingegard', 200], ['frida', 230], ['tilda', 284], ['rut', 316]].map(([id, x]) => ({ id, x, y: 160, view: 'front' })).concat([{ id: 'folke', x: 374, y: 160, view: 'front' }, { id: 'glenn', x: 420, y: 158, view: 'front', idle: T => ({ gest: T % 5 < 2 ? 3 : 0 }) }, { id: 'valfrid', x: 454, y: 160, view: 'side', flip: true }]),
+    actors: S => [['kent', 140], ['alma', 170], ['ingegard', 200], ['frida', 230], ['tilda', 284], ['rut', 316]].map(([id, x]) => ({ id, x, y: 160, view: 'front' })).concat([{ id: 'folke', x: 374, y: 160, view: 'front' }, { id: 'glenn', x: 420, y: 158, view: 'front', idle: T => ({ gest: T % 5 < 2 ? 3 : 0 }) }, { id: 'valfrid', x: 454, y: 160, view: 'side', flip: true }]),
     under(g, T) {
       twinkle(g, T, [[30, 48], [62, 12], [128, 22], [146, 44], [252, 8], [390, 14], [412, 24], [470, 9]]); glitter(g, T, 88, 10, 97, 106, 6, 22); sitter(g, T, 296, 60); draw(g, ART.masS(T % 5 < 0.5 ? 's2' : 's1'), 98, 99);
       [[40, 57], [92, 62], [136, 55], [196, 60], [244, 63], [288, 56], [356, 58], [404, 60], [452, 55]].forEach(([x, y], i) => { const s = Math.sin(T * 1.4 + i) * 1.4; ART.glow(g, x + s, y + 8, 19, '#ffb850', 0.42 + Math.sin(T * 5 + i * 2) * 0.05); draw(g, ART.lyktorS(i % 4), Math.round(x - 6 + s), y); });
@@ -3674,7 +3676,7 @@ const STORY = (() => {
       { id: 'ingegard', n: 'Ingegärd', r: [187, 106, 26, 36], w: [200, 173, 'back'], def: 'prata', person: true, look: 'Ingegärd. Hon har tagit med sig en säck päror som present.' },
       { id: 'frida', n: 'Frida', r: [217, 100, 26, 42], w: [230, 173, 'back'], def: 'prata', person: true, look: 'Frida! Hon strålar som en nyputsad mässingskran.' },
       { id: 'tilda', n: 'Tilda', r: [271, 102, 28, 40], w: [284, 173, 'back'], def: 'prata', person: true, look: 'Tilda har ställt den blå blomman mitt på bordet, i en kruka, så att alla ska se den. Doris fick en egen stol.' },
-      { id: 'pia', n: 'Pia', r: [157, 98, 28, 44], w: [170, 173, 'back'], def: 'prata', person: true, look: 'Pia. Hon har redan vänt på alla tallrikar för att läsa stämpeln.' },
+      { id: 'alma', n: 'Alma', r: [157, 98, 28, 44], w: [170, 173, 'back'], def: 'prata', person: true, look: 'Alma. Hon har redan vänt på alla tallrikar för att läsa stämpeln.' },
       { id: 'folke', n: 'Folke', r: [356, 104, 34, 56], w: [348, 172, 'h'], def: 'prata', person: true, look: 'Folke, med dragspelet på magen och en riktig högerstövel på högerfoten.' },
       { id: 'glenn', n: 'Glenn', r: [406, 98, 28, 60], w: [396, 173, 'h'], def: 'prata', person: true, look: 'Glenn. Han försöker viska. Fåglarna på andra sidan Vänern lyfter.' },
       { id: 'valfrid', n: 'Valfrid', r: [440, 98, 28, 62], w: [430, 173, 'h'], def: 'prata', person: true, look: 'Valfrid räknar gästerna. Han har en klämma för det.' },
@@ -3713,13 +3715,13 @@ const STORY = (() => {
     { id: 'v0', t: 'Jag ska bara titta.', slut: true, go: () => say('valfrid', 'Med ögonen. Ett i taget.') }
   ];
   const piTree = [
-    { id: 'x1', t: 'Har du hittat något i boken?', when: () => !F().piaMatt, go: async () => { await both(['pia', 'Massor! Men jag är så hungrig att bokstäverna ser ut som nudlar.'], ['hero', 'Vad skulle hjälpa?'], ['pia', 'En Läckökringla. Från rådhuset. Då skulle jag kunna läsa vad som helst.']); F().vetKringla = 1; } },
-    { id: 'x6', t: 'Vad var det du hittade i boken?', when: () => F().piaMatt, go: () => both(['pia', 'Att greven försökte göra äkta porslin. I hemlighet! Det finns ritningar på en ugn och en lista på allt som exploderade.'], ['hero', 'Lyckades han?'], ['pia', 'En enda gång. En enda tallrik. Din.']) },
-    { id: 'x2', t: 'Får jag ta lite lera?', when: () => !F().lera, go: () => say('pia', F().piaMatt ? 'Ta så mycket du vill! Hinken står här bredvid.' : 'Först kringla, sedan lera. Det är en gammal konstnärlig princip.') },
-    { id: 'x3', t: 'Hur skiljer man din blomma från en förgätmigej?', go: async () => { await both(['pia', 'Man räknar bladen. Och en förgätmigej har fantastiskt minne.'], ['hero', 'Har blommor minne?'], ['paus', 500], ['pia', 'Det hörs ju på namnet. Förgätmigej. Hon glömmer aldrig.']); await lar('k4'); } },
-    { id: 'x4', t: 'Varför sitter du här ute?', go: () => both(['pia', 'Valfrid släpper inte in mig. Jag har färg på förklädet.'], ['hero', 'Den är väl torr?'], ['pia', 'Han säger att jag riskerar att bli katalogiserad.']) },
-    { id: 'x5', t: 'Har du ätit där borta på Pinchos?', go: () => both(['pia', 'Ja! Man beställer med telefonen. Jag tänkte ta en liten rätt.'], ['hero', 'Och?'], ['paus', 800], ['pia', 'Jag tog elva. De var ju så små.']) },
-    { id: 'x0', t: 'Läs vidare, du!', slut: true, go: () => say('pia', F().piaMatt ? 'Jag är på sidan om soppskålar nu. Det är en cliffhanger.' : 'Kurr. Förlåt, det var magen.') }
+    { id: 'x1', t: 'Har du hittat något i boken?', when: () => !F().almaMatt, go: async () => { await both(['alma', 'Massor! Men jag är så hungrig att bokstäverna ser ut som nudlar.'], ['hero', 'Vad skulle hjälpa?'], ['alma', 'En Läckökringla. Från rådhuset. Då skulle jag kunna läsa vad som helst.']); F().vetKringla = 1; } },
+    { id: 'x6', t: 'Vad var det du hittade i boken?', when: () => F().almaMatt, go: () => both(['alma', 'Att greven försökte göra äkta porslin. I hemlighet! Det finns ritningar på en ugn och en lista på allt som exploderade.'], ['hero', 'Lyckades han?'], ['alma', 'En enda gång. En enda tallrik. Din.']) },
+    { id: 'x2', t: 'Får jag ta lite lera?', when: () => !F().lera, go: () => say('alma', F().almaMatt ? 'Ta så mycket du vill! Hinken står här bredvid.' : 'Först kringla, sedan lera. Det är en gammal konstnärlig princip.') },
+    { id: 'x3', t: 'Hur skiljer man din blomma från en förgätmigej?', go: async () => { await both(['alma', 'Man räknar bladen. Och en förgätmigej har fantastiskt minne.'], ['hero', 'Har blommor minne?'], ['paus', 500], ['alma', 'Det hörs ju på namnet. Förgätmigej. Hon glömmer aldrig.']); await lar('k4'); } },
+    { id: 'x4', t: 'Varför sitter du här ute?', go: () => both(['alma', 'Valfrid släpper inte in mig. Jag har färg på förklädet.'], ['hero', 'Den är väl torr?'], ['alma', 'Han säger att jag riskerar att bli katalogiserad.']) },
+    { id: 'x5', t: 'Har du ätit där borta på Pinchos?', go: () => both(['alma', 'Ja! Man beställer med telefonen. Jag tänkte ta en liten rätt.'], ['hero', 'Och?'], ['paus', 800], ['alma', 'Jag tog elva. De var ju så små.']) },
+    { id: 'x0', t: 'Läs vidare, du!', slut: true, go: () => say('alma', F().almaMatt ? 'Jag är på sidan om soppskålar nu. Det är en cliffhanger.' : 'Kurr. Förlåt, det var magen.') }
   ];
 
   async function bevis() {
@@ -3735,27 +3737,27 @@ const STORY = (() => {
   }
 
   /* ---------- Handlingar ---------- */
-  const forr = {}; ['pia', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => { ['prata:', 'ge:*+'].forEach(k => { forr[k + p] = on[k + p]; }); });
+  const forr = {}; ['alma', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => { ['prata:', 'ge:*+'].forEach(k => { forr[k + p] = on[k + p]; }); });
   const festPrat = {
     kent: async () => F().slut4 ? both(['kent', 'Ho tog skeden IGEN! Ja vände ryggen te i två sekunder!'], ['hero', 'Vips?'], ['kent', 'Vips.']) : F().f_sked ? both(['kent', 'Ja har rört om i såsen mä na. Den grät. Såsen alltså. Eller va dä ja.']) : both(['kent', 'Välkommen te bords! Allt ä klart. Utom såsen.'], ['hero', 'Du har ju sleven!'], ['kent', 'Vi ä osams igen. Dä ä timjan den här gången mä. Ja behöver min sked.']),
     rut: () => both(['rut', 'Fest.'], ['hero', 'Har du roligt?'], ['rut', 'Jo.'], ['paus', 800], ['narr', 'Hon var alldeles vild.']),
     ingegard: () => both(['ingegard', 'Han ä la lite söt ändå, Glenn. När han viskar.'], ['hero', 'Viskar han?'], ['paus', 900], ['ingegard', 'Nä.']),
     frida: () => F().f_nyckel ? both(['frida', 'TVÅ hål! Den gick till två hål, {n}! Jag måste beställa en större skylt!']) : both(['frida', '{n}! Alla jag förhörde kom! De är inte ens sura!'], ['hero', 'Och kungen?'], ['frida', 'Han svarade. Han kan inte. Han har fest själv.'], ['frida', 'Nu saknas bara en sak. Slottets finaste skatt.']),
     tilda: () => F().f_fro ? both(['tilda', 'Ja har redan börjat prata mä fröna. Dôm svarar ente än. Dôm ä la trötta.']) : both(['tilda', 'Å tänk att ho har hetat Maria Eufrosyne hela tia. Dä sulle ja aldri ha gissat.'], ['tilda', 'Om en ändå hade lite frön ...']),
-    pia: () => F().f_brev ? both(['pia', '"En nypa Läckösand." Jag har stått med det här receptet i händerna i tio minuter och gråtit på ett yrkesmässigt sätt.']) : both(['pia', 'Jag har vänt på alla tallrikar på bordet. Sedan kom jag på att det låg mat på dem.'], ['pia', 'Men det är grevens brev jag vill vända på!']),
+    alma: () => F().f_brev ? both(['alma', '"En nypa Läckösand." Jag har stått med det här receptet i händerna i tio minuter och gråtit på ett yrkesmässigt sätt.']) : both(['alma', 'Jag har vänt på alla tallrikar på bordet. Sedan kom jag på att det låg mat på dem.'], ['alma', 'Men det är grevens brev jag vill vända på!']),
     folke: () => hej('folke4', [0, 1]) ? both(['folke', 'Å vet du va? Skatan har lämnat tebaks guldtanden!'], ['hero', 'Vad snällt! Var låg den?'], ['folke', 'I högerstöveln.'], ['paus', 800], ['folke', 'Ja hitta\'n mä foten.']) : both(['folke', 'Titta! En högerstövel! Tilda hitta den vid brottet.'], ['hero', 'Hur känns det?'], ['folke', 'Ja går rakt fram! Ja va i Mariestad innan ja märkte\'t.']),
     glenn: () => both(['glenn', 'GÖTT ME FEST! JA HAR TAGIT ME BEGONIER TE ALLA!'], ['hero', 'Så snällt! Du kan viska om du vill.'], ['glenn', 'JA VISKAR JU!']),
     valfrid: () => fatt('valfrid', F()) ? both(['valfrid', 'Tio personer och elva stolar.'], ['hero', 'Den elfte är till Doris.'], ['valfrid', 'En pelargon. Naturligtvis. Då stämmer det. Då är jag lugn.']) : both(['valfrid', 'Fyra timmar och elva minuter. Så länge har föremål 14 973 varit borta.'], ['hero', 'Du sa ett dygn.'], ['valfrid', 'Jag vet vad jag sa. Jag visste inte hur det skulle kännas.'])
   };
-  ['pia', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => {
-    on['prata:' + p] = () => G.S.room === 'fest' ? festMote(p) : p === 'pia' && G.S.room === 'garden' ? piaPrat() : forr['prata:' + p]();
+  ['alma', 'tilda', 'kent', 'folke', 'rut', 'frida'].forEach(p => {
+    on['prata:' + p] = () => G.S.room === 'fest' ? festMote(p) : p === 'alma' && G.S.room === 'garden' ? almaPrat() : forr['prata:' + p]();
     on['ge:*+' + p] = () => G.S.room === 'fest' ? felSak() : forr['ge:*+' + p]();
   });
   const folkeBit = on['ge:tavelbit+folke']; on['ge:tavelbit+folke'] = () => G.S.room === 'fest' ? say('folke', 'Min skärbräda! Nä, behåll\'n du. Greven saknar\'n nog mer än löja gör.') : folkeBit();
-  const piaPrat = async () => { if (!F().pia4) { F().pia4 = 1; await both(['pia', '{n}! Hur mår min trasa?'], ['hero', 'Den är smutsigare. Precis som jag lovade.'], ['pia', 'En detektiv som håller ord! Hittade du torget?'], ['hero', 'Det var inte svårt. Det var ett av de största jag har sett.'], ['pia', 'Och jag har hittat en bok med fyrahundra sidor. Jag är på sidan tre.']); } else await say('pia', F().piaMatt ? hej('pia4', ['Hej igen! Jag är mätt och påläst. Det är en farlig kombination.', 'Sidan tvåhundra. Grevens ugn exploderade igen. Jag är väldigt förtjust.', 'Fråga vad som helst! Jag vet allt, till och med bokstaven M.']) : hej('pia3', ['Kurr. Förlåt.', 'Kurr. Det var inte jag. Det var jag.', 'Jag läste just ordet "gräddsås". Jag behöver en stund.'])); await G.talk(piTree); };
+  const almaPrat = async () => { if (!F().alma4) { F().alma4 = 1; await both(['alma', '{n}! Hur mår min trasa?'], ['hero', 'Den är smutsigare. Precis som jag lovade.'], ['alma', 'En detektiv som håller ord! Hittade du torget?'], ['hero', 'Det var inte svårt. Det var ett av de största jag har sett.'], ['alma', 'Och jag har hittat en bok med fyrahundra sidor. Jag är på sidan tre.']); } else await say('alma', F().almaMatt ? hej('alma4', ['Hej igen! Jag är mätt och påläst. Det är en farlig kombination.', 'Sidan tvåhundra. Grevens ugn exploderade igen. Jag är väldigt förtjust.', 'Fråga vad som helst! Jag vet allt, till och med bokstaven M.']) : hej('alma3', ['Kurr. Förlåt.', 'Kurr. Det var inte jag. Det var jag.', 'Jag läste just ordet "gräddsås". Jag behöver en stund.'])); await G.talk(piTree); };
   /* På festen: prata med den som saknar något, så kan man ge saken direkt */
-  const GE = { kent: 'Här är din sked!', pia: 'Jag har grevens brev till dig.', frida: 'Här är nyckeln!', tilda: 'De här fröna är till dig.', valfrid: 'Här är tallriken. Hel och ren.' };
-  const VEM = { heltallrik: 'Tallriken är bara lånad. Den ska tillbaka till Valfrid.', silversked: 'Skeden? Den hör hemma i en sås. Alltså hos Kent.', guldnyckel: 'Nyckeln är slottets finaste skatt. Den ska Frida ha.', froer: 'Frön ska till någon som pratar med blommor. Alltså Tilda.', brev: 'På baksidan står receptet på äkta porslin. Det ska Pia ha.', tavelbit: 'Den här ska greven ha. Men han är inte bjuden. Han hänger uppe i tornet. Den får vänta tills sist.' };
+  const GE = { kent: 'Här är din sked!', alma: 'Jag har grevens brev till dig.', frida: 'Här är nyckeln!', tilda: 'De här fröna är till dig.', valfrid: 'Här är tallriken. Hel och ren.' };
+  const VEM = { heltallrik: 'Tallriken är bara lånad. Den ska tillbaka till Valfrid.', silversked: 'Skeden? Den hör hemma i en sås. Alltså hos Kent.', guldnyckel: 'Nyckeln är slottets finaste skatt. Den ska Frida ha.', froer: 'Frön ska till någon som pratar med blommor. Alltså Tilda.', brev: 'På baksidan står receptet på äkta porslin. Det ska Alma ha.', tavelbit: 'Den här ska greven ha. Men han är inte bjuden. Han hänger uppe i tornet. Den får vänta tills sist.' };
   const festMote = async p => {
     await festPrat[p](); const s = SAKNAR[p]; if (!s || fatt(p, F())) return; if (!G.has(s[1])) G.take(s[1], true); /* äldre sparningar */
     const o = await G.choose([{ id: 'ge_' + p, t: GE[p], tyst: true }, { id: 'ge_nej', t: 'Strax. Jag ska bara säga hej till alla.', slut: true }]); if (!o.slut) { await say('hero', o.t); await on[`ge:${s[1]}+${p}`](); }
@@ -3812,17 +3814,17 @@ const STORY = (() => {
 
     /* Rörstrand */
     'ga:tillbaka4': () => G.go('torget', 26, 163, 'side', false), 'ga:museidorr': () => G.go('museet', 36, 160, 'side', false), 'ga:m_dorr': () => G.go('garden', 192, 164, 'front'),
-    'ge:kringla+pia': async () => {
-      await G.reach(); G.drop('kringla'); SND.fx('ta'); await both(['pia', 'En LÄCKÖKRINGLA! Mmmf. Mmmf mmf mmmf.'], ['hero', 'Va?'], ['pia', 'Jag sa: nu ser jag bokstäver igen!'], ['pia', 'Boken låg i rådhuset! När det brann 1960 bar brandmännen ut den, tillsammans med en halv tallrik. De lämnade allt som såg ut som porslin här på fabriken.'], ['hero', 'Så DÄRFÖR är boken äldre än fabriken! Den hörde aldrig till fabriken!'], ['pia', 'Den var grevens. Här, ta sidan med blomman. Den satt löst. Nu, i alla fall.']);
-      F().piaMatt = 1; G.take('monsterblad'); await say('pia', 'Och ta lera ur hinken om du behöver. Jag är en generös person när jag har socker i mig.');
+    'ge:kringla+alma': async () => {
+      await G.reach(); G.drop('kringla'); SND.fx('ta'); await both(['alma', 'En LÄCKÖKRINGLA! Mmmf. Mmmf mmf mmmf.'], ['hero', 'Va?'], ['alma', 'Jag sa: nu ser jag bokstäver igen!'], ['alma', 'Boken låg i rådhuset! När det brann 1960 bar brandmännen ut den, tillsammans med en halv tallrik. De lämnade allt som såg ut som porslin här på fabriken.'], ['hero', 'Så DÄRFÖR är boken äldre än fabriken! Den hörde aldrig till fabriken!'], ['alma', 'Den var grevens. Här, ta sidan med blomman. Den satt löst. Nu, i alla fall.']);
+      F().almaMatt = 1; G.take('monsterblad'); await say('alma', 'Och ta lera ur hinken om du behöver. Jag är en generös person när jag har socker i mig.');
     },
-    'anvand:lerhink': async () => { if (F().lera) return me('Jag har fått min klump. Man ska inte bli lergirig.'); if (!F().piaMatt) return both(['pia', 'Ah, ah, ah! Först kringla. Sedan lera.'], ['hero', 'Är det en regel?'], ['pia', 'Från och med nu.']); await G.reach(400); SND.fx('kladd'); F().lera = 1; G.take('lera'); await me('En rejäl klump porslinslera. Mjuk och fin. Man skulle kunna trycka in något i den.'); },
+    'anvand:lerhink': async () => { if (F().lera) return me('Jag har fått min klump. Man ska inte bli lergirig.'); if (!F().almaMatt) return both(['alma', 'Ah, ah, ah! Först kringla. Sedan lera.'], ['hero', 'Är det en regel?'], ['alma', 'Från och med nu.']); await G.reach(400); SND.fx('kladd'); F().lera = 1; G.take('lera'); await me('En rejäl klump porslinslera. Mjuk och fin. Man skulle kunna trycka in något i den.'); },
     'anvand:lada4': async () => { if (F().fat4) return me('Det stod "TA EN". Jag tog en. Jag är en ordentlig person.'); await G.reach(); F().fat4 = 1; G.take('andrafat'); await me('Ett litet fat med en pytteliten spricka. Någon tyckte att det inte dög. Det tycker inte jag.'); },
     'anvand:lera+halvtallrik': async () => { G.drop('lera'); SND.fx('kladd'); G.take('avtryck', true); await me('Jag trycker tallrikens kant i leran. Plopp! Ett perfekt avtryck av varenda tagg.'); },
-    'anvand:bok4': () => say('pia', 'Tvätta händerna först. Och sedan en gång till. Och sedan nej.'), 'anvand:fabrik4': () => me('Den är för stor för att användas. Och för gammal för att störas.'), 'anvand:keramik': () => me('Jag kramar det blåa klotet. Det är svalt och runt. Vi hade en stund.'), 'anvand:rosor4': () => me('Jag luktar på en. Den säger ingenting. Skönt.'), 'anvand:studs': () => both(['hero', 'Får jag också?'], ['narr', 'Barnet skakade på huvudet. Upp och ner, men det menade nej.']), 'anvand:pinchos': () => me('Jag skulle vilja ha en av varje. Men en detektiv ska inte lösa mysterier på full mage. Han somnar.'), 'anvand:silo': () => me('Jag ropar uppåt. Ekot svarar: "MÅS." Det var nog inte ekot.'),
+    'anvand:bok4': () => say('alma', 'Tvätta händerna först. Och sedan en gång till. Och sedan nej.'), 'anvand:fabrik4': () => me('Den är för stor för att användas. Och för gammal för att störas.'), 'anvand:keramik': () => me('Jag kramar det blåa klotet. Det är svalt och runt. Vi hade en stund.'), 'anvand:rosor4': () => me('Jag luktar på en. Den säger ingenting. Skönt.'), 'anvand:studs': () => both(['hero', 'Får jag också?'], ['narr', 'Barnet skakade på huvudet. Upp och ner, men det menade nej.']), 'anvand:pinchos': () => me('Jag skulle vilja ha en av varje. Men en detektiv ska inte lösa mysterier på full mage. Han somnar.'), 'anvand:silo': () => me('Jag ropar uppåt. Ekot svarar: "MÅS." Det var nog inte ekot.'),
     'ge:monsterblad+valfrid': async () => { await G.reach(300); G.drop('monsterblad'); F().bev1 = 1; F().vetBevis = 1; await both(['valfrid', 'Hm. Sex kronblad. Gul prick. Årtal: 1680. Fläck: kringla.'], ['valfrid', 'Mönstret är GODKÄNT.']); if (!F().bev2) await say('valfrid', 'Nu saknas ett avtryck av kanten.'); await bevisKlart(); },
     'ge:avtryck+valfrid': async () => { await G.reach(300); G.drop('avtryck'); F().bev2 = 1; F().vetBevis = 1; await both(['valfrid', 'Lera. På min handske. Nåväl.'], ['valfrid', 'Tagg ett ... passar. Tagg två ... passar. Tagg tre ... oj. Kanten är GODKÄND.']); if (!F().bev1) await say('valfrid', 'Nu saknas ett papper som visar mönstret. Med årtal.'); await bevisKlart(); },
-    'ge:halvtallrik+valfrid': () => both(['hopp', 'valfrid'], ['valfrid', 'STOPP! Inte ett steg närmare med den där!']).then(bevis), 'ge:heltallrik+valfrid': async () => { if (G.S.room === 'fest') { await G.reach(300); G.drop('heltallrik'); F().f_tall = 1; SND.fx('ta'); await both(['valfrid', 'Inlämnad nitton timmar och fyrtionio minuter för tidigt.'], ['hero', 'Är det dåligt?'], ['paus', 900], ['valfrid', 'Det är det vackraste någon har gjort för mig.']); return klarGe(); } await say('valfrid', 'Tjugotre timmar och femtioåtta minuter kvar. Jag räknar inte. Jo, det gör jag.'); }, 'ge:heltallrik+pia': () => say('pia', 'Den är HEL! Jag måste få hålla i den. Nej, jag vågar inte. Jo. Nej.'), 'ge:monsterblad+pia': () => say('pia', 'Behåll det du. Visa det för Valfrid. Han älskar papper.'), 'ge:avtryck+pia': () => say('pia', 'Vilken fin bit lera! Lite arg i formen.'),
+    'ge:halvtallrik+valfrid': () => both(['hopp', 'valfrid'], ['valfrid', 'STOPP! Inte ett steg närmare med den där!']).then(bevis), 'ge:heltallrik+valfrid': async () => { if (G.S.room === 'fest') { await G.reach(300); G.drop('heltallrik'); F().f_tall = 1; SND.fx('ta'); await both(['valfrid', 'Inlämnad nitton timmar och fyrtionio minuter för tidigt.'], ['hero', 'Är det dåligt?'], ['paus', 900], ['valfrid', 'Det är det vackraste någon har gjort för mig.']); return klarGe(); } await say('valfrid', 'Tjugotre timmar och femtioåtta minuter kvar. Jag räknar inte. Jo, det gör jag.'); }, 'ge:heltallrik+alma': () => say('alma', 'Den är HEL! Jag måste få hålla i den. Nej, jag vågar inte. Jo. Nej.'), 'ge:monsterblad+alma': () => say('alma', 'Behåll det du. Visa det för Valfrid. Han älskar papper.'), 'ge:avtryck+alma': () => say('alma', 'Vilken fin bit lera! Lite arg i formen.'),
     'anvand:halvtallrik+halvan4': () => on['ge:halvtallrik+valfrid'](), 'anvand:avtryck+halvan4': () => on['ge:avtryck+valfrid'](), 'anvand:monsterblad+halvan4': () => on['ge:monsterblad+valfrid'](),
     'anvand:halvan4': () => both(['hopp', 'valfrid'], ['valfrid', 'RÖR EJ!'], ['hero', 'Jag pekade bara!'], ['stel', 'valfrid'], ['paus', 500], ['valfrid', 'Peka ej!']), 'anvand:vagg4': () => both(['valfrid', 'Hrm.'], ['hero', 'Jag har inte ens rört mig!'], ['valfrid', 'Du tänkte på det.']), 'anvand:monter': () => both(['hero', 'Jag blåser lite imma på glaset och ritar en skata.'], ['paus', 1000], ['valfrid', 'Jag SÅG det.']), 'anvand:skylt5': () => me('Jag rör inte skylten där det står "rör ej". Fast jag undrar vad som händer.'), 'anvand:rep4': () => me('Jag petar på repet. Det gungar. Valfrid gungar också, fast av oro.'),
 
@@ -3830,7 +3832,7 @@ const STORY = (() => {
     'ge:silversked+kent': async () => { if (G.S.room !== 'fest') return say('kent', 'Min sked!'); await G.reach(300); G.drop('silversked'); F().f_sked = 1; SND.fx('ta'); await both(['kent', 'MIN SKED!'], ['kent', 'Ja har letat i köket, i brunnen å i två gösar!'], ['hero', 'Den har varit på äventyr. Den har räddat hela mysteriet, faktiskt.'], ['kent', 'Dä förvånar mej ente. Dä ä en väldit bra sked.'], ['skata', 'Skraaak ...'], ['kent', 'Du får titta i na på sönda. Efter disken.']); await klarGe(); },
     'ge:guldnyckel+frida': async () => { if (G.S.room !== 'fest') return forr['ge:*+frida'](); await G.reach(300); G.drop('guldnyckel'); F().f_nyckel = 1; SND.fx('fanfar'); await both(['frida', 'DEN GYLLENE NYCKELN!'], ['hero', 'Det var den jag viftade med.'], ['paus', 700], ['frida', 'Åh. Och du hittade hålet! Vad fanns i det?'], ['hero', 'Det var två hål. Det ena var i ett berg och det andra under en blomstervagn.'], ['frida', 'TVÅ?! Och jag som skrev "går till NÅGOT" på skylten!']); await klarGe(); },
     'ge:froer+tilda': async () => { if (G.S.room !== 'fest') return say('tilda', 'Frön!'); await G.reach(300); G.drop('froer'); F().f_fro = 1; SND.fx('ta'); await both(['tilda', 'Ä dä ... ä dä FRÖN? Te HENNE?'], ['hero', 'Greven sparade dem. Och skatorna har planterat ett i taget, i trehundra år.'], ['tilda', 'Hela slottsträdgården sa bli blå! Kålhuvuena får flytta på sej!'], ['tilda', 'Ja får la säja det te dôm på ett snällt sätt.']); await klarGe(); },
-    'ge:brev+pia': async () => { if (G.S.room !== 'fest') return say('pia', 'Ett brev!'); await G.reach(300); G.drop('brev'); F().f_brev = 1; SND.fx('ta'); await both(['pia', 'Receptet på äkta porslin. Från 1680.'], ['pia', '"Två delar vit lera, en del fältspat och ... en nypa sand från Läckö."'], ['pia', 'En nypa SAND! Det är DET som är hemligheten! Det är därför alla mina tallrikar känts lite ensamma!'], ['hero', 'Vad ska du göra nu?'], ['pia', 'En ny servis. Med blå blommor. Och Tilda ska få första tallriken.']); await klarGe(); },
+    'ge:brev+alma': async () => { if (G.S.room !== 'fest') return say('alma', 'Ett brev!'); await G.reach(300); G.drop('brev'); F().f_brev = 1; SND.fx('ta'); await both(['alma', 'Receptet på äkta porslin. Från 1680.'], ['alma', '"Två delar vit lera, en del fältspat och ... en nypa sand från Läckö."'], ['alma', 'En nypa SAND! Det är DET som är hemligheten! Det är därför alla mina tallrikar känts lite ensamma!'], ['hero', 'Vad ska du göra nu?'], ['alma', 'En ny servis. Med blå blommor. Och Tilda ska få första tallriken.']); await klarGe(); },
     'prata:f_skata': () => both(['hero', 'Du ledde mig hela vägen.'], ['skata', 'Skrak.'], ['hero', 'Du kunde bara ha SAGT det.'], ['skata', 'Skrakskrak.'], ['hero', 'Hon säger att hon gjorde det. Hela tiden. Jag lyssnade inte.']), 'ge:*+f_skata': () => me('Hon har redan allt hon behöver. Utom skeden.'), 'ge:silversked+f_skata': () => me('Nej, nu är det Kents tur.'),
     'anvand:blomma4': () => both(['tilda', 'Bara titta! Ho ä ente plockad. Ho ä på besök.']), 'anvand:mat4': () => both(['hero', 'Jag tar en bulle.'], ['fx', 'mas'], ['mas', 'MÅS!'], ['hero', 'Han har blivit dörrvakt igen. Fast för bullar.'], ['kent', 'Ta två! Den ena ä te måsen.']),
     'prata:f_mas': () => both(['hero', 'Vaktar du maten?'], ['mas', 'Mås.'], ['hero', 'Från vem?'], ['paus', 700], ['fx', 'mas'], ['mas', 'MÅS.'], ['hero', 'Från mig. Jag förstår.']), 'ge:*+f_mas': () => me('Han vill inte ha den. Han vill ha bordet.')
@@ -3907,7 +3909,7 @@ const STORY = (() => {
     await G.go('fest', 100, 173, 'side', false); if (v.id === 'x') setTimeout(G.titel, 50); else await me('En bulle till skadar inte. Säger alla som någonsin har ätit en bulle för mycket.');
   }
   /* Vad hände sedan? En rad om var och en, med porträtt på scenen */
-  const SEDAN = [['frida', 'Frida satte upp en skylt på parkeringen. Den pekar på slottet.'], ['kent', 'Kent och sleven är vänner igen. De pratar inte om timjan.'], ['tilda', 'Tilda sådde trehundra blå frön. Kålhuvudena fick flytta. De tog det bra.'], ['pia', 'Pia gör porslin med en nypa Läckösand. Det håller för allt. Utom Glenn.'], ['folke', 'Folke köpte ett par nya stövlar. Båda var högerstövlar.'], ['rut', null], ['ingegard', 'Ingegärd köpte öronproppar. Sedan köpte hon en ros.'], ['glenn', 'Glenn har viskat en gång till. Det var en onsdag.'], ['valfrid', 'Valfrid sover gott. På rygg. Exakt mitt i sängen.'], ['skata', 'Skatan fick en egen spegel. Hon har lämnat tillbaka allt annat. Nästan.'], ['hero', '{n} har börjat på en ny Detektivbok. Den gamla var full.']];
+  const SEDAN = [['frida', 'Frida satte upp en skylt på parkeringen. Den pekar på slottet.'], ['kent', 'Kent och sleven är vänner igen. De pratar inte om timjan.'], ['tilda', 'Tilda sådde trehundra blå frön. Kålhuvudena fick flytta. De tog det bra.'], ['alma', 'Alma gör porslin med en nypa Läckösand. Det håller för allt. Utom Glenn.'], ['folke', 'Folke köpte ett par nya stövlar. Båda var högerstövlar.'], ['rut', null], ['ingegard', 'Ingegärd köpte öronproppar. Sedan köpte hon en ros.'], ['glenn', 'Glenn har viskat en gång till. Det var en onsdag.'], ['valfrid', 'Valfrid sover gott. På rygg. Exakt mitt i sängen.'], ['skata', 'Skatan fick en egen spegel. Hon har lämnat tillbaka allt annat. Nästan.'], ['hero', '{n} har börjat på en ny Detektivbok. Den gamla var full.']];
   let sedanVem = 'frida';
   R.epilog = { w: 190, vw: 190, wide: true, cam: 0, key: () => sedanVem, paint: () => {
     const c = ART.mk(190, 180), g = c.getContext('2d'); g.fillStyle = '#1c1230'; g.fillRect(0, 0, 190, 180); for (let x = 0; x < 190; x += 10) { g.fillStyle = x % 20 ? '#5a1c34' : '#742844'; g.fillRect(x, 0, 10, 150); g.fillStyle = '#8f3a56'; g.fillRect(x + 2, 0, 1, 150); } g.fillStyle = '#6a4a34'; g.fillRect(0, 150, 190, 30); for (let y = 150; y < 180; y += 8) { g.fillStyle = '#8a644a'; g.fillRect(0, y, 190, 1); } ART.glow(g, 95, 104, 92, '#ffe2a0', 0.55); g.fillStyle = 'rgba(12,6,20,.45)'; g.beginPath(); g.ellipse(95, 168, 34, 5, 0, 0, 7); g.fill();
@@ -3938,21 +3940,21 @@ const STORY = (() => {
   STORY.hint = (f, S) => {
     if (!f.del4) return tips3(f, S); const h = G.has;
     if (f.slut4) return ['l_slut', 'Du har löst hela Läckömysteriet. Det finns inga fler tips. Du är tipset nu, detektiv {n}.'];
-    if (f.fest) return ['l12', 'Fem av gästerna saknar något. Tankebubblorna ovanför dem visar vad.', 'Prata med den som har en tankebubbla, så kan du ge saken direkt.', 'Ge skeden till Kent, nyckeln till Frida, fröpåsen till Tilda, brevet till Pia och tallriken till Valfrid.'];
+    if (f.fest) return ['l12', 'Fem av gästerna saknar något. Tankebubblorna ovanför dem visar vad.', 'Prata med den som har en tankebubbla, så kan du ge saken direkt.', 'Ge skeden till Kent, nyckeln till Frida, fröpåsen till Tilda, brevet till Alma och tallriken till Valfrid.'];
     if (f.flyttad) return ['l11', 'Titta på platsen där vagnen stod.', 'Använd den gyllene nyckeln med den runda stenen.'];
     if (f.skugga) { if (!f.duell) return ['l9', 'Något finns under Glenns vagn. Han måste flytta på den.', 'Prata med Glenn och be honom flytta vagnen.'];
-      const s = [['k2', 'Fråga Ingegärd varför en potatis ligger för sig själv.'], ['k4', 'Fråga Pia hur man skiljer hennes blomma från en förgätmigej.'], ['k3', 'Läs den gula lappen på väggen uppe i rådhustornet.'], ['k1', 'Fråga Valfrid på museet vad det är för vägg.']].filter(x => !f[x[0]]);
+      const s = [['k2', 'Fråga Ingegärd varför en potatis ligger för sig själv.'], ['k4', 'Fråga Alma hur man skiljer hennes blomma från en förgätmigej.'], ['k3', 'Läs den gula lappen på väggen uppe i rådhustornet.'], ['k1', 'Fråga Valfrid på museet vad det är för vägg.']].filter(x => !f[x[0]]);
       return s.length ? ['l10' + s[0][0], 'Du behöver fyra bra svar till Glenn. Folk i stan säger dem utan att veta om det.', s[0][1]] : ['l10', 'Du har alla fyra svaren. Säg dem till rätt fråga!', 'Potatisen: "Han var för mosig i rösten." Minnet: "Förgätmigej."', 'Klockan: "Den vilar benen." Tallriken: "Den gick in i väggen."']; }
     if (f.hel) return !f.rent ? ['l7', '"När klockan är tre." Men tornuret har stannat. Gå upp i rådhustornet och se efter varför.', 'Det sitter en kvist i urverket. Du behöver något långt, smalt och lätt.', 'Använd skatfjädern med urverket.'] : ['l8', 'Klockan går och du vet vad du letar efter.', 'Använd fönstret uppe i rådhustornet.'];
     if (!f.vetBevis && !f.bev1 && !f.bev2) return ['l1', 'Var i Lidköping samlar man på gammalt porslin?', 'Gå till Rörstrand till vänster på torget och in i museet.', 'Titta på tallriksväggen och prata med Valfrid om den halva tallriken.'];
     if (h('monsterblad')) return ['l6a', 'Valfrid vill ha ett papper som visar mönstret.', 'Använd mönsterbladet med Valfrid i museet.'];
     if (h('avtryck')) return ['l6b', 'Valfrid vill ha ett avtryck av kanten.', 'Använd leravtrycket med Valfrid i museet.'];
     if (h('lera')) return ['l5b', 'Leran är mjuk. Man kan trycka in något i den.', 'Använd leran med den halva tallriken i ryggsäcken.'];
-    if (f.piaMatt) return ['l5', 'Du behöver ett avtryck i något mjukt.', 'Ta lera ur hinken bredvid Pia.'];
-    if (h('kringla')) return ['l4', 'Vem är det som är hungrig?', 'Använd Läckökringlan med Pia.'];
+    if (f.almaMatt) return ['l5', 'Du behöver ett avtryck i något mjukt.', 'Ta lera ur hinken bredvid Alma.'];
+    if (h('kringla')) return ['l4', 'Vem är det som är hungrig?', 'Använd Läckökringlan med Alma.'];
     if (h('tior')) return ['l3b', 'Vad kostar det tjugo kronor i Lidköping?', 'Gå in i rådhuset och använd tiokronorna med betalburken.'];
     if (h('andrafat')) return ['l3', 'Ett litet runt fat. Vem saknar något sådant?', 'Använd det sneda fatet med Ingegärds våg på torget.'];
-    return f.vetKringla || f.pia4 ? ['l2b', 'Pia behöver en Läckökringla, och den kostar tjugo kronor. Vem på torget behöver hjälp?', 'Ingegärds våg saknar en skål. På gården vid Rörstrand finns en låda med sneda fat.', 'Ta ett fat ur lådan med andrasortering och använd det med vågen.'] : ['l2', 'Valfrid vill ha två bevis: ett papper och ett avtryck i något mjukt.', 'Pia sitter på gården utanför museet, med en gammal bok och en hink lera. Prata med henne.'];
+    return f.vetKringla || f.alma4 ? ['l2b', 'Alma behöver en Läckökringla, och den kostar tjugo kronor. Vem på torget behöver hjälp?', 'Ingegärds våg saknar en skål. På gården vid Rörstrand finns en låda med sneda fat.', 'Ta ett fat ur lådan med andrasortering och använd det med vågen.'] : ['l2', 'Valfrid vill ha två bevis: ett papper och ett avtryck i något mjukt.', 'Alma sitter på gården utanför museet, med en gammal bok och en hink lera. Prata med henne.'];
   };
   STORY.om = STORY.om.replace('Kartorna är ritade', 'Torget i Lidköping har haft torgdag på lördagar sedan 1680. Rådhuset brann 1960, och Justitia fastnade då i en ledning. Rörstrands museum har en tallriksvägg, och Magnus Gabriels hustru hette Maria Eufrosyne. Brevet, tallriken och receptet är påhittade. Kartorna är ritade');
 })();

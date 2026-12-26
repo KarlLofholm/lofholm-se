@@ -74,6 +74,7 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 #pop.rad svg{width:20px;height:20px}
 #panel:has(#pop.rad:not([hidden])) #line{padding:0 88px 0 2px}
 #app:has(#panel[hidden]){grid-template:minmax(0,1fr)/minmax(0,1fr)!important}
+#val p{margin:0;padding:8px 12px 6px;color:#ffd36b;font-size:22px;line-height:1.15;grid-column:1/-1}
 #val button{text-align:left;padding:9px 12px;min-height:46px;color:var(--bla);font-size:22px;line-height:1.1;background:#251b34}
 #val button.sagt{color:#8a7f9e}
 #talk.stor{font-size:clamp(27px,3.7vh,39px)}
@@ -112,6 +113,7 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 .ruta .liten{font-size:18px;line-height:1.2;color:var(--dov)}
 .ruta .rad{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ruta .rad button{min-width:96px;min-height:44px;background:#33264a;color:var(--ljus);padding:4px 12px}
+.uppdrag{list-style:none;margin:0;padding:0;display:grid;gap:4px}.uppdrag li{padding-left:1.35em;text-indent:-1.35em}.uppdrag li::before{content:'\2610\00a0\00a0'}.uppdrag li.klar{opacity:.62}.uppdrag li.klar::before{content:'\2611\00a0\00a0'}.skiss{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #8a6a40}
 .tips{background:#ecdcb4;color:#3a2418;padding:10px 12px}
 @media(max-height:480px) and (orientation:landscape){#pop.rad{top:auto;bottom:6px;left:6px;right:6px}#pop.rad button{width:100%}#panel:has(#pop.rad:not([hidden])) #line{padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -1187,7 +1189,7 @@ const ART = (() => {
   }, { line: '#17131f' }));
 
   /* ---------- Genom kikaren ---------- */
-  ART.kik = vy => {
+  ART.kik = (vy, sett) => {
     const W = 190, R = rnd(77 + vy.length), out = mk(W, H), g = ctxOf(out), hz = 84;
     if (vy === 'lacko') {
       dag(g, W, hz, R); sjo(g, 0, hz, W, 96, R); ell(g, 95, 132, 90, 18, '#5a7a50'); ell(g, 95, 126, 84, 12, '#7f9a5c'); leaves(g, 30, 122, 26, 12, 160, R, ['#94b45c', '#6a9450', '#4a7444']); leaves(g, 164, 122, 24, 12, 150, R, ['#94b45c', '#6a9450', '#4a7444']);
@@ -1207,7 +1209,7 @@ const ART = (() => {
     if (vy === 'brott' || vy === 'blomma') {
       dag(g, W, 24, R); const y = [26, 44, 66, 104, 140, 180], c = [['#6a6a78', '#4c4c5a', '#8f8f9c'], ['#8a9c80', '#64745c', '#aabc9c'], ['#dcc4b4', '#b09488', '#f4e2d4'], ['#2e2a34', '#1c1822', '#4a4454'], ['#d8b06a', '#a8804a', '#f0d090']];
       c.forEach(([a, d, l], i) => { const o = (4 - i) * 5; rect(g, 0, y[i], W, y[i + 1] - y[i], a); mottle(g, 0, y[i], W, y[i + 1] - y[i], R, [d, l, a], 80, 5, 0.35); for (let q = y[i] + 3; q < y[i + 1] - 1; q += i === 3 ? 3 : 5) { rect(g, 0, q, W, 0.8, d); for (let k = 0; k < 10; k++) rect(g, R() * W, q, 1, i === 3 ? 3 : 5, d); } rect(g, 0, y[i], W, 2, l); for (let x = 0; x < W; x += 6) if (R() < 0.6) leaves(g, x, y[i], 6, 2, 10, R, ['#a4c46a', '#78a050', '#547e46']); }); for (let i = 0; i < 14; i++) gran(g, i * 15 + R() * 8, 29, 16 + R() * 10, R, '#2f5648', '#5c8a5c');
-      if (vy === 'brott') { rect(g, 128, 101, 2, 2, '#4a78d8'); rect(g, 128, 103, 1, 2, '#5f9448'); }
+      if (vy === 'brott') { if (sett) rect(g, 128, 101, 2, 2, '#4a78d8'); if (sett) rect(g, 128, 103, 1, 2, '#5f9448'); }
       else { const B = mk(W, H), b = ctxOf(B); rect(b, 0, 0, W, 92, '#dcc4b4'); mottle(b, 0, 0, W, 92, R, ['#b09488', '#f4e2d4', '#c8a898'], 90, 12, 0.4); [22, 48, 72].forEach(q => rect(b, 0, q, W, 1.6, '#a08478')); rect(b, 0, 92, W, 88, '#2e2a34'); for (let q = 96; q < 180; q += 7) { rect(b, 0, q, W, 1.4, '#17131c'); rect(b, 0, q + 2, W, 1, '#4a4454'); } rect(b, 0, 90, W, 4, '#6a5a50'); leaves(b, 40, 92, 34, 5, 90, R, ['#a4c46a', '#78a050', '#547e46']); leaves(b, 160, 92, 26, 5, 70, R, ['#a4c46a', '#78a050', '#547e46']); g.drawImage(B, 0, 0); g.drawImage(ART.blommaS(3), 95 - 36, 22); }
     }
     /* Rund bild med mörk kant */
@@ -1263,6 +1265,21 @@ const ART = (() => {
   ART.tallrik = () => {
     const W = 190, R = rnd(1680), out = mk(W, H), g = ctxOf(out); g.fillStyle = grad(g, 0, 0, 0, H, [[0, '#3a2c44'], [1, '#1c1428']]); g.fillRect(0, 0, W, H); mottle(g, 0, 0, W, H, R, ['#4a3854', '#2a2034'], 120, 10, 0.4); glow(g, 95, 90, 110, '#ffd890', 0.4);
     poly(g, [[30, 20], [150, 14], [166, 160], [26, 166]], '#a88a64'); mottle(g, 34, 24, 118, 134, R, ['#c4a67c', '#8a6c4c', '#b89870'], 90, 8, 0.4); g.save(); g.translate(122, 92); halvan(g, 2.7); g.restore(); const pal = quantize(out, null, 96, 10); return { img: out, pal, w: W };
+  };
+
+  /* Bergsmodellen på nära håll, och skissen i Detektivboken. Samma färger som genom kikaren. */
+  const LAG = [['DIABAS', '#6a6a78', '#4c4c5a', 34], ['LERSKIFFER', '#8a9c80', '#64745c', 48], ['KALKSTEN', '#dcc4b4', '#b09488', 60], ['ALUNSKIFFER', '#2e2a34', '#1c1822', 72], ['SANDSTEN', '#d8b06a', '#a8804a', 84]];
+  ART.modellnara = () => {
+    const W = 190, R = rnd(306), out = mk(W, H), g = ctxOf(out); for (let y = 0; y < 132; y += 11) { rect(g, 0, y, W, 11, mix('#a87c54', R() < 0.5 ? '#8f6644' : '#b88a60', R() * 0.6)); rect(g, 0, y, W, 1, '#c89a6c'); rect(g, 0, y + 10, W, 1, '#6e4c34'); } rect(g, 0, 132, W, 48, '#d4a878'); rect(g, 0, 132, W, 2, '#f4d4a4'); g.globalAlpha = 0.35; ell(g, 95, 158, 92, 8, '#2a1c18'); g.globalAlpha = 1;
+    LAG.forEach(([n, c, d, w], i) => { const y = 27 + i * 26, x = 95; poly(g, [[x - w - 5, y + 26], [x - w, y], [x + w, y], [x + w + 5, y + 26]], c); mottle(g, x - w + 2, y + 2, w * 2 - 4, 22, R, [d, mix(c, '#ffffff', 0.25)], 34, 5, 0.3); rect(g, x - w, y, w * 2, 2, mix(c, '#ffffff', 0.4)); rect(g, x - w - 4, y + 24, w * 2 + 8, 2, d); poly(g, [[x + w - 9, y + 2], [x + w, y + 2], [x + w + 5, y + 26], [x + w - 7, y + 26]], d); });
+    LAG.forEach(([n], i) => { const y = 27 + i * 26, w = n.length * 5.4 + 8; rect(g, 95 - w / 2 + 1, y + 7, w, 15, 'rgba(20,12,20,.45)'); rect(g, 95 - w / 2, y + 6, w, 15, '#fdf6e4'); text(g, n, 95, y + 14, '#2c2030', 14); });
+    rect(g, 94, 10, 1.6, 17, '#b23a2c'); [[88, 24, 93, 10], [101, 24, 97, 10]].forEach(q => line(g, ...q, '#d2503c', 1.2)); rect(g, 90, 7, 10, 4, '#3c3640'); const pal = quantize(out, null, 96, 8); return { img: out, pal, w: W };
+  };
+  ART.skiss = () => {
+    const W = 190, R = rnd(12), out = mk(W, H), g = ctxOf(out); rect(g, 0, 0, W, H, '#ecdcb4'); mottle(g, 0, 0, W, H, R, ['#e0cca0', '#f6ead0'], 60, 9, 0.4); for (let y = 12; y < H; y += 12) rect(g, 0, y, W, 0.8, '#d0c0a4'); rect(g, 14, 0, 1, H, '#d88a78');
+    text(g, 'KINNEKULLE', 95, 12, '#3a2418', 17);
+    LAG.forEach(([n, c, d, w], i) => { const y = 27 + i * 26, x = 98; g.globalAlpha = 0.85; poly(g, [[x - w - 5, y + 26], [x - w, y], [x + w, y], [x + w + 5, y + 26]], c); g.globalAlpha = 0.5; for (let k = -w; k < w; k += 5) line(g, x + k, y + 25, x + k + 6, y + 2, d, 0.8); g.globalAlpha = 1; [[x - w - 5, y + 26, x - w, y], [x - w - 1, y + 0.4, x + w + 1, y - 0.4], [x + w, y, x + w + 5, y + 26], [x - w - 6, y + 26.4, x + w + 6, y + 25.6]].forEach(q => line(g, ...q, '#3a2418', 1.2)); const b = n.length * 5 + 6; g.globalAlpha = 0.9; rect(g, x - b / 2, y + 7, b, 13, '#f6ead0'); g.globalAlpha = 1; text(g, n.toLowerCase(), x, y + 13, '#3a2418', 15); });
+    const pal = quantize(out, null, 64, 6); return { img: out, pal, w: W };
   };
 
   ART.verktyg3 = { dag, slatt, gran, bjork, gras, text, radhus };
@@ -2198,10 +2215,12 @@ const GAME = (() => {
     if (l.length <= 5) return l; const end = l.filter(o => o.slut), q = l.filter(o => !o.slut), ny = q.filter(o => !S.sagt[o.id]), sagt = q.filter(o => S.sagt[o.id]);
     const k = ny.concat(sagt).slice(0, 5 - end.length); return l.filter(o => o.slut || k.includes(o));
   }
-  function choose(opts) {
+  /* pek: { rubrik, traff(x, y) }. Då kan man svara genom att trycka direkt i bilden också. */
+  let pek = null; const pekXY = [95, 90];
+  function choose(opts, p) {
     const e = era; return new Promise(r0 => {
-      const res = o => { if (e === era) r0(o); }, el = $('val'); el.replaceChildren(); el.scrollTop = 0; el.hidden = false;
-      pickOpts(opts.filter(o => !o.when || o.when())).forEach(o => { const b = document.createElement('button'); b.textContent = txt(o.t); if (o.id && !o.alltid && S.sagt[o.id]) b.className = 'sagt'; if (o.okand) { b.className = 'okand'; b.setAttribute('aria-label', 'Ett svar du inte har hittat än'); } b.dataset.id = o.id || ''; b.onclick = e => { e.stopPropagation(); SND.fx('klick'); if (o.id && !o.alltid) S.sagt[o.id] = 1; el.hidden = true; res(o); }; el.append(b); });
+      const res = o => { if (e === era) r0(o); }, el = $('val'); el.replaceChildren(); el.scrollTop = 0; el.hidden = false; pek = p ? { traff: p.traff, res: o => { pek = null; el.hidden = true; res(o); } } : null; if (p) { const h = document.createElement('p'); h.textContent = p.rubrik; el.append(h); }
+      pickOpts(opts.filter(o => !o.when || o.when())).forEach(o => { const b = document.createElement('button'); b.textContent = txt(o.t); if (o.id && !o.alltid && S.sagt[o.id]) b.className = 'sagt'; if (o.okand) { b.className = 'okand'; b.setAttribute('aria-label', 'Ett svar du inte har hittat än'); } b.dataset.id = o.id || ''; b.onclick = e => { e.stopPropagation(); SND.fx('klick'); if (o.id && !o.alltid) S.sagt[o.id] = 1; el.hidden = true; pek = null; res(o); }; el.append(b); });
     });
   }
   async function talk(tree) { for (; ;) { const o = await choose(tree); if (o.t && !o.tyst) await say('hero', o.t); if (o.go) await o.go(); if (o.slut) return; } }
@@ -2313,12 +2332,14 @@ const GAME = (() => {
     }
     if (down && Math.abs(e.clientX - down.x) > 12 && mode === 'spel' && !busy) down.drag = true;
     if (down && down.drag) { popup(null); pan = clampC(down.c - (e.clientX - down.x) / V.s); cam = pan; return; }
+    if (pek && e.pointerType === 'mouse' && stage.contains(e.target)) { const [x, y] = toWorld(e); pekXY[0] = x; pekXY[1] = y; }
     if (e.pointerType === 'mouse' && mode === 'spel' && !busy && !room.wide && stage.contains(e.target)) { const [x, y] = toWorld(e), h = hit(x, y); if (h !== hover) { hover = h; line(); } }
   });
   addEventListener('pointerup', e => {
     if (drag) { const d = drag; drag = null; if (!d.on) return; ghost.remove(); setTimeout(() => { dragged = false; }, 60); const h = hover; hover = null; if (h && !(h.item && h.id === d.id) && item) { if (h.item) act('anvand', { item: 1, id: d.id }, h); else useItem(h); } else { reset(); ui(); } return; }
     const d = down; down = null; clearTimeout(longT); if (!d || d.drag) return;
     if (speech) return speech.skip(); if (pausSkip) return pausSkip();
+    if (pek && mode === 'spel' && !paused && !$('val').hidden) { const [x, y] = toWorld(e), o = pek.traff(x, y); if (o) { pekXY[0] = x; pekXY[1] = y; SND.fx('klick'); pek.res(o); } return; }
     if (mode !== 'spel' || busy || paused) return;
     const now = performance.now(), dbl = now - lastTap < 340; lastTap = now; const [x, y] = toWorld(e); click(x, y, dbl, e.button === 2);
   });
@@ -2368,7 +2389,7 @@ const GAME = (() => {
   const B = (x, c, f) => { const b = E('button', c, x); b.onclick = () => { SND.fx('klick'); f(); }; return b; };
   $('bTips').onclick = () => {
     if (mode !== 'spel' || busy) return; const h = ST.hint(S.f, S), k = h[0], tips = h.slice(1); S.tips = S.tips || {};
-    box(d => { d.append(E('h2', '', 'Detektivboken'), E('p', '', 'Ett tips i taget. Det sista säger precis vad du ska göra.')); const L = E('div'); L.style.cssText = 'display:grid;gap:8px'; d.append(L); const more = B('Visa ett tips', 'knapp', () => { S.tips[k] = Math.min(tips.length, (S.tips[k] || 0) + 1); fill(); }); const fill = () => { L.replaceChildren(...tips.slice(0, S.tips[k] || 0).map(t => E('p', 'tips', txt(t)))); const n = S.tips[k] || 0; more.hidden = n >= tips.length; more.textContent = n ? 'Ett tydligare tips' : 'Visa ett tips'; }; d.append(more, B('Tillbaka till spelet', 'knapp lugn', closeBox)); fill(); });
+    box(d => { d.append(E('h2', '', 'Detektivboken')); if (ST.boksida) ST.boksida(d, S.f, S, E); d.append(E('p', '', 'Ett tips i taget. Det sista säger precis vad du ska göra.')); const L = E('div'); L.style.cssText = 'display:grid;gap:8px'; d.append(L); const more = B('Visa ett tips', 'knapp', () => { S.tips[k] = Math.min(tips.length, (S.tips[k] || 0) + 1); fill(); }); const fill = () => { L.replaceChildren(...tips.slice(0, S.tips[k] || 0).map(t => E('p', 'tips', txt(t)))); const n = S.tips[k] || 0; more.hidden = n >= tips.length; more.textContent = n ? 'Ett tydligare tips' : 'Visa ett tips'; }; d.append(more, B('Tillbaka till spelet', 'knapp lugn', closeBox)); fill(); });
   };
   $('bMeny').onclick = () => meny();
   function meny() {
@@ -2396,7 +2417,7 @@ const GAME = (() => {
     const s = ART.mk(w, h), z = s.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(c, 0, 0, w * 2, h * 2, 0, 0, w, h); z.clearRect(0, 0, w, h); const m = ART.mk(w * 2, h * 2); m.getContext('2d').drawImage(c, 0, 0, w * 2, h * 2); z.drawImage(m, 0, 0, w, h); ART.quantize(s, ['#fff3b8', '#ffe07a', '#ffc648', '#e59a34', '#b8652a', '#7a3420', '#3c1a24', '#1a0c1c'].map(ART.hex), 0, 10); return logoC = s;
   }
   async function titel(sv) {
-    era++; pausSkip = null; skakT = 0; if (speech) speech.end(); mode = 'titel'; busy = 0; fade = fadeTo = 0; item = null; popup(null); $('val').hidden = true; $('val').replaceChildren(); (ST.nollstall || []).forEach(f => f()); hero = null; actors = []; $('panel').hidden = true; $('tools').hidden = true; talkEl.textContent = ''; setRoom('titel');
+    era++; pausSkip = null; pek = null; skakT = 0; if (speech) speech.end(); mode = 'titel'; busy = 0; fade = fadeTo = 0; item = null; popup(null); $('val').hidden = true; $('val').replaceChildren(); (ST.nollstall || []).forEach(f => f()); hero = null; actors = []; $('panel').hidden = true; $('tools').hidden = true; talkEl.textContent = ''; setRoom('titel');
     const el = $('titel'); el.replaceChildren(); el.hidden = false;
     const lc = ART.mk(150, 74); lc.getContext('2d').drawImage(logo(), 0, 0); lc.setAttribute('role', 'img'); lc.setAttribute('aria-label', 'Läckömysteriet'); lc.style.cssText = 'image-rendering:pixelated;width:min(100%,330px,58vh);margin-bottom:auto'; if (stage.clientWidth > 700) lc.style.alignSelf = 'flex-end'; el.append(lc);
     const start = (o, ny) => { SND.boot(); const v = i.value.trim().slice(0, 14) || 'Dalf'; S = o || fresh(v, sv); S.name = v; stabil = o ? JSON.stringify(o) : null; SND.on = S.opt.ljud; el.hidden = true; $('panel').hidden = false; $('tools').hidden = false; stage.style.background = ''; mode = 'spel'; $('inv').dataset.k = 'x'; /^del/.test(ny) ? run(ST[ny]) : ny ? intro() : (setRoom(S.room, S.x, S.y), ui(), save()); };
@@ -2448,7 +2469,8 @@ const GAME = (() => {
     vald: '', /* saken som senast användes eller gavs bort */
     /* för test: var glimtarna hamnar i det synliga rummet */
     glimtar: () => { cam = Math.round(cam); return hots().filter(h => !h.person && h.glimt !== false).map(h => [h.id, glimtPunkt(h)]); },
-    paus, blick, hopp, stel, skaka, $, wait, has, say, talk, choose, go, setRoom, walk: (id, x, y, free) => walk(id === 'hero' ? hero : actor(id), x, y, free), actor, run,
+    get kam() { return cam; },
+    get pekar() { return pek ? pekXY : null; }, pekXY, paus, blick, hopp, stel, skaka, $, wait, has, say, talk, choose, go, setRoom, walk: (id, x, y, free) => walk(id === 'hero' ? hero : actor(id), x, y, free), actor, run,
     get rum() { return room && room.id; }, get hero() { return hero; }, get S() { return S; }, get T() { return T; }, set focus(x) { focus = x; pan = null; }, addFx: f => fx.push(f), addActor: a => { const o = Object.assign({ view: 'front', flip: false, path: [] }, a); actors.push(o); return o; },
     look(d) { hero.view = d === 'v' || d === 'h' ? 'side' : d; hero.flip = d === 'v'; },
     async reach(ms) { hero.reach = 1; await wait(ms || 380); hero.reach = 0; },
@@ -3261,7 +3283,18 @@ const STORY = (() => {
   };
   /* Genom kikaren. kikVy väljer bild */
   let kikVy = 'lacko';
-  R.kik = { w: 190, vw: 190, wide: true, cam: 0, key: () => kikVy, paint: () => ART.kik(kikVy) };
+  /* I stenbrottet pekar man själv: hårkorset följer med, och skarvarna mellan lagren glimrar */
+  const SKARV = [44, 66, 104, 140];
+  R.kik = {
+    w: 190, vw: 190, wide: true, cam: 0, key: f => kikVy + (kikVy === 'brott' && f.sett ? '1' : ''), paint: f => ART.kik(kikVy, f.sett),
+    over(g, T) {
+      if (kikVy !== 'brott' || !G.pekar) return; const [x, y] = G.pekXY;
+      SKARV.forEach((s, i) => { const b = Math.sqrt(80 * 80 - (s - 90) * (s - 90)); for (let k = 0; k < 7; k++) { const f = Math.sin(T * 3 + k * 1.7 + i * 2.3); if (f > 0.1) { const q = Math.round(95 - b * 0.86 + k * b * 0.287); g.globalAlpha = f; px(g, q - 2, s, 5, 1, '#ffe07a'); px(g, q, s - 2, 1, 5, '#ffe07a'); px(g, q, s, 1, 1, '#ffffff'); } } });
+      g.globalAlpha = 1; const X = Math.round(x), Y = Math.round(y); [[X - 13, Y, 9, 1], [X + 5, Y, 9, 1], [X, Y - 13, 1, 9], [X, Y + 5, 1, 9]].forEach(([a, b, c, d]) => { px(g, a - 1, b - 1, c + 2, d + 2, '#1c1018'); }); [[X - 13, Y, 9, 1], [X + 5, Y, 9, 1], [X, Y - 13, 1, 9], [X, Y + 5, 1, 9]].forEach(([a, b, c, d]) => px(g, a, b, c, d, '#fff6c8'));
+    }
+  };
+  R.modellnara = { w: 190, vw: 190, wide: true, cam: 0, key: () => '', paint: () => ART.modellnara() };
+  R.skiss = { w: 190, vw: 190, wide: true, cam: 0, key: () => '', paint: () => ART.skiss() };
   R.tallrik = { w: 190, vw: 190, wide: true, cam: 0, key: () => '', paint: () => ART.tallrik() };
 
   /* ---------- Stenbrottet ---------- */
@@ -3357,6 +3390,7 @@ const STORY = (() => {
       F().guld = 1; F().vanner = 1; await say('narr', 'De hade varit osams i ett halvår. Det tog {n} en förmiddag och en glasspinne.');
       const t = G.actor('tilda'); await say('tilda', 'Då sa ja öppna tornet åt dej.'); await G.walk('tilda', 344, 155); t.view = 'back'; G.focus = 330; t.reach = 1; SND.fx('las'); await wait(500); F().oppet = 1; t.reach = 0; SND.fx('dorr'); await wait(500); t.view = 'front';
       await both(['tilda', 'Varsego! Hundrasjutton steg. Ja väntar här nere.'], ['alma', 'Och säg till om du behöver låna något. Penslar, färg, en trasa. Allt utom penslar.']); await G.walk('tilda', 400, 152); t.view = 'front'; t.flip = false; p.view = 'side'; p.idle = T => ({ reach: T % 7 < 4 ? 1 : 0 });
+      if (!F().erkant && G.has('tavelbit')) { G.focus = 380; await say('tilda', 'Vänta lite! Va ä dä som sticker opp ur ryggsäcken din?'); await G.walk('hero', 366, 164); G.look('h'); await say('hero', 'Det här? Det är en bit av grevens tavla.'); await on['ge:tavelbit+tilda'](); }
     },
     'anvand:korg': async () => { if (F().pinne) return me('Resten får vara. Det bor en geting där, och hon har precis städat.'); await G.reach(); F().pinne = 1; G.take('glasspinne'); await me('En glasspinne! Någon har redan ätit upp det tråkiga runt den.'); },
     'anvand:pelargon': async () => { if (F().pinnen) return me('Doris står stadigt nu. Jag rör henne inte. Jag har hört hur Tilda låter.'); await both(['hero', 'Om jag drar lite i den där fina pinnen ...'], ['hopp', 'tilda'], ['tilda', 'RÖR ENTE DORIS! Tar du pinnen så ramlar ho!'], ['hero', 'Hon behöver alltså EN pinne. Men inte nödvändigtvis DEN pinnen.']); F().vetPinne = 1; },
@@ -3372,7 +3406,7 @@ const STORY = (() => {
     'anvand:blottrasa+pol': () => me('Den kan inte bli blötare. Det kan bara jag.'),
     'anvand:tavelbit+pol': () => me('Jag doppar inte ett konstverk från 1600-talet i en pöl. Men en blöt trasa skulle kunna fungera.'),
     'anvand:infotavla': () => me('Jag följer stigen med fingret. Framme! Det gick mycket fortare än på riktigt.'), 'anvand:kungasten': () => me('Jag provar att skriva mitt namn med fingret. Det syns inte. Men berget vet.'), 'anvand:minnessten': () => me('Jag låter den stå i fred.'), 'anvand:bord': () => me('Jag sätter mig. En myra tittar på mig. Hon hade bokat.'), 'anvand:vagvisare': () => me('Den pekar åt två håll samtidigt. Jag vet precis hur den känner sig.'), 'anvand:t_vy': () => me('Den ligger för långt bort. Och jag har inte badbyxorna med mig.'), 'anvand:t_bjork': () => me('Jag kramar den på håll.'), 'anvand:torn3': () => me('Man måste nog gå in genom dörren. Jag har provat att klättra på torn förut. Eller på en stol, i alla fall.'),
-    'anvand:stig': () => both(['hero', 'Den går ner till stenbrottet. Och det är STORT.'], ['hero', 'Jag går inte dit förrän jag vet precis vad jag letar efter. Och var.']),
+    'anvand:stig': () => both(['hero', 'Den går ner till stenbrottet. Och det är STORT.'], ['hero', 'Blomman kan växa precis var som helst där nere. Jag går inte dit förrän jag vet var.']),
     'ga:stig': () => F().beratta ? G.go('brott', 286, 163, 'side', true) : berattaScen(),
     'oppna:port': async () => { SND.fx('fel'); await both(['hero', 'Låst.'], ['tilda', 'Dä ä ja som har nyckeln!']); if (!F().vetForlat) await me('Hon med hatten, alltså. Jag får prata med henne.'); },
     'ga:port': () => G.go('nedre', 36, 160, 'side', false),
@@ -3382,8 +3416,14 @@ const STORY = (() => {
     /* ---------- Bottenvåningen ---------- */
     'ga:n_dorr': async () => { await G.go('toppen', 322, 158, 'front'); if (F().sett && !F().beratta) await berattaScen(); },
     'ga:trappa3': async () => { await G.go('utsikt', 112, 162, 'side', false); if (!F().uppe) { F().uppe = 1; await say('narr', 'Hundrasjutton trappsteg senare.'); await both(['hero', 'Puh ... jag ser ... puh ... ALLT.'], ['skata', 'Skrak?'], ['hero', 'Dig också.']); } },
-    'titta:modell': async () => { F().vetLager = 1; await both(['hero', 'En modell av Kinnekulle! Fem sorters sten ovanpå varandra, med små skyltar.'], ['hero', 'Nerifrån: gul SANDSTEN, svart ALUNSKIFFER, ljus KALKSTEN, grågrön LERSKIFFER och överst mörkgrå DIABAS.'], ['hero', 'Som en smörgåstårta med bäst före-datum för fyrahundra miljoner år sedan.']); if (F().baksida && !F().sett) await me('Kalken på alunet ... det är där det ljusa vilar på det svarta! DÄR växer blomman.'); },
-    'anvand:modell': () => me('Jag lyfter på det översta lagret. "Diabasen skyddar berget som ett lock", står det under. Jag lägger snabbt tillbaka locket.'),
+    'titta:modell': async () => {
+      const ny = !F().vetLager; await G.go('modellnara');
+      if (ny) { await both(['hero', 'En modell av Kinnekulle! Fem sorters sten ovanpå varandra, med små skyltar.'], ['hero', 'Som en smörgåstårta med bäst före-datum för fyrahundra miljoner år sedan.']); SND.fx('snitt'); await wait(500); SND.fx('snitt'); await wait(400); await G.go('skiss'); F().vetLager = 1; await me('Så. Nu har jag ritat av berget i Detektivboken. Med namn och allt.'); }
+      else await me('Fem lager, fem skyltar. Jag har dem i Detektivboken också.');
+      if (F().baksida && !F().sett) await me('Kalk och alun. Båda är med! Nu ska jag bara hitta stället i verkligheten.');
+      await G.go('nedre', 130, 160, 'back');
+    },
+    'anvand:modell': () => !F().vetLager ? on['titta:modell']() : me('Jag lyfter på det översta lagret. "Diabasen skyddar berget som ett lock", står det under. Jag lägger snabbt tillbaka locket.'),
     'titta:plansch': async () => { F().vetSpegel = 1; await both(['hero', '"Skatan är en av få fåglar som känner igen sig själv i en spegel."'], ['hero', 'Så om hon får syn på sig själv i något blankt vet hon precis vem hon ser. Och jag tror att hon gillar det.']); },
     'anvand:plansch': () => me('Jag rättar till planschen. Skatan på bilden ser nöjd ut. Skator ser alltid nöjda ut.'),
     'anvand:vykort': () => me('Jag skriver ett till mig själv. "Hej! Jag är framme. Hälsningar, jag." Det blir roligt att få post.'), 'anvand:gastbok': () => me('Jag skriver mitt namn. Under "yrke" skriver jag detektiv. Under "hemort" skriver jag "just nu halvvägs upp i ett torn".'), 'anvand:bossa': async () => { SND.fx('mynt'); await me('Kling! Nu känns utsikten som min.'); }, 'anvand:stegskylt': () => me('Jag försöker vrida siffrorna till 17. De sitter fast.'), 'anvand:n_fonster': () => both(['hero', 'Jag knackar på rutan och vinkar.'], ['narr', 'Doris vinkade inte tillbaka. Men det var nära.']),
@@ -3408,7 +3448,7 @@ const STORY = (() => {
     'anvand:blottrasa+tavelbit': async () => {
       if (F().baksida) return me('Baksidan är ren. Renare än den har varit på trehundra år.'); SND.fx('snitt'); await wait(300); F().baksida = 1;
       await both(['hero', 'Jag torkar bort fisken. Lager för lager. Gös ... löja ... gammal gös ... och TEXT!'], ['hero', '"Där kalken vilar på alunet växer den blå. Under henne finns hålet. M G D L G."'], ['hero', 'Magnus Gabriel De la Gardie! Han har skrivit en ledtråd på baksidan av sig själv.'], ['hero', 'Och HÅLET! Frida sa ju att ingen har hittat hålet som nyckeln passar i!']);
-      if (F().vetLager) await me('Kalk och alun ... de fanns på modellen i tornet. Det ljusa och det svarta!');
+      await me(F().vetLager ? 'Kalk och alun ... det är två av stenarna i berget! Jag har ju ritat av dem i Detektivboken.' : 'Kalk och alun ... det är två sorters sten. Men hur ser de ut? Och var i berget ligger de?');
     },
 
     /* ---------- Stenbrottet ---------- */
@@ -3442,16 +3482,25 @@ const STORY = (() => {
   async function brottet() {
     const f = F(); if (f.sett) { await me('Fem lager sten. Och en liten, liten blå prick.'); return false; }
     await me('Det gamla stenbrottet! Man ser rakt in i berget. Fem olika lager.');
-    if (!f.baksida) { await both(['hero', 'Men vad letar jag efter? Och var? Det är väldigt mycket sten och väldigt få ledtrådar.'], ['hero', 'Greven måste ha lämnat något mer än ett pekfinger.']); return false; }
-    await me('"Där kalken vilar på alunet." Vart ska jag rikta kikaren?');
+    if (!f.baksida) { await both(['hero', 'Blomman kan växa var som helst där nere. Det är väldigt mycket sten och väldigt få ledtrådar.'], ['hero', 'Greven måste ha lämnat något mer än ett pekfinger.']); return false; }
+    if (!f.vetLager) { await both(['hero', '"Där kalken vilar på alunet." Men vilket lager är kalk? Och vilket är alun?'], ['hero', 'Jag behöver någon som kan berget. Eller något som ser ut som ett.']); return false; }
+    await me('"Där kalken vilar på alunet." Var kan det vara?'); let mitt = 0; G.pekXY[0] = 95; G.pekXY[1] = 90;
+    const FARG = ['den mörkgrå diabasen', 'den grågröna lerskiffern', 'den ljusa kalkstenen', 'den svarta alunskiffern', 'den gula sandstenen'];
+    const traff = (x, y) => { if (Math.hypot(x - 95, y - 90) > 84) return null; let k = 0; SKARV.forEach((s, i) => { if (Math.abs(y - s) < Math.abs(y - SKARV[k])) k = i; }); if (Math.abs(y - SKARV[k]) <= (k ? 11 : 8)) return { id: 'l' + (k + 1) }; return y < 27 ? { id: 'himmel' } : { id: 'mitt', lager: SKARV.filter(s => y > s).length }; };
     for (; ;) {
-      const o = await G.choose([{ t: 'Mellan det mörkgrå och det grågröna', id: 'l1' }, { t: 'Mellan det grågröna och det ljusa', id: 'l2' }, { t: 'Mellan det ljusa och det svarta', id: 'l3' }, { t: 'Mellan det svarta och det gula', id: 'l4' }, { t: 'Jag vet inte', id: 'l0', slut: true }]);
-      if (o.id === 'l0') { await me(f.vetLager ? 'Jag får ta en titt till på bergsmodellen.' : 'Jag borde ta reda på vilken sten som är kalk och vilken som är alun. Det kanske står någonstans i tornet.'); return false; }
-      if (o.id === 'l1') await me('En grävling som har picknick. Han har filt och allt. Men ingen blomma.');
-      if (o.id === 'l2') await me('En högerstövel! Folke har ju bara två vänster. Han kommer att bli så glad. Men ingen blomma.');
-      if (o.id === 'l4') await me('Någon har ristat ett hjärta i stenen. "K + SMÖR". Kent har varit här. Men ingen blomma.');
-      if (o.id === 'l3') { await se('blomma'); SND.fx('fanfar'); await both(['hero', 'DÄR! En blå blomma med en gul prick!'], ['hero', 'Ett, två, tre, fyra, fem ... SEX kronblad!'], ['hero', 'Blomman som inte borde finnas. Den finns.']); f.sett = 1; return true; }
-      if (!f.vetLager && !f.tipsLager) { f.tipsLager = 1; await me('Det skulle vara bra att veta vilken färg kalk och alun har.'); }
+      const o = await G.choose([{ t: 'Titta på skissen i Detektivboken', id: 'sk', alltid: true }, { t: 'Sluta leta', id: 'l0', alltid: true, slut: true }], { rubrik: 'Tryck på berget där du vill rikta kikaren.', traff });
+      if (o.id === 'l0') return false;
+      if (o.id === 'sk') { await G.go('skiss'); await both(['hero', '"Där kalken vilar på alunet växer den blå."'], ['paus', 1200]); await se('brott'); continue; }
+      if (o.id === 'himmel') await me('Himmel. Den växer nog inte där.');
+      if (o.id === 'mitt') await me(mitt++ ? `Mitt i ${FARG[o.lager]}. Bara sten.` : `Mitt i ${FARG[o.lager]}. Bara sten. Blomman ska växa där ett lager vilar på ett annat.`);
+      if (o.id === 'l1') await both(['hero', 'Diabas på lerskiffer. Där sitter en grävling och har picknick. Han har filt och allt.'], ['hero', 'Men ingen blomma.']);
+      if (o.id === 'l2') await both(['hero', 'Lerskiffer på kalksten. Där ligger en högerstövel! Folke har ju bara två vänster. Han kommer att bli så glad.'], ['hero', 'Men ingen blomma.']);
+      if (o.id === 'l4') await both(['hero', 'Alunskiffer på sandsten. Någon har ristat ett hjärta där. "K + SMÖR". Kent har varit här.'], ['hero', 'Men ingen blomma.']);
+      if (o.id === 'l3') {
+        await me('Kalksten på alunskiffer. Där är det något blått ...'); await se('blomma'); SND.fx('fanfar');
+        await both(['hero', 'DÄR! En blå blomma med en gul prick!'], ['hero', 'Ett, två, tre, fyra, fem ... SEX kronblad!'], ['hero', 'Blomman som inte borde finnas. Den finns.'], ['hero', 'Den ljusa stenen är kalk och den svarta är alun. Och precis där de möts växer hon. Greven hade rätt!'], ['hero', '"Under henne finns hålet." Hålet som den gyllene nyckeln passar i!']);
+        f.sett = 1; await me(f.nyckel3 ? 'Och nyckeln, den har jag!' : 'Nu behöver jag bara nyckeln. Och den har en skata i näbben, tre meter bort.'); return true;
+      }
     }
   }
 
@@ -3507,7 +3556,17 @@ const STORY = (() => {
     const S = G.S; Object.assign(S.f, { intro: 1, slut: 1, del2: 1, slut2: 1, nyckelBytt: 1, tavlaSett: 1, sked: 1, del3: 1 }); S.inv = ['fjader', 'silversked', 'tavelbit']; pressad = 0;
     await G.go('toppen', 456, 163, 'side', true); await say('narr', 'Kinnekulles topp, 306 meter över havet. Folke satte av {n} vid stranden och sa att det bara var att gå uppåt.');
     await me('Trehundrasex meter. Jag har träffat varenda en.'); await G.walk('hero', 340, 164); G.look('v'); G.focus = 286; await wait(700);
-    await both(['hero', 'Där är hon! På räcket, högst upp i tornet!'], ['skata', 'Skrak.'], ['tilda', 'HALLÅ DU! Kan du hälsa na mä penseln att ho skymmer Doris utsikt?'], ['alma', 'Kan du hälsa henne med hatten att jag var här FÖRST?'], ['hero', 'Men ... ni hör ju varandra.'], ['tilda', 'Vi pratar ente mä varann.'], ['alma', 'Nej. Det var det enda vi kom överens om.']); await me('Det måste vara Tilda och Alma. De två sista på Fridas lista.');
+    await both(['hero', 'Där är hon! På räcket, högst upp i tornet!'], ['skata', 'Skrak.'], ['tilda', 'HALLÅ DU! Kan du hälsa na mä penseln att ho skymmer Doris utsikt?'], ['alma', 'Kan du hälsa henne med hatten att jag var här FÖRST?'], ['hero', 'Men ... ni hör ju varandra.'], ['tilda', 'Vi pratar ente mä varann.'], ['alma', 'Nej. Det var det enda vi kom överens om.']); await both(['hero', 'Det måste vara Tilda och Alma. De två sista på Fridas lista.'], ['hero', 'Men först det viktiga. Jag har två saker att göra här.'], ['hero', 'Få tillbaka nyckeln från skatan. Och hitta den blå blomman som greven pekar på!']);
+  };
+
+  /* ---------- Detektivbokens anteckningar ---------- */
+  const sida2 = STORY.boksida;
+  STORY.boksida = (d, f, S, E) => {
+    if (!f.del3 || f.slut3) return sida2 && sida2(d, f, S, E);
+    const l = E('ul', 'uppdrag'), rad = (t, k) => { const e = E('li', k ? 'klar' : '', t); l.append(e); };
+    rad('Få tillbaka nyckeln från skatan', G.has('guldnyckel')); rad('Hitta den blå blomman som greven pekar på', f.sett); if (f.sett) rad('Hitta hålet som finns under blomman', f.hal); d.append(l);
+    if (f.baksida && !f.sett) d.append(E('p', 'tips', 'Greven skrev: "Där kalken vilar på alunet växer den blå. Under henne finns hålet."'));
+    if (f.vetLager && !f.beratta) { const c = document.createElement('canvas'), b = ART.skiss().img; c.width = 190; c.height = 160; c.getContext('2d').drawImage(b, 0, 0); c.className = 'skiss'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Skiss av Kinnekulle, uppifrån: mörkgrå diabas, grågrön lerskiffer, ljus kalksten, svart alunskiffer och gul sandsten'); d.append(c); }
   };
 
   /* ---------- Tips ---------- */
@@ -3526,8 +3585,8 @@ const STORY = (() => {
     if (!f.trasa) return ['k2', f.uppe ? 'Kikaren i tornet måste torkas av. Vem har något att torka med?' : 'Tornet är öppet! Men titta dig omkring först. Vad skulle en trasa kunna användas till?', 'Det hänger en målartrasa på Almas staffli. Nu får du låna den.'];
     if (h('trasa')) return ['k3', 'Trasan är torr. Det går mycket bättre med en blöt.', 'Det finns en vattenpöl i berget till vänster om Alma. Använd trasan med den.'];
     if (!f.baksida) return ['k4', 'Tavelbiten har en baksida. Den är täckt av gammal fisk.', 'Använd den blöta trasan med tavelbiten i ryggsäcken.'];
-    if (!f.ren) return ['k5', 'Greven skrev om kalk och alun. Finns det något ställe där man ser hela berget?', 'Högst upp i tornet står en kikare. Den är smutsig.', 'Använd den blöta trasan med kikaren.'];
-    return f.vetLager ? ['k6b', 'Kalken är ljus och alunet är svart.', 'Använd kikaren, titta ner i stenbrottet och välj "Mellan det ljusa och det svarta".'] : ['k6', '"Där kalken vilar på alunet." Vilken färg har de?', 'Titta på bergsmodellen på tornets bottenvåning.'];
+    if (!f.ren) return ['k5', 'Greven skrev om kalk och alun. Finns det något ställe där man ser rakt in i berget?', 'Högst upp i tornet står en kikare. Den är smutsig.', 'Använd den blöta trasan med kikaren.'];
+    return f.vetLager ? ['k6b', 'Titta på skissen här i boken. Vilken färg har kalken, och vilken färg har alunet?', 'Kalken är ljus och alunet är svart. Blomman växer precis där de möts.', 'Använd kikaren, titta ner i stenbrottet och tryck på skarven där det ljusa ligger på det svarta.'] : ['k6', '"Där kalken vilar på alunet." Vilken färg har de?', 'Titta på bergsmodellen på tornets bottenvåning.'];
   };
   const spegel = f => ['k10', 'Du behöver nyckeln från skatan. Hon sitter högst upp i tornet.', 'Skatan älskar att se sig själv. Har du något som är blankt nog att spegla sig i?', 'Använd silverskeden med skatan högst upp i tornet.'];
   STORY.om += ' Kinnekulles utsiktstorn är 19 meter högt och byggdes 1892. Berget har verkligen fem lager: sandsten, alunskiffer, kalksten, lerskiffer och diabas. Skator kan känna igen sig själva i en spegel. Gamla rådhuset i Lidköping flyttades dit från Kållandsö av greve Magnus Gabriel på 1670-talet. Kartorna är ritade efter verklighetens kustlinjer, med underlag från OpenStreetMaps bidragsgivare. Den blå blomman med sex kronblad är däremot påhittad. Tror vi.';

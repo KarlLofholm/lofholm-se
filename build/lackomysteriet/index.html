@@ -1435,14 +1435,17 @@ const ART = (() => {
     for (let i = 0; i < 9; i++) { const x = 134 + i * 11; b.fillStyle = '#e8c49c'; b.fill(P2(`M${x} 30.4Q${x + 2} 28 ${x + 4} 29.4L${x + 8} 31.4L${x + 4} 31.6Q${x + 1} 32.4 ${x} 30.4Z`)); }
     const lt = light(L, [[0, '#6c5c60'], [0.6, '#7c6a68'], [1, '#70605e']], [{ x: 92, y: 74, r: 130, c: '#fff4dc', a: 0.75 }, { x: 260, y: 70, r: 130, c: '#fff4dc', a: 0.75 }, { x: 130, y: 156, r: 170, c: '#ffe8c0', a: 0.45, sy: 0.4 }]); g.drawImage(lt.img, 0, 0);
     ell(g, 92, 74, 34, 34, '#fdf6e4'); glow(g, 92, 74, 34, '#ffffff', 0.5); for (let i = 0; i < 12; i++) { const a = i * 0.5236; line(g, 92 + Math.sin(a) * 27, 74 - Math.cos(a) * 27, 92 + Math.sin(a) * 32, 74 - Math.cos(a) * 32, '#8a7c74', i % 3 ? 1.4 : 2.6); } g.strokeStyle = '#c8bcae'; g.lineWidth = 1; g.beginPath(); g.arc(92, 74, 25, 0, 7); g.stroke();
-    g.save(); g.beginPath(); g.rect(240, 46, 42, 46); g.clip(); dag(g, 320, 62, rnd(12)); husrad(g, rnd(8), 232, 292, 84); lind(g, rnd(3), 236, 290, 92); g.restore(); rect(g, 260, 46, 2, 46, '#e8dfd0'); rect(g, 240, 68, 42, 2, '#e8dfd0');
+    g.save(); g.beginPath(); g.rect(240, 46, 42, 46); g.clip(); dag(g, 320, 62, rnd(12)); husrad(g, rnd(8), 232, 292, 72); [[244, 71], [252, 72], [271, 71], [279, 72]].forEach(([x, y]) => leaves(g, x, y, 5, 3, 24, R, ['#a8cc64', '#84b04e', '#5f9044']));
+    /* Torget långt där nere: stenar, stånd, folk och tornets långa skugga */
+    rect(g, 240, 74, 42, 20, '#d0a898'); for (let y = 75; y < 93; y += 3) for (let x = 240 + (y % 2) * 2; x < 282; x += 5) rect(g, x, y, 4, 2, mix('#d8b4a4', '#b88c80', R() * 0.7)); g.globalAlpha = 0.45; poly(g, [[246, 93], [256, 93], [270, 79], [267, 77]], '#2c2040'); g.globalAlpha = 1;
+    [[242, 78, '#e2557a'], [272, 82, '#4a8ad0'], [258, 76, '#5fa050']].forEach(([x, y, c]) => { rect(g, x, y + 3, 9, 3, '#8a5c40'); for (let i = 0; i < 9; i += 2) { rect(g, x + i, y, 2, 3, i % 4 ? '#fdf8f0' : c); } }); [[254, 85, '#3c62bc'], [263, 88, '#c8443c'], [276, 90, '#f0c44c'], [244, 87, '#4f9a5c'], [268, 85, '#7a5aa0']].forEach(([x, y, c]) => { rect(g, x, y, 1, 1, '#f0c8a0'); rect(g, x, y + 1, 1, 2, c); }); g.restore(); rect(g, 260, 46, 2, 46, '#e8dfd0'); rect(g, 240, 68, 42, 2, '#e8dfd0');
     /* Vaktmästarens lapp på väggen */
     g.save(); g.translate(195, 66); g.rotate(-0.07); g.globalAlpha = 0.45; rect(g, -13, -14, 30, 34, '#1c1018'); g.globalAlpha = 1; poly(g, [[-15, -17], [14, -17], [14, 11], [8, 17], [-15, 17]], '#fff2a8'); rect(g, -15, -17, 29, 5, '#ffe27a'); poly(g, [[14, 11], [8, 11], [8, 17]], '#d8b850'); [[-11, 19], [-11, 14], [-11, 20], [-11, 12]].forEach(([x, w], i) => { const y = -7 + i * 5.4; for (let k = 0; k < w - 1; k += 2.2) line(g, x + k, y + (k % 4.4 ? 0.9 : -0.5), x + k + 1.7, y + (k % 4.4 ? -0.5 : 0.9), '#3a3a78', 1.3); }); ell(g, 0, -16, 3, 3, '#8a1c2c'); ell(g, -0.4, -16.6, 2.3, 2.3, '#f0445c'); rect(g, -1.4, -18, 1.2, 1.2, '#ffd0d4'); g.restore();
     /* Trappluckan ner till höger */
     poly(g, [[276, 150], [322, 150], [322, 172], [266, 172]], '#1a0e10'); for (let i = 0; i < 4; i++) { rect(g, 276 - i * 2.2, 153 + i * 4.8, 50, 2.6, mix('#d8a878', '#3c2420', i / 4.6)); rect(g, 276 - i * 2.2, 155.6 + i * 4.8, 50, 1, '#120a0c'); }
     [[274, 108, 43]].forEach(([x, y, h]) => { rect(g, x - 1.6, y, 4, h, '#6a4030'); rect(g, x - 1.6, y, 1.4, h, '#d09870'); ell(g, x + 0.4, y - 1, 3, 3, '#d09870'); }); line(g, 275, 111, 322, 111, '#b87c58', 3); line(g, 275, 110, 322, 110, '#e8b48c', 1); line(g, 275, 130, 322, 130, '#8a5a44', 2); [288, 302, 316].forEach(x => rect(g, x, 112, 1.8, 38, '#8a5a44'));
-    /* Boet i hörnet av fönsterbrädan */
-    const T = mk(W, H), t = ctxOf(T); 
+    if (f.rent) { g.save(); g.translate(246, 92.6); g.rotate(-0.1); ell(g, 0, 0, 7, 1.5, '#22283c'); ell(g, 2.4, -0.3, 3.6, 0.9, '#f4f4f8'); line(g, -9, 0.4, 7, -0.4, '#58c4b8', 0.7); g.restore(); }
+    const T = mk(W, H), t = ctxOf(T);
     /* Urverkets stativ */
     t.globalAlpha = 0.4; rect(t, 126, 149, 76, 4, '#201418'); t.globalAlpha = 1; [[130, 96], [194, 96]].forEach(([x, y]) => { rect(t, x, y, 5, 54, '#4a5064'); rect(t, x, y, 1.4, 54, '#8a92aa'); }); rect(t, 126, 94, 77, 5, '#5a6078'); rect(t, 126, 94, 77, 1.2, '#a0a8c0'); rect(t, 128, 134, 73, 4, '#4a5064'); rect(t, 160, 74, 4, 22, '#c9a04c'); line(t, 162, 76, 128, 74, '#c9a04c', 2.4);
     if (!f.rent) { line(t, 158, 104, 176, 124, '#5a4030', 2.2); line(t, 166, 112, 174, 108, '#5a4030', 1.4); line(t, 162, 109, 159, 116, '#5a4030', 1.2); leaves(t, 176, 107, 3, 2, 6, R, ['#7a6a44', '#94804c']); }
@@ -3610,8 +3613,8 @@ const STORY = (() => {
   R.urverk = {
     w: 320, band: [154, 174, 24, 300], song: 'urverk', bright: 1.35, key: f => String(!!f.rent), paint: f => ART.urverk(f),
     under(g, T, f) {
-      const m = klockan(f); g.save(); g.translate(184, 0); g.scale(-1, 1); ART.visare(g, 92, 74, 29, m >= 60 ? 3 : 2, m % 60); g.restore(); draw(g, ART.boS(0), 240, 72);
-      px(g, 256, 74, 2, 2, '#4a78d8'); px(g, 266, 75, 2, 2, '#4a78d8'); px(g, 262, 73, 2, 1, '#6fa0f0'); for (let i = 0; i < 10; i++) { const t = (T * 0.035 + i * 0.1) % 1; g.globalAlpha = 0.6; px(g, 250 - t * 100 + Math.sin(T * 0.6 + i) * 6, 60 + t * 70 + (i % 4) * 8, 1, 1, '#fff4d4'); } g.globalAlpha = 1;
+      const m = klockan(f); g.save(); g.translate(184, 0); g.scale(-1, 1); ART.visare(g, 92, 74, 29, m >= 60 ? 3 : 2, m % 60); g.restore();
+      for (let i = 0; i < 10; i++) { const t = (T * 0.035 + i * 0.1) % 1; g.globalAlpha = 0.6; px(g, 250 - t * 100 + Math.sin(T * 0.6 + i) * 6, 60 + t * 70 + (i % 4) * 8, 1, 1, '#fff4d4'); } g.globalAlpha = 1;
     },
     props: f => [[150.5, (g, T) => { const n = f.rent ? Math.floor(T * 5) % 8 : 0; draw(g, ART.kuggeS(15, n), 139, 97); draw(g, ART.kuggeS(10, f.rent ? 7 - n : 0), 168, 110); if (!f.rent) { for (let i = 0; i < 18; i++) px(g, 162 + i, 104 + Math.round(i * 0.9), 3, 2, i % 3 ? '#4c3428' : '#8a6248'); px(g, 172, 106, 7, 2, '#5c4030'); px(g, 178, 104, 4, 3, '#8a9a54'); px(g, 166, 114, 2, 6, '#5c4030'); } }]],
     hots: [
@@ -3619,8 +3622,7 @@ const STORY = (() => {
       { id: 'kugg', glimt: [170, 108], n: 'urverket', r: [126, 94, 77, 56], w: [164, 160, 'back'], def: 'anvand', look: () => F().rent ? 'Kugg i kugg i kugg. Det låter som någon som äter knäckebröd i takt.' : 'Urverket står stilla. Det sitter en kvist fastklämd mellan kugghjulen. Långt, långt in.' },
       { id: 'lapp4', glimt: [206, 55], n: 'lappen på väggen', r: [174, 45, 40, 44], w: [194, 159, 'back'] },
       { id: 'balk4', n: 'ristningarna', r: [132, 24, 102, 11], w: [182, 157, 'back'] },
-      { id: 'bo4', glimt: [262, 76], n: 'skatboet', r: [240, 70, 42, 22], w: [258, 157, 'back'] },
-      { id: 'fonster4', glimt: [250, 54], n: 'fönstret', r: [234, 40, 54, 30], w: [258, 157, 'back'], def: 'anvand', look: 'Härifrån ser man hela torget. Folk ser ut som knappnålar. Glenn låter fortfarande som Glenn.' },
+      { id: 'fonster4', glimt: [261, 72], n: 'fönstret mot torget', r: [228, 38, 66, 62], w: [258, 157, 'back'], def: 'anvand', gang: 'Titta ut över torget', look: 'Härifrån ser man hela torget. Folk ser ut som knappnålar. Glenn låter fortfarande som Glenn.' },
       { id: 'u4_ner', glimt: [300, 150], n: 'trappan ner', r: [266, 106, 54, 66], w: [296, 163, 'h'], def: 'ga', gang: 'Gå ner', look: 'Trappan ner. Mina ben jublar tyst.' }
     ]
   };
@@ -3820,12 +3822,11 @@ const STORY = (() => {
     'anvand:silversked+kugg': () => me('Kents sked mellan kugghjulen? Då får han tillbaka en gaffel.'), 'anvand:guldnyckel+kugg': () => me('Den nyckeln har varit med om tillräckligt.'),
     'anvand:fjader+kugg': async () => {
       if (F().rent) return me('Klockan går. Den är inte kittlig längre.'); await me('Fjädern! Jag har burit på den sedan Läckö. Lång, smal och lätt ...'); await G.reach(700); SND.fx('snitt'); await wait(400); F().rent = 1; tid = 0; G.drop('fjader'); SND.fx('klick'); await wait(300); SND.fx('klick');
-      await both(['hero', 'Där lossnade den! En kvist från ett skatbo!'], ['narr', 'Tick. Tack. Tick. Tack.'], ['hero', 'Klockan går! Jag lägger fjädern i boet, så får den vara hemma igen.'], ['hero', 'Tolv minuter i tre. Precis som min egen klocka! Den här hade stannat på rätt tid. Fast fel dag.']);
+      await both(['hero', 'Där lossnade den! En kvist. Den som tappade den var nog svartvit.'], ['hero', 'Och titta! Det sitter ett blått kronblad på den. Och ett frö!'], ['hero', 'Skator gömmer ju saker, och sedan glömmer de var.'], ['hero', 'Så DET är så blomman har klarat sig i trehundra år! Någon har planterat den! Med näbben!'], ['narr', 'Tick. Tack. Tick. Tack.'], ['hero', 'Klockan går! Fjädern får ligga på fönsterbrädan, om någon saknar den.'], ['hero', 'Tolv minuter i tre. Precis som min egen klocka! Den här hade stannat på rätt tid. Fast fel dag.']);
       if (F().hel) { await wait(300); await skuggan(); } else await me('Snart tre, alltså. Undrar om det är viktigt.');
     },
     'titta:lapp4': async () => { await both(['hero', 'En handskriven lapp: "Klockan går inte. Den vilar benen. Hälsningar, vaktmästaren."']); if (F().rent) await me('Den lappen är lite gammal nu.'); await lar('k3'); }, 'anvand:lapp4': () => on['titta:lapp4'](),
     'titta:balk4': async () => { F().ristat = 1; await both(['hero', 'Någon har ristat små skator i bjälken. En lång rad. Vid den första står det "1680".'], ['hero', 'Och vid den sista är träet alldeles nytt.'], ['hero', 'Det är som när man mäter barn på en dörrkarm. Fast med skator.']); }, 'anvand:balk4': () => me('Jag stryker med fingret över den sista. Den liknar någon jag känner.'),
-    'titta:bo4': async () => { F().boSett = 1; await both(['hero', 'Ett skatbo! Fodrat med ... blå kronblad. Sex stycken på varje.'], ['hero', 'Det ligger frön här också. Skator gömmer ju saker, och sedan glömmer de var.'], ['hero', 'Så DET är så blomman har klarat sig i trehundra år! Någon har planterat den! Med näbben!']); }, 'anvand:bo4': () => me('Jag rör ingenting. Det här är någons barndomshem.'),
     'anvand:fonster4': async () => { if (!F().hel) return me('Tornets skugga ligger som ett långt finger över torget. Den pekar på något. Men på vad? Och när?'); if (!F().rent) return both(['hero', 'Där är skuggan, med Justitias svärd längst ut! Men den flyttar sig hela tiden.'], ['hero', '"När klockan är TRE", stod det. Men klockan här har stannat. Jag måste få igång den.']); if (F().skugga) return me('Skuggan har flyttat sig vidare. Men jag vet var den pekade. På Glenns vagn.'); await skuggan(); },
 
     /* Rörstrand */

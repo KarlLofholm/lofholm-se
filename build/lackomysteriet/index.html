@@ -2528,13 +2528,15 @@ const GAME = (() => {
     put('Läckö', 48, 38); put('mysteriet', 33, 63);
     const s = ART.mk(w, h), z = s.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(c, 0, 0, w * 2, h * 2, 0, 0, w, h); z.clearRect(0, 0, w, h); const m = ART.mk(w * 2, h * 2); m.getContext('2d').drawImage(c, 0, 0, w * 2, h * 2); z.drawImage(m, 0, 0, w, h); ART.quantize(s, ['#fff3b8', '#ffe07a', '#ffc648', '#e59a34', '#b8652a', '#7a3420', '#3c1a24', '#1a0c1c'].map(ART.hex), 0, 10); return logoC = s;
   }
+  /* Den som har klarat en del ska alltid vidare till nästa, aldrig tillbaka in i den gamla */
+  const nastaDel = f => f.slut3 ? !f.del4 && 'del4' : f.slut2 ? !f.del3 && 'del3' : f.slut && !f.del2 && 'del2';
   async function titel(sv) {
     era++; pausSkip = null; pek = null; skakT = 0; if (speech) speech.end(); mode = 'titel'; busy = 0; fade = fadeTo = 0; item = null; popup(null); $('val').hidden = true; $('val').replaceChildren(); (ST.nollstall || []).forEach(f => f()); hero = null; actors = []; $('panel').hidden = true; $('tools').hidden = true; talkEl.textContent = ''; setRoom('titel');
     const el = $('titel'); el.replaceChildren(); el.hidden = false;
     const lc = ART.mk(150, 74); lc.getContext('2d').drawImage(logo(), 0, 0); lc.setAttribute('role', 'img'); lc.setAttribute('aria-label', 'Läckömysteriet'); lc.style.cssText = 'image-rendering:pixelated;width:min(100%,330px,58vh);margin-bottom:auto'; if (stage.clientWidth > 700) lc.style.alignSelf = 'flex-end'; el.append(lc);
     const start = (o, ny) => { SND.boot(); const v = i.value.trim().slice(0, 14) || 'Dalf'; S = o || fresh(v, sv); S.name = v; stabil = o ? JSON.stringify(o) : null; SND.on = S.opt.ljud; el.hidden = true; $('panel').hidden = false; $('tools').hidden = false; stage.style.background = ''; mode = 'spel'; $('inv').dataset.k = 'x'; /^del/.test(ny) ? run(ST[ny]) : ny ? intro() : (setRoom(S.room, S.x, S.y), ui(), save()); };
     const l = E('label', '', 'Vad heter detektiven?'), i = E('input'); i.id = 'namn'; i.maxLength = 14; i.autocomplete = 'off'; i.value = sv ? sv.name : (S && S.name) || 'Dalf'; l.append(i); el.append(l);
-    if (sv) { const nasta = sv.f.slut3 ? !sv.f.del4 && 'del4' : sv.f.slut2 ? !sv.f.del3 && 'del3' : sv.f.slut && !sv.f.del2 && 'del2'; el.append(B(nasta ? 'Fortsätt till ' + { del2: 'Spiken', del3: 'Kinnekulle', del4: 'Lidköping' }[nasta] : 'Fortsätt', 'knapp', () => start(sv, nasta))); let sure = false; const nb = B('Börja om från början', 'knapp lugn', () => { if (!sure) { sure = true; nb.textContent = 'Säkert? Tryck igen'; return; } start(null, true); }); el.append(nb); } else el.append(B('Starta äventyret', 'knapp', () => start(null, true)));
+    if (sv) { const nasta = nastaDel(sv.f); el.append(B(nasta ? 'Fortsätt till ' + { del2: 'Spiken', del3: 'Kinnekulle', del4: 'Lidköping' }[nasta] : 'Fortsätt', 'knapp', () => start(sv, nasta))); let sure = false; const nb = B('Börja om från början', 'knapp lugn', () => { if (!sure) { sure = true; nb.textContent = 'Säkert? Tryck igen'; return; } start(null, true); }); el.append(nb); } else el.append(B('Starta äventyret', 'knapp', () => start(null, true)));
     /* Genvägarna syns när man har klarat delen före och börjat om, eller när hela spelet är klart */
     const hopp = ['två', 'tre', 'fyra'].map((n, k) => [k + 2, n]).filter(([d]) => klarat(sv) >= d - 1 && (sv.f.slut4 || !sv.f['slut' + (d > 2 ? d - 1 : '')]));
     if (hopp.length) { const r = E('div', 'hopp'); r.append(E('span', '', 'Hoppa till del')); hopp.forEach(([d, n]) => { const b = B(String(d), 'knapp lugn', () => start(null, 'del' + d)); b.setAttribute('aria-label', 'Hoppa till del ' + n); r.append(b); }); el.append(r); }
@@ -2592,7 +2594,7 @@ const GAME = (() => {
     take(id, quiet) { if (!has(id)) S.inv.push(id); if (!quiet) SND.fx('ta'); ui(); }, drop(id) { S.inv = S.inv.filter(i => i !== id); ui(); }, titel: () => titel(readLocal()), save, punkt, box, closeBox, E, B, readLocal,
     async start() {
       ST = STORY; try { await Promise.race([Promise.all([document.fonts.load('20px "Jersey 20"'), document.fonts.load('700 40px "Grenze Gotisch"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
-      const boot = d => { const o = d && okSave(d.S); if (o && d.spel) { S = o; stabil = JSON.stringify(o); mode = 'spel'; SND.on = S.opt.ljud; $('titel').hidden = true; S.f.intro ? (setRoom(S.room, S.x, S.y), ui()) : intro(); } else titel(readLocal()); };
+      const boot = d => { const o = d && okSave(d.S); if (o && nastaDel(o.f)) titel(o); else if (o && d.spel) { S = o; stabil = JSON.stringify(o); mode = 'spel'; SND.on = S.opt.ljud; $('titel').hidden = true; S.f.intro ? (setRoom(S.room, S.x, S.y), ui()) : intro(); } else titel(readLocal()); };
       const h = window.claude && window.claude.hot; try { h && h.snapshot && h.snapshot(() => ({ S: stabil ? JSON.parse(stabil) : S, spel: mode === 'spel' })); } catch (e) { }
       if (h && h.ready) h.ready(boot); else boot((h && h.data) || {});
       requestAnimationFrame(frame); cloud();
@@ -2961,8 +2963,8 @@ const STORY = (() => {
     await wait(300); await say('narr', 'Ingen av dem märkte att greven på tavlan följde dem med blicken.');
     await visaKarta([[226, 80], [217, 87], [203, 84], [198, 72], [201, 60], [207, 53]], 209, 46, 'on');
     S.f.slut = 1; G.punkt(); await say('narr', 'Slut på del ett. I del två: Spiken, en dragspelande fiskare och en mycket hög mast.');
-    const v = await G.choose([{ t: 'Vidare till Spiken', id: 'z' }, { t: 'Till startbilden', id: 'x' }, { t: 'Stanna i tornrummet och titta runt', id: 'y' }]);
-    if (v.id === 'z') return STORY.del2(); await G.go('torn', 200, 160, 'front'); if (v.id === 'x') setTimeout(G.titel, 50);
+    const v = await G.choose([{ t: 'Vidare till Spiken', id: 'z' }, { t: 'Ta en paus. Spelet är sparat.', id: 'x' }]);
+    if (v.id === 'z') return STORY.del2(); setTimeout(G.titel, 50);
   }
 
   /* ---------- Detektivboken: uppdrag och ledtrådar. Bara sådant man redan har fått veta. ---------- */
@@ -3280,9 +3282,9 @@ const STORY = (() => {
     await say('narr', 'Samtidigt, i ett tornrum på Läckö slott, log en greve i en förgylld ram. Ingen såg det. Utom du.');
     await visaKarta([[151, 21], [166, 27], [174, 46], [184, 64], [195, 78], [208, 86], [220, 86]], 226, 88); F().slut2 = 1; G.punkt();
     await say('narr', 'Slut på del två. I del tre: Kinnekulle, ett torn med utsikt åt alla håll och en blomma som inte borde finnas.');
-    const v = await G.choose([{ t: 'Vidare till Kinnekulle', id: 'z' }, { t: 'Till startbilden', id: 'x' }, { t: 'Stanna i Spiken och titta runt', id: 'y' }]);
+    const v = await G.choose([{ t: 'Vidare till Kinnekulle', id: 'z' }, { t: 'Ta en paus. Spelet är sparat.', id: 'x' }]);
     if (v.id === 'z') return STORY.del3();
-    await G.go('hamn', 222, 162, 'front'); if (v.id === 'x') setTimeout(G.titel, 50);
+    setTimeout(G.titel, 50);
   }
 
   /* ---------- Ankomsten ---------- */
@@ -3695,9 +3697,9 @@ const STORY = (() => {
     await say('narr', 'Samtidigt, i ett tornrum på Läckö slott, höll en greve i en förgylld ram tummarna. Det hade han inte gjort när han målades.');
     await visaKarta([[222, 90], [205, 98], [198, 116], [190, 138], [186, 158], [174, 167], [156, 166], [138, 160]], 128, 160); F().slut3 = 1; G.punkt();
     await say('narr', 'Slut på del tre. I del fyra: Lidköping, ett rött hus som har flyttat en gång och en halv tallrik som vill bli hel.');
-    const v = await G.choose([{ t: 'Vidare till Lidköping', id: 'z' }, { t: 'Till startbilden', id: 'x' }, { t: 'Stanna på Kinnekulle och titta runt', id: 'y' }]);
+    const v = await G.choose([{ t: 'Vidare till Lidköping', id: 'z' }, { t: 'Ta en paus. Spelet är sparat.', id: 'x' }]);
     if (v.id === 'z') return STORY.del4();
-    await G.go('brott', 158, 164, 'front'); if (v.id === 'x') setTimeout(G.titel, 50);
+    setTimeout(G.titel, 50);
   }
 
   /* ---------- Ankomsten ---------- */

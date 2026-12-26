@@ -468,12 +468,24 @@ const ART = (() => {
     ell(b, 150, 158, 84, 15, '#5a2238'); ell(b, 150, 157.4, 80, 13.4, '#c9a04c'); ell(b, 150, 157.4, 77, 12.4, '#8c2f46'); ell(b, 150, 157.4, 52, 8, '#c9a04c'); ell(b, 150, 157.4, 49.5, 7.2, '#34407a'); for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283; ell(b, 150 + Math.cos(a) * 65, 157.4 + Math.sin(a) * 10.2, 2.4, 1.1, '#e0bd6c'); }
     /* Trappan ner */
     stones(b, 4, 52, 44, 80, R, '#9a8f86', '#554c58', '#c6bba9', 9, 11); arch(b, 10, 60, 32, 74); b.fillStyle = grad(b, 0, 60, 0, 134, [[0, '#0c0a18'], [1, '#1e1830']]); b.fill(); for (let i = 0; i < 4; i++) rect(b, 12 + i * 2.6, 130 - i * 7, 28 - i * 5, 3, mix('#8a7f88', '#1c162c', 0.2 + i * 0.2));
-    /* Tavlan: greven */
-    rect(b, 92, 26, 46, 58, '#5e3c18'); rect(b, 94, 28, 42, 54, '#d8a83e'); rect(b, 95, 29, 40, 52, '#f2d27a'); rect(b, 97, 31, 36, 48, '#a97a28'); rect(b, 99, 33, 32, 44, '#2f2226');
-    b.save(); b.beginPath(); b.rect(99, 33, 32, 44); b.clip(); b.fillStyle = grad(b, 99, 33, 131, 77, [[0, '#4a3830'], [1, '#1c1420']]); b.fillRect(99, 33, 32, 44);
-    ell(b, 115, 74, 17, 16, '#5a1f30'); ell(b, 111, 72, 12, 13, '#8a2c40'); ell(b, 115, 50, 11, 12, '#4a2e22'); ell(b, 106, 57, 5, 8, '#5c3a28'); ell(b, 124, 57, 5, 8, '#3a241e'); ell(b, 115, 51, 6, 8, '#e2b48c'); ell(b, 117, 52, 4, 7, '#c8946e'); ell(b, 114, 50.4, 4.6, 6.6, '#eec39c'); poly(b, [[108, 60], [122, 60], [119, 67], [115, 69], [111, 67]], '#f4eee0'); rect(b, 111, 54, 8, 1.2, '#4a2a20'); rect(b, 113.5, 57, 3, 1, '#a0503c'); rect(b, 111, 46, 3, 1, '#4a2a20'); rect(b, 116, 46, 3, 1, '#4a2a20');
-    ell(b, 124, 72, 3, 2.4, '#eec39c'); line(b, 124, 72, 128, 77, '#f6cf5a', 1.4); b.restore();
-    rect(b, 104, 84, 22, 6, '#c9a04c'); rect(b, 106, 86, 18, 1, '#5e3c18');
+    /* Tavlan: greven. Nedre högra hörnet är avsågat, ram och allt, tills biten är tillbaka */
+    { const vagg = mk(W, H); ctxOf(vagg).drawImage(L, 0, 0);
+      rect(b, 82, 22, 64, 58, '#5e3c18'); rect(b, 84, 24, 60, 54, '#d8a83e'); rect(b, 85, 25, 58, 52, '#f2d27a'); rect(b, 87, 27, 54, 48, '#a97a28'); rect(b, 89, 29, 50, 44, '#2f2226');
+      b.save(); b.beginPath(); b.rect(89, 29, 50, 44); b.clip(); b.fillStyle = grad(b, 0, 29, 0, 49, [[0, '#34304e'], [1, '#5c5470']]); b.fillRect(89, 29, 50, 44); ell(b, 131, 37, 9, 1.8, '#6d6484'); ell(b, 122, 42, 7, 1.4, '#6d6484');
+      if (ART.bitBild) b.drawImage(ART.bitBild(), 111, 49);
+      poly(b, [[89, 29], [121, 29], [118, 38], [113, 47], [110, 73], [89, 73]], '#4a3830'); poly(b, [[89, 29], [111, 29], [108, 40], [105, 73], [89, 73]], '#2c2028'); line(b, 120, 29, 112, 48, '#6e5444', 1);
+      ell(b, 102, 71, 13, 16, '#5a1f30'); ell(b, 99, 69, 10, 13, '#8a2c40'); ell(b, 102, 46, 11, 12, '#4a2e22'); ell(b, 93, 53, 5, 8, '#5c3a28'); ell(b, 111, 53, 4.4, 7, '#3a241e');
+      poly(b, [[104, 57], [114, 56], [114, 65], [106, 69]], '#8a2c40'); line(b, 105, 57.4, 114, 56.6, '#b0465a', 1.2);
+      ell(b, 102, 47, 6, 8, '#e2b48c'); ell(b, 104, 48, 4, 7, '#c8946e'); ell(b, 101, 46.4, 4.6, 6.6, '#eec39c'); poly(b, [[95, 56], [109, 56], [106, 63], [102, 65], [98, 63]], '#f4eee0'); rect(b, 98, 50, 8, 1.2, '#4a2a20'); rect(b, 100.5, 53, 3, 1, '#a0503c'); rect(b, 98, 42, 3, 1, '#4a2a20'); rect(b, 103, 42, 3, 1, '#4a2a20');
+      line(b, 94, 69, 94, 60, '#f6cf5a', 1.5); ell(b, 94, 59, 2.2, 2.2, '#f6cf5a'); rect(b, 93.4, 58.4, 1.2, 1.2, '#5a1f30'); rect(b, 95, 66, 2, 1, '#f6cf5a'); ell(b, 94, 70, 3, 2.4, '#eec39c'); b.restore();
+      if (!f.tavlaHel) {
+        /* Hålet: sågtandat snitt, ljusare vägg där tavlan har hängt och råa träkanter */
+        const sn = [[147, 48]]; for (let x = 143, k = 0; x > 112; x -= 3, k++) sn.push([x, k % 2 ? 48 : 50]); sn.push([110, 49]); for (let y = 52, k = 0; y < 79; y += 3, k++) sn.push([k % 2 ? 110 : 112, y]); sn.push([111, 81], [147, 81]);
+        b.save(); b.beginPath(); sn.forEach((p, k) => k ? b.lineTo(...p) : b.moveTo(...p)); b.closePath(); b.clip(); b.drawImage(vagg, 0, 0); b.fillStyle = 'rgba(255,238,206,.34)'; b.fillRect(108, 46, 38, 34); b.fillStyle = 'rgba(40,24,30,.5)'; b.fillRect(145, 46, 1, 34); b.fillRect(108, 79, 38, 1); b.fillStyle = 'rgba(20,10,20,.42)'; b.fillRect(108, 48, 38, 3); b.fillRect(110, 48, 3, 32); b.restore();
+        b.strokeStyle = '#ffe9bc'; b.lineWidth = 1.2; b.beginPath(); sn.slice(0, -2).forEach((p, k) => k ? b.lineTo(p[0] - 0.4, p[1] - 0.6) : b.moveTo(p[0] - 1, p[1] - 0.6)); b.stroke();
+        [[118, 50, 119, 55], [127, 50, 126, 53], [112, 62, 116, 64]].forEach(q => line(b, ...q, '#d8c8a8', 0.7));
+      } }
+    rect(b, 93, 81, 16, 5, '#c9a04c'); rect(b, 95, 83, 12, 1, '#5e3c18');
     /* Fönsternisch */
     rect(b, 160, 22, 62, 78, '#c8bca9'); arch(b, 164, 24, 54, 74); b.fillStyle = '#8f8478'; b.fill(); rect(b, 158, 96, 66, 6, '#d6cbb7'); rect(b, 158, 101, 66, 2, '#6c6266');
     /* Podium och skrin */
@@ -890,7 +902,7 @@ const ART = (() => {
     /* Skruvstäd, trassel */
     rect(t, 190, 102, 14, 6, '#4d5464'); rect(t, 188, 98, 5, 5, '#6d7688'); rect(t, 200, 98, 5, 5, '#5a6274'); rect(t, 194, 107, 6, 6, '#3c4250'); ell(t, 118, 111, 6, 2.6, '#c9b48c'); ell(t, 118, 110, 4, 1.6, '#8a7452');
     if (!f.knivTagen) { poly(t, [[136, 109], [170, 109], [173, 116], [133, 116]], '#caa070'); rect(t, 133, 116, 40, 2.4, '#7c5636'); for (let i = 0; i < 6; i++) line(t, 140 + i * 5, 110, 143 + i * 4, 115, '#8f6a48', 0.7); poly(t, [[151, 100], [155, 100], [154, 113], [152.4, 113]], '#d8dce8'); rect(t, 150, 88, 6, 12, '#7a3a2c'); rect(t, 150, 88, 2, 12, '#b0644c'); rect(t, 149, 99, 8, 1.6, '#c9a04c'); }
-    else if (!f.tavelbit) { rect(t, 136, 86, 32, 28, '#5e3c18'); rect(t, 138, 88, 28, 24, '#33262c'); t.drawImage(bitBild(), 138, 88); }
+    else if (!f.tavelbit) { bitHorn(t, 136, 86); }
     /* Kräftburar */
     t.globalAlpha = 0.45; ell(t, 46, 148, 40, 4, '#241820'); t.globalAlpha = 1; [[12, 122, 34], [48, 126, 30], [26, 102, 34]].forEach(([x, y, w]) => { rect(t, x, y, w, 20, '#4a5a50'); t.strokeStyle = '#a8c0a4'; t.lineWidth = 0.7; for (let i = 0; i <= w; i += 4) { t.beginPath(); t.moveTo(x + i, y); t.lineTo(x + i, y + 20); t.stroke(); } for (let j = 0; j <= 20; j += 4) { t.beginPath(); t.moveTo(x, y + j); t.lineTo(x + w, y + j); t.stroke(); } t.strokeStyle = '#6b4c38'; t.lineWidth = 1.6; t.strokeRect(x, y, w, 20); ell(t, x + w / 2, y + 10, 4, 5, '#1c1820'); });
     /* Stövlar och metspö */
@@ -904,6 +916,10 @@ const ART = (() => {
     poly(g, [[0, 7], [7, 8], [7, 14], [0, 16]], '#8a2c40'); rect(g, 6, 8, 2.4, 6, '#f4eee0'); poly(g, [[8, 9], [12, 9], [17, 10], [17, 11.4], [12, 11.6], [12, 14], [8, 14]], '#eec39c');
     for (let k = 0; k < 6; k++) ell(g, 20 + Math.cos(k * 1.05) * 2.6, 6 + Math.sin(k * 1.05) * 2.6, 1.6, 1.6, '#4a78d8'); ell(g, 20, 6, 1.4, 1.4, '#ffd24a'); return _bit = c;
   };
+
+  ART.bitBild = bitBild;
+  /* Biten som löst hörn: ram till höger och nedtill, råa sågade kanter till vänster och upptill */
+  const bitHorn = (g, x, y) => { rect(g, x, y, 32, 28, '#5e3c18'); rect(g, x, y, 31, 27, '#d8a83e'); rect(g, x, y, 29, 25, '#a97a28'); g.drawImage(bitBild(), x, y); for (let k = 0; k < 32; k += 2) rect(g, x + k, y - (k % 4 ? 0 : 1), 2, 1, '#ffe9bc'); for (let k = 0; k < 28; k += 2) rect(g, x - (k % 4 ? 0 : 1), y + k, 1, 2, '#ffe9bc'); };
 
   /* ---------- Rum: rökeriet ---------- */
   ART.rokeri = f => {
@@ -971,7 +987,7 @@ const ART = (() => {
     enris: g => { [[-0.5, 0], [0.1, 1], [0.65, 2]].forEach(([a, k]) => { g.save(); g.translate(10, 25); g.rotate(a + 0.35); g.strokeStyle = '#7a5a40'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -20); g.stroke(); for (let i = 0; i < 6; i++) { const y = -6 - i * 2.7, w = 4.6 - i * 0.55; g.lineWidth = 1.5; g.strokeStyle = i % 2 ? '#3f6a56' : '#7fae7c'; g.beginPath(); g.moveTo(-w, y - 3.4); g.lineTo(0, y); g.lineTo(w, y - 3.4); g.stroke(); } if (k) { g.fillStyle = '#5f7ac0'; g.fillRect(-2.4, -10 - k * 3, 2, 2); } g.restore(); }); },
     skinn: g => skinnet(g), lapp: g => skinnet(g, 1), tjara: g => burk(g), tjaravarm: g => burk(g, 1),
     drag: g => skeddrag(g, '#8f7a68', '#54443e', '#a8927c'), dragblank: g => { skeddrag(g, '#eef2fb', '#8d93b0', '#ffffff'); g.fillStyle = '#ffffff'; g.fill(P2('M4 -9L5 -6L8 -5L5 -4L4 -1L3 -4L0 -5L3 -6Z')); },
-    tavelbit: g => { g.fillStyle = '#5e3c18'; g.fillRect(1, 1, 30, 26); g.fillStyle = '#c9963c'; g.fillRect(1, 1, 30, 1); g.fillRect(1, 26, 30, 1); g.fillRect(30, 1, 1, 26); g.drawImage(bitBild(), 2, 2); },
+    tavelbit: g => bitHorn(g, 1, 1),
     silversked: g => { g.translate(16, 14); g.rotate(0.7); part(g, cap(-13, 0, 4, 0, 2.4), ['#eef2fb', '#8d93b0'], 0, -0.8); part(g, el(9, 0, 5.8, 4), ['#eef2fb', '#8d93b0'], -1, -1); part(g, el(9.4, 0.3, 3.6, 2.2), ['#b4bcd4', '#a0a8c4']); }
   };
 })();
@@ -2559,10 +2575,10 @@ const STORY = (() => {
     },
     torn: {
       w: 320, band: [153, 174, 24, 300], song: 'torn', bright: 1.45,
-      key: f => [f.lit, f.fjader].map(Boolean).join(), paint: f => ART.torn({ lit: f.lit, featherTaken: f.fjader }),
+      key: f => [f.lit, f.fjader, f.tavlaHel].map(Boolean).join(), paint: f => ART.torn({ lit: f.lit, featherTaken: f.fjader, tavlaHel: f.tavlaHel }),
       under(g, T, f) {
         twinkle(g, T, [[176, 40], [186, 52], [180, 62], [208, 60]]); glitter(g, T, 200, 6, 80, 94, 6, 14);
-        if (f.lit) { const h = G.hero, d = h ? Math.max(-1, Math.min(1, Math.round((h.x - 115) / 45))) : 0; [[112, 48], [117, 48]].forEach(([x, y]) => { if (T % 7 > 0.2) { px(g, x - 1, y, 3, 2, '#f0dcc0'); px(g, x + d, y, 1, 2, '#1c1018'); } else px(g, x - 1, y + 1, 3, 1, '#5c3424'); }); }
+        if (f.lit) { const h = G.hero, d = h ? Math.max(-1, Math.min(1, Math.round((h.x - 102) / 45))) : 0; [[99, 44], [104, 44]].forEach(([x, y]) => { if (T % 7 > 0.2) { px(g, x - 1, y, 3, 2, '#f0dcc0'); px(g, x + d, y, 1, 2, '#1c1018'); } else px(g, x - 1, y + 1, 3, 1, '#5c3424'); }); }
         else [[232, 24, 3], [70, 60, 2]].forEach(([x, y, s], i) => { if ((T + i * 1.9) % 5 > 0.25) { px(g, x, y, 1, 1, '#ffe07a'); px(g, x + s + 1, y, 1, 1, '#ffe07a'); } });
         for (let i = 0; i < 9; i++) { const t = (T * 0.05 + i * 0.113) % 1; g.globalAlpha = 0.6; px(g, 200 - t * 60 + Math.sin(T * 0.7 + i) * 5, 60 + i * 5 + t * 40, 1, 1, f.lit ? '#ffe2ae' : '#9fb0ff'); } g.globalAlpha = 1;
       },
@@ -2570,7 +2586,7 @@ const STORY = (() => {
       hots: [
         { id: 'morker', n: 'mörkret', r: [58, 26, 92, 114], w: [96, 158, 'back'], when: f => !f.lit, look: 'Mörkt som i en säck. En säck med trappor i.' },
         { id: 'skrin', n: 'skrinet', r: [57, 80, 34, 34], w: [100, 154, 'v'], when: f => f.lit },
-        { id: 'tavla', n: 'tavlan', r: [92, 26, 46, 62], w: [115, 155, 'back'], when: f => f.lit },
+        { id: 'tavla', glimt: [113, 51], n: 'tavlan', r: [82, 22, 64, 60], w: [115, 155, 'back'], when: f => f.lit },
         { id: 'fonster', glimt: [162, 58], n: 'fönstret', r: [156, 22, 71, 66], w: [190, 154, 'back'], ly: 0.3, look: () => F().lit ? 'Vidöppet. Man ser halva Vänern härifrån. Den andra halvan ligger i Värmland och Dalsland, så det gör inget.' : 'Månen lyser in lite grann. Det räcker till att snubbla snyggt.' },
         { id: 'fjader', n: 'fjädern', r: [170, 88, 24, 12], w: [182, 154, 'back'], def: 'plocka', when: f => f.lit && !f.fjader, look: 'Något ligger på fönsterbrädan. En fjäder!' },
         { id: 'spar', n: 'spåren i dammet', r: [99, 130, 73, 13], w: [150, 158, 'back'], when: f => f.lit },
@@ -2720,7 +2736,7 @@ const STORY = (() => {
     'prata:morker': () => both(['hero', 'Är det någon där?'], ['fx', 'syrsor'], ['paus', 1700], ['narr', 'Ingen svarar. Vilket är precis vad någon skulle göra.']),
     'titta:skrin': async () => { F().skrinSett = 1; await both(['hero', 'Skrinet är tomt. I sammeten finns bara en grop, formad som en nyckel.'], ['hero', 'Låset är helt, men det är små repor på kanten. Som om någon har hackat på det.']); await klart(); },
     'oppna:skrin': () => on['titta:skrin'](), 'stang:skrin': () => me('Bättre att låta allt stå som det är. Det här är en brottsplats.'), 'plocka:skrin': () => me('Frida skulle märka det. Hon märker allt utom tjuvar.'),
-    'titta:tavla': async () => { if (!F().tavla) { F().tavla = 1; await both(['hero', 'Greve Magnus Gabriel De la Gardie. Han ser ut som någon som aldrig har burit en matkasse.'], ['hero', 'På tavlan håller han i den gyllene nyckeln. Och han pekar på något ... men det är utanför ramen.']); await me('Konstigt. Det ser ut som om någon har sågat av tavlan.'); F().tavlaSett = 1; } else await both(['hero', 'Jag får en känsla av att ögonen följer mig.'], ['hero', 'Äsch. Det är bara ljuset från lyktan.']); },
+    'titta:tavla': async () => { if (!F().tavla) { F().tavla = 1; await both(['hero', 'Greve Magnus Gabriel De la Gardie. Han ser ut som någon som aldrig har burit en matkasse.'], ['hero', 'I ena handen håller han den gyllene nyckeln. Och med den andra pekar han på ... väggen?']); await me('Vänta. Hela hörnet är borta! Någon har sågat av en bit av tavlan. Mitt i en pekning!'); F().tavlaSett = 1; } else await both(['hero', 'Jag får en känsla av att ögonen följer mig.'], ['hero', 'Äsch. Det är bara ljuset från lyktan. Men hörnet som saknas, det är på riktigt.']); },
     'prata:tavla': () => both(['hero', 'Greven? Såg ni vem som tog nyckeln?'], ['narr', 'Greven tiger. Det har han övat på sedan 1686.'], ['hero', 'Han blinkade! Eller så var det jag.']),
     'plocka:tavla': () => me('Den är större än jag.'), 'dra:tavla': () => me('Bakom tavlan är det ... vägg. Besvikande vanlig vägg. Men det drar kallt från en springa.'), 'putta:tavla': () => on['dra:tavla'](),
     'titta:spar': async () => { F().sparSett = 1; await both(['hero', 'Små spår i dammet. Tre tår framåt, en tå bakåt.'], ['hero', 'Antingen är tjuven en fågel, eller så har den väldigt speciella skor.']); await klart(); },
@@ -3898,8 +3914,8 @@ const STORY = (() => {
     /* Glenn viskar */
     G.focus = 410; SND.play(''); await G.paus(1300); await both(['glenn', 'tack för att ja feck komma.'], ['fx', 'syrsor'], ['paus', 1900], ['hopp', 'ingegard'], ['ingegard', 'Han KAN ju!'], ['paus', 500], ['skaka', 0.7], ['glenn', 'VA SA DU?']); SND.play('fest');
     await both(['hero', 'Nu har alla fått sitt. Alla utom en.']); await say('narr', 'Lite senare, när ingen såg det, smög {n} upp i tornrummet.');
-    await G.go('torn', 170, 160, 'side', true); SND.play('torn'); await G.walk('hero', 128, 157); G.look('back'); await me('Hej, greven. Jag har med mig något som är ditt.'); await G.reach(500); G.drop('tavelbit'); SND.fx('klick');
-    G.addFx(g => { if (G.S.room !== 'torn') return false; g.drawImage(ART.icon('tavelbit'), 134, 42); }); await wait(700); await both(['hero', 'Så. Nu pekar du på något igen.'], ['hero', 'Det är egentligen ohyfsat. Men det klär dig.']);
+    F().tavlaHel = 0; await G.go('torn', 170, 160, 'side', true); SND.play('torn'); await G.walk('hero', 128, 157); G.look('back'); await me('Hej, greven. Jag har med mig något som är ditt.'); await G.reach(500); G.drop('tavelbit'); SND.fx('klick');
+    F().tavlaHel = 1; await wait(900); await both(['hero', 'Så. Nu pekar du på något igen.'], ['hero', 'Det är egentligen ohyfsat. Men det klär dig.']);
     SND.play(''); await wait(2600); await say('greve', 'Tack.', { at: [115, 26] }); await wait(1500); await both(['hero', 'Sa du något?']); await wait(1700); await both(['skata', 'Skrak.'], ['hero', 'Nej. Jag tänkte väl det.']); await wait(900); await say('narr', 'Greven log. Och den här gången såg {n} det också.');
     F().slut4 = 1; Object.assign(G.S, { room: 'fest', x: 100, y: 173 }); G.punkt(); await G.go('slutbild'); SND.play('slut'); SND.fx('fanfar'); await wait(2400); await say('narr', 'Läckömysteriet är löst. Tack för att du spelade, detektiv {n}!'); await G.paus(1100);
     /* Sista ordet får skatan */

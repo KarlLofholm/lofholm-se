@@ -107,6 +107,9 @@ canvas#c{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges
 #titel input{display:block;width:100%;height:48px;margin-top:4px;text-align:center;font-size:25px;background:#0d0a18cc;border:2px solid #6d5a92;color:var(--ljus);user-select:text;-webkit-user-select:text}
 .knapp{min-height:50px;padding:8px 18px;font-size:25px;background:var(--ljus);color:#2a1908;border-bottom:4px solid #a86f1c}
 .knapp:active{transform:translateY(2px);border-bottom-width:2px}
+.gomd{min-height:44px;margin:-4px 0 -8px;font-size:17px;color:#6f5d86}
+.gangar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gangar .knapp{min-height:44px;padding:4px 6px;font-size:19px;line-height:1.05}
+.ruta .del{color:var(--ljus);margin:6px 0 -6px}
 .knapp.lugn{background:#33264a;color:var(--text);border-color:#1a1228}
 .ruta{position:fixed;inset:0;z-index:9;background:#06040ccc;display:grid;place-items:center;padding:16px;overflow:auto}
 .ruta>div{width:min(100%,460px);background:var(--ek);border:3px solid var(--ljus);padding:18px;display:grid;gap:12px}
@@ -2190,12 +2193,12 @@ const GAME = (() => {
   let stabil = null;
   function skriv() { try { localStorage.setItem(KEY, stabil); } catch (e) { } if (doc) { clearTimeout(saveT); saveT = setTimeout(push, 1500); } }
   function save() {
-    if (!S || mode !== 'spel') return;
+    if (!S || S.lon || mode !== 'spel') return;
     if (!busy) { S.t = Date.now(); stabil = JSON.stringify(S); } else { if (!stabil) return; const o = JSON.parse(stabil); o.opt = S.opt; o.t = S.t = Date.now(); stabil = JSON.stringify(o); }
     skriv();
   }
   /* En trygg punkt mitt i en lång scen, till exempel när en del är klar */
-  function punkt() { if (!S || mode !== 'spel') return; S.t = Date.now(); stabil = JSON.stringify(S); skriv(); }
+  function punkt() { if (!S || S.lon || mode !== 'spel') return; S.t = Date.now(); stabil = JSON.stringify(S); skriv(); }
   async function push() { if (!doc || sending || !stabil) return; sending = true; const d = stabil, t = JSON.parse(d).t; try { await doc.set({ data: d, t }); } catch (e) { if (['revoked', 'not_granted', 'invalid_argument'].includes(e && e.code)) doc = null; } sending = false; if (doc && stabil !== d) { clearTimeout(saveT); saveT = setTimeout(push, 1500); } }
   /* Hjälper äldre sparningar som hann fastna mitt i en scen */
   /* Äldre sparningar: en figur har bytt namn, så nycklarna översätts */
@@ -2522,8 +2525,24 @@ const GAME = (() => {
       d.append(E('p', 'liten', ST.om));
       if (mode === 'spel') d.append(B('Till startbilden', 'knapp lugn', () => { closeBox(); save(); titel(readLocal()); }));
       d.append(B('Tillbaka', 'knapp', closeBox));
+      if (mode !== 'spel') return;
+      if (S.lon) d.append(B('Lönngången', 'gomd', lonngang)); else { let n = 0; const g = B('Här finns inget att se', 'gomd', () => { if (++n > 2) return lonngang(); g.textContent = n > 1 ? 'Okej då. En gång till.' : 'Nej, inget här heller'; }); d.append(g); }
     });
   }
+  /* Den gömda genvägen. Ett hopp sparas aldrig, så det riktiga spelet ligger kvar orört på startbilden. */
+  function lonngang() {
+    box(d => {
+      d.append(E('h2', '', 'Lönngången'), E('p', 'liten', 'Hoppa vart du vill. Ditt sparade spel rörs inte, och inget sparas efter ett hopp. Gå till startbilden för att komma tillbaka till ditt eget spel.'));
+      LONNGANG.forEach(([t, l]) => { const r = E('div', 'gangar'); l.forEach(x => r.append(B(x[0], 'knapp lugn', () => hoppa(x)))); d.append(E('p', 'del', t), r); });
+      d.append(B('Tillbaka', 'knapp', closeBox)); d.parentNode.scrollTop = 0;
+    });
+  }
+  function hoppa([, rum, x, y, fl, inv, ny]) {
+    const namn = S.name, opt = S.opt; closeBox(); titel(null);
+    const o = Object.assign(fresh(namn, { opt }), { lon: 1, room: rum, x, y, inv: inv.split(' ').filter(Boolean) }); fl.split(' ').filter(Boolean).forEach(k => { const [n, v] = k.split('='); o.f[n] = v ? +v : 1; });
+    borja(o, ny);
+  }
+  function borja(o, ny, sparat) { S = o; stabil = sparat ? JSON.stringify(sparat) : null; SND.on = S.opt.ljud; $('titel').hidden = true; $('panel').hidden = false; $('tools').hidden = false; stage.style.background = ''; mode = 'spel'; $('inv').dataset.k = 'x'; /^del/.test(ny) ? run(ST[ny]) : ny ? intro() : (setRoom(S.room, S.x, S.y), ui(), save()); }
 
   /* ---------- Titelbild ---------- */
   let logoC = null;
@@ -2536,10 +2555,11 @@ const GAME = (() => {
   /* Den som har klarat en del ska alltid vidare till nästa, aldrig tillbaka in i den gamla */
   const nastaDel = f => f.slut3 ? !f.del4 && 'del4' : f.slut2 ? !f.del3 && 'del3' : f.slut && !f.del2 && 'del2';
   async function titel(sv) {
+    if (S && S.lon) { S = null; stabil = null; }
     era++; pausSkip = null; pek = null; skakT = 0; if (speech) speech.end(); mode = 'titel'; busy = 0; fade = fadeTo = 0; item = null; popup(null); $('val').hidden = true; $('val').replaceChildren(); (ST.nollstall || []).forEach(f => f()); hero = null; actors = []; $('panel').hidden = true; $('tools').hidden = true; talkEl.textContent = ''; setRoom('titel');
     const el = $('titel'); el.replaceChildren(); el.hidden = false;
     const lc = ART.mk(150, 74); lc.getContext('2d').drawImage(logo(), 0, 0); lc.setAttribute('role', 'img'); lc.setAttribute('aria-label', 'Läckömysteriet'); lc.style.cssText = 'image-rendering:pixelated;width:min(100%,330px,58vh);margin-bottom:auto'; if (stage.clientWidth > 700) lc.style.alignSelf = 'flex-end'; el.append(lc);
-    const start = (o, ny) => { SND.boot(); const v = i.value.trim().slice(0, 14) || 'Dalf'; S = o || fresh(v, sv); S.name = v; stabil = o ? JSON.stringify(o) : null; SND.on = S.opt.ljud; el.hidden = true; $('panel').hidden = false; $('tools').hidden = false; stage.style.background = ''; mode = 'spel'; $('inv').dataset.k = 'x'; /^del/.test(ny) ? run(ST[ny]) : ny ? intro() : (setRoom(S.room, S.x, S.y), ui(), save()); };
+    const start = (o, ny) => { SND.boot(); const v = i.value.trim().slice(0, 14) || 'Dalf', s = o || fresh(v, sv); s.name = v; borja(s, ny, o); };
     const l = E('label', '', 'Vad heter detektiven?'), i = E('input'); i.id = 'namn'; i.maxLength = 14; i.autocomplete = 'off'; i.value = sv ? sv.name : (S && S.name) || 'Dalf'; l.append(i); el.append(l);
     if (sv) { const nasta = nastaDel(sv.f); el.append(B(nasta ? 'Fortsätt till ' + { del2: 'Spiken', del3: 'Kinnekulle', del4: 'Lidköping' }[nasta] : 'Fortsätt', 'knapp', () => start(sv, nasta))); let sure = false; const nb = B('Börja om från början', 'knapp lugn', () => { if (!sure) { sure = true; nb.textContent = 'Säkert? Tryck igen'; return; } start(null, true); }); el.append(nb); } else el.append(B('Starta äventyret', 'knapp', () => start(null, true)));
     /* Genvägarna syns när man har klarat delen före och börjat om, eller när hela spelet är klart */
@@ -4216,6 +4236,50 @@ const STORY = (() => {
   };
   STORY.om = STORY.om.replace('Kartorna är ritade', 'Torget i Lidköping har haft torgdag på lördagar sedan 1680. Rådhuset brann 1960, och Justitia fastnade då i en ledning. Rörstrands museum har en tallriksvägg, och Magnus Gabriels hustru hette Maria Eufrosyne. Brevet, tallriken och receptet är påhittade. Kartorna är ritade');
 })();
+
+</script><script>
+/* Lönngången: gömda genvägar för den som testar spelet. Menyn, tre tryck på raden längst ner.
+   Varje läge är inspelat från en riktig genomspelning: namn, rum, x, y, flaggor, ryggsäck och eventuell seriesida. */
+const LONNGANG = [
+  ["Del ett: Läckö", [
+    ["Introt", "borggard", 60, 164, "", "", "intro"],
+    ["Borggården", "borggard", 214, 163, "intro", "jarnnyckel"],
+    ["Köket", "kok", 284, 156, "intro karvar lykta rannaSett", "jarnnyckel lykta"],
+    ["Olåsta torndörren", "borggard", 197, 150, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord", "jarnnyckel lyktalit femma"],
+    ["Mörka tornet", "torn", 60, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr", "lyktalit femma"],
+    ["Upplysta tornet", "torn", 190, 156, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit", "femma"],
+    ["Strax före slutet", "torn", 182, 154, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart", "femma fjader"]
+  ]],
+  ["Del två: Spiken", [
+    ["Seriesidan", "torn", 262, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut", "fjader", "del2"],
+    ["Hamnen", "hamn", 208, 163, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2", "fjader"],
+    ["Rökeriet", "rokeri", 288, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt", "fjader"],
+    ["Sjöboden", "sjobod", 290, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort", "fjader"],
+    ["Laga dragspelet", "hamn", 50, 158, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok", "fjader kniv tavelbit dragblank lapp"],
+    ["Strax före slutet", "mast", 160, 143, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat", "fjader kniv tavelbit dragblank"]
+  ]],
+  ["Del tre: Kinnekulle", [
+    ["Seriesidan", "hamn", 222, 162, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2", "fjader kniv tavelbit silversked", "del3"],
+    ["Toppen", "toppen", 340, 164, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3", "fjader silversked tavelbit"],
+    ["Sluta fred", "toppen", 366, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen", "fjader silversked tavelbit pensel"],
+    ["Modellen av berget", "nedre", 236, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida", "fjader silversked tavelbit blottrasa"],
+    ["Kikaren", "utsikt", 112, 162, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager", "fjader silversked tavelbit blottrasa"],
+    ["Skatan och nyckeln", "utsikt", 204, 158, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett", "fjader silversked tavelbit blottrasa"],
+    ["Strax före slutet", "brott", 290, 163, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta", "fjader silversked tavelbit blottrasa guldnyckel"]
+  ]],
+  ["Del fyra: Lidköping", [
+    ["Seriesidan", "brott", 158, 166, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3", "fjader silversked tavelbit blottrasa guldnyckel halvtallrik", "del4"],
+    ["Torget", "torget", 214, 168, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4", "fjader silversked tavelbit guldnyckel halvtallrik"],
+    ["Rådhuset", "radhus1", 36, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg", "fjader silversked tavelbit guldnyckel halvtallrik"],
+    ["Trädgården", "garden", 520, 168, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat", "fjader silversked tavelbit guldnyckel halvtallrik"],
+    ["Museet", "museet", 36, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4", "fjader silversked tavelbit guldnyckel halvtallrik andrafat"],
+    ["Tallriken blir hel", "museet", 212, 162, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4 vaHej k1 vetHalv vetBevis vagHel kringla almaMatt lera bev1", "fjader silversked tavelbit guldnyckel halvtallrik avtryck"],
+    ["Tornuret", "urverk", 286, 163, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4 vaHej k1 vetHalv vetBevis vagHel kringla almaMatt lera bev1 bev2 hel", "fjader silversked tavelbit guldnyckel heltallrik"],
+    ["Ordvitsduellen", "torget", 246, 160, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4 vaHej k1 vetHalv vetBevis vagHel kringla almaMatt lera bev1 bev2 hel rent skugga", "silversked tavelbit guldnyckel heltallrik"],
+    ["Festen", "fest", 70, 173, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4 vaHej k1 vetHalv vetBevis vagHel kringla almaMatt lera bev1 bev2 hel rent skugga duell dstart dratt=4 flyttad sten fest", "silversked guldnyckel brev froer heltallrik tavelbit"],
+    ["Strax före slutet", "fest", 430, 173, "intro karvar lykta rannaSett vetSmor kentHej vetSked vetSlev durk skataBort slev smor smord dorr lit skrinSett tavla tavlaSett sparSett fjader sagtKlart slut del2 folkeHej frSkata vetHal vetLapp vetBlankt rutHej vetEnris vetPuts silSagt smakat masBort knivTagen tavelbit tjara drag eneKlippt rok lagat klattrat nyckelBytt sked slut2 del3 tildaHej vetBlomma vetForlat vetSpegel almaHej vetPensel vetPinne pinne pinnen guld vanner oppet erkant trasa uppe ren baksida vetLager sett sagtSett nyckel3 beratta hal vetPyr lucka slut3 del4 inHej vetVag k2 glHej glGbg uppe4 k3 ristat alma4 vetKringla k4 fat4 vaHej k1 vetHalv vetBevis vagHel kringla almaMatt lera bev1 bev2 hel rent skugga duell dstart dratt=4 flyttad sten fest f_sked f_nyckel f_fro f_tall", "brev tavelbit"]
+  ]]
+];
 
 </script>
 <script>GAME.start();</script>
